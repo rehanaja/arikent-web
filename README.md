@@ -21,8 +21,9 @@ Semua versi dependency dipatok exact. TypeScript tetap 6.0 karena `typescript-es
 
 ## Prasyarat
 
-- Node.js 26
-- pnpm 12, diaktifkan lewat Corepack: `corepack enable`
+- **Node.js 26** (lihat `.nvmrc`). Gunakan nvm-windows, fnm, atau installer resmi.
+- **pnpm 12**. Versi pastinya dipatok di `package.json` (`packageManager`); pnpm 9.7+ yang terpasang
+  akan otomatis memakai versi tersebut. Node 26 tidak lagi menyertakan Corepack.
 
 ## Instalasi
 

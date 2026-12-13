@@ -6,10 +6,13 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   // Route bertipe: <Link href> dan router dicek saat typecheck.
   typedRoutes: true,
-  // `next dev` tidak menulis AGENTS.md otomatis. Instruksi untuk agen AI dikelola manual,
-  // dan versi dependency dipatok (upgrade lewat issue/PR, bukan pengingat CLI).
+  // `next dev` tidak menulis AGENTS.md otomatis; instruksi untuk agen AI dikelola manual.
   agentRules: false,
   experimental: {
+    // Mematikan pengingat upgrade Next.js. Default (`security`) juga mengecek advisory
+    // keamanan, tetapi selalu menulis blok ke AGENTS.md dan bisa menghentikan dev/build
+    // yang dijalankan agen AI. Pengecekan advisory diganti Dependabot security updates
+    // dan `pnpm audit` di CI (W-12, issue #12).
     agentUpgrade: false,
   },
 };
