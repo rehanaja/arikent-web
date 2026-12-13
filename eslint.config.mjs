@@ -36,6 +36,15 @@ export default defineConfig([
     },
   },
 
+  // Komponen hasil generate shadcn/ui tidak diedit manual (lihat docs/ui.md). Pola
+  // `import * as React from 'react'` yang hanya dipakai sebagai tipe diizinkan di sini.
+  {
+    files: ['src/components/ui/**/*.tsx'],
+    rules: {
+      '@typescript-eslint/consistent-type-imports': 'off',
+    },
+  },
+
   // File konfigurasi JavaScript tidak ikut type-checked linting.
   {
     files: ['**/*.{js,mjs,cjs}'],
