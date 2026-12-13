@@ -1,0 +1,33 @@
+{
+  "compilerOptions": {
+    // Modul: dibundel oleh Next.js, sehingga resolusi memakai mode "bundler".
+    "target": "ES2023",
+    "lib": ["dom", "dom.iterable", "ES2023"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "allowJs": false,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "esModuleInterop": true,
+    "noEmit": true,
+    "incremental": true,
+    "skipLibCheck": true,
+
+    // Type checking ketat (sama dengan arikent-api).
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "forceConsistentCasingInFileNames": true,
+
+    // Alias import: '@/lib/...' -> 'src/lib/...'.
+    "paths": {
+      "@/*": ["./src/*"]
+    },
+    "plugins": [{ "name": "next" }]
+  },
+  "include": ["next-env.d.ts", "src", ".next/types/**/*.ts", ".next/dev/types/**/*.ts", "*.ts"],
+  "exclude": ["node_modules"]
+}
