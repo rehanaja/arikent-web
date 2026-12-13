@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Next.js build output
+.next/
+out/
+build/
+*.tsbuildinfo
+# Dibuat ulang oleh `next dev`/`next build`/`next typegen`
+next-env.d.ts
+
+# Test, coverage & cache
+coverage/
+.eslintcache
+
+# Environment: semua .env diabaikan kecuali contoh.
+.env
+.env.*
+!.env.example
+
+# Kunci & kredensial
+*.pem
+*.key
+
+# Pengaturan lokal agen AI
+.claude/settings.local.json
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp

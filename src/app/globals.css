@@ -1,0 +1,16 @@
+/* Gaya dasar sementara. Diganti Tailwind CSS pada W-02. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+main {
+  padding: 2rem;
+}

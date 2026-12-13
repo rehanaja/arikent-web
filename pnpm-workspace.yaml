@@ -1,0 +1,7 @@
+# Plugin ESLint bawaan eslint-config-next belum mencantumkan ESLint 10 di peerDependencies.
+# Sudah diuji: aturan react, react-hooks, jsx-a11y, import, dan @next/next berjalan
+# normal di ESLint 10 (W-01). Tinjau ulang saat plugin tersebut merilis dukungan resmi.
+overrides:
+  eslint-plugin-import>eslint:peer: '^10.0.0'
+  eslint-plugin-jsx-a11y>eslint:peer: '^10.0.0'
+  eslint-plugin-react>eslint:peer: '^10.0.0'
