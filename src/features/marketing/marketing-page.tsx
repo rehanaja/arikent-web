@@ -40,6 +40,7 @@ import {
   updateContent,
   updateIdea,
 } from './api';
+import { DetailDialog } from './detail-dialog';
 import {
   activityBody,
   activityFields,
@@ -60,6 +61,7 @@ function CampaignActions({ row }: { row: Campaign }) {
   return (
     <RowActions
       name={row.name}
+      detail={<DetailDialog kind="campaign" id={row.id} name={row.name} />}
       fields={campaignFields(options)}
       initial={{
         name: row.name,
@@ -88,6 +90,7 @@ function ActivityActions({ row }: { row: Activity }) {
   return (
     <RowActions
       name={row.name}
+      detail={<DetailDialog kind="activity" id={row.id} name={row.name} />}
       fields={activityFields(options)}
       initial={{
         ...linkInitial(row),
@@ -149,6 +152,7 @@ function ContentActions({ row }: { row: Content }) {
   return (
     <RowActions
       name={row.title}
+      detail={<DetailDialog kind="content" id={row.id} name={row.title} />}
       fields={contentFields(options)}
       initial={{
         ...linkInitial(row),

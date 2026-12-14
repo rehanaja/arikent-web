@@ -147,3 +147,23 @@ export function ClientTable() {
 - Kolom angka/uang: `meta: { align: 'right' }`.
 - Parameter filter yang ditambahkan nanti harus ikut masuk query key dan mengembalikan `page` ke 1.
   Pengurutan belum tersedia.
+
+## Blok halaman modul
+
+Halaman modul disusun dari komponen bersama berikut; jangan membuat varian per fitur.
+
+| Kebutuhan                            | Pakai                                                     |
+| ------------------------------------ | --------------------------------------------------------- |
+| Panel berjudul                       | `components/common/section`                               |
+| Daftar berhalaman                    | `DataTable` (halaman di URL, butuh `<Suspense>`)          |
+| Daftar pendek tanpa halaman          | `components/common/list-table`                            |
+| Filter yang disimpan di URL          | `components/common/filters` (`lib/url/use-filter-params`) |
+| Rincian "label: nilai"               | `components/common/details`                               |
+| Memuat dan gagal untuk satu query    | `components/common/query-state`                           |
+| Form tambah/ubah dan konfirmasi aksi | `components/common/form/form-dialog`                      |
+
+`FormDialog` menerima daftar `FieldSpec` (`components/common/form/fields.ts`): teks, angka,
+uang, tanggal, waktu, pilihan, centang, baris berulang, berkas, dan pilihan dari server
+(`lookup`). Tanpa `fields`, dialog menjadi konfirmasi. Nilai dibaca lewat `FormValues`.
+
+Tombol aksi ditampilkan menurut `useCan`; server tetap penentu akhir.

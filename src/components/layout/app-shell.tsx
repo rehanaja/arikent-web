@@ -1,6 +1,6 @@
 'use client';
 
-import { BellIcon, MenuIcon, SearchIcon } from 'lucide-react';
+import { MenuIcon, SearchIcon } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { type ReactNode, useState } from 'react';
 
@@ -9,6 +9,7 @@ import { AppBreadcrumbs } from '@/components/layout/app-breadcrumbs';
 import { SidebarNav } from '@/components/layout/sidebar-nav';
 import { useSidebarCollapsed } from '@/components/layout/use-sidebar-collapsed';
 import { UserMenu } from '@/components/layout/user-menu';
+import { NotificationBell } from '@/features/notifications';
 import { Button } from '@/components/ui/button';
 import {
   Sheet,
@@ -86,15 +87,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               >
                 <SearchIcon aria-hidden="true" />
               </Button>
-              <Button
-                variant="ghost"
-                size="icon"
-                className={pendingAction}
-                aria-label="Notifikasi (belum tersedia)"
-                disabled
-              >
-                <BellIcon aria-hidden="true" />
-              </Button>
+              <NotificationBell />
               <ThemeToggle />
               <UserMenu />
             </header>

@@ -1,5 +1,7 @@
 'use client';
 
+import type { ReactNode } from 'react';
+
 import type { FieldSpec, FormValues, RawValue } from '@/components/common/form/fields';
 import { ActionButton, FormDialog } from '@/components/common/form/form-dialog';
 import { useCan } from '@/lib/auth';
@@ -13,17 +15,20 @@ export function RowActions({
   initial,
   update,
   remove,
+  detail,
 }: {
   name: string;
   fields: FieldSpec[];
   initial: Record<string, RawValue | number | undefined>;
   update: (values: FormValues) => Promise<unknown>;
   remove: () => Promise<unknown>;
+  detail?: ReactNode;
 }) {
   const canEdit = useCan('marketing', 'E');
   const canDelete = useCan('marketing', 'D');
   return (
     <div className="flex flex-wrap justify-end gap-2">
+      {detail}
       {canEdit ? (
         <FormDialog
           trigger={<ActionButton aria-label={`Ubah ${name}`}>Ubah</ActionButton>}
