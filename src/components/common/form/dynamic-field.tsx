@@ -1,10 +1,11 @@
 'use client';
 
 import { useId } from 'react';
-import { type Control, Controller } from 'react-hook-form';
+import { type Control, Controller, useFieldArray } from 'react-hook-form';
 
 import { ChoiceRow } from '@/components/common/choice-row';
 import { DateField } from '@/components/common/date-field';
+import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Field, FieldDescription, FieldError, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
@@ -17,7 +18,7 @@ import {
 } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 
-import type { FieldSpec, RawValues } from './fields';
+import { defaultValues, type FieldSpec } from './fields';
 import { LookupField } from './lookup-field';
 
 const NONE = 'kosong';
@@ -31,18 +32,101 @@ const INPUT_TYPES = {
   datetime: 'datetime-local',
   money: 'text',
   integer: 'text',
+  decimal: 'text',
 } as const;
 
+const INPUT_MODES: Partial<Record<FieldSpec['kind'], 'numeric' | 'decimal'>> = {
+  money: 'numeric',
+  integer: 'numeric',
+  decimal: 'decimal',
+};
+
+/** Baris field yang bisa ditambah dan dihapus. */
+function ListField({
+  spec,
+  control,
+  name,
+}: {
+  spec: Extract<FieldSpec, { kind: 'list' }>;
+  control: Control;
+  name: string;
+}) {
+  const { fields, append, remove } = useFieldArray({ control, name });
+  return (
+    <fieldset className="flex flex-col gap-3">
+      <legend className="mb-2 text-sm font-medium">{spec.label}</legend>
+      {fields.map((row, index) => (
+        <div
+          key={row.id}
+          role="group"
+          aria-label={`${spec.rowLabel} ${String(index + 1)}`}
+          className="flex flex-col gap-3 rounded-lg border p-3"
+        >
+          {spec.fields.map((item) => (
+            <DynamicField
+              key={item.name}
+              spec={item}
+              control={control}
+              name={`${name}.${String(index)}.${item.name}`}
+            />
+          ))}
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            className="self-end"
+            disabled={spec.required && fields.length === 1}
+            onClick={() => {
+              remove(index);
+            }}
+          >
+            Hapus {spec.rowLabel.toLowerCase()} {index + 1}
+          </Button>
+        </div>
+      ))}
+      <Controller
+        control={control}
+        name={name}
+        render={({ fieldState }) => (
+          <FieldError errors={[fieldState.error?.root ?? fieldState.error]} />
+        )}
+      />
+      <Button
+        type="button"
+        variant="outline"
+        size="sm"
+        className="self-start"
+        onClick={() => {
+          append(defaultValues(spec.fields));
+        }}
+      >
+        {spec.addLabel}
+      </Button>
+    </fieldset>
+  );
+}
+
 /** Satu field sesuai spesifikasinya, lengkap dengan label dan pesan error. */
-export function DynamicField({ spec, control }: { spec: FieldSpec; control: Control<RawValues> }) {
+export function DynamicField({
+  spec,
+  control,
+  name = spec.name,
+}: {
+  spec: FieldSpec;
+  control: Control;
+  /** Jalur field di dalam form; dipakai oleh baris `list`. */
+  name?: string;
+}) {
   const id = useId();
   const descriptionId = `${id}-description`;
   const errorId = `${id}-error`;
 
+  if (spec.kind === 'list') return <ListField spec={spec} control={control} name={name} />;
+
   return (
     <Controller
       control={control}
-      name={spec.name}
+      name={name}
       render={({ field, fieldState }) => {
         const invalid = fieldState.invalid;
         let describedBy = spec.description ? descriptionId : undefined;
@@ -81,7 +165,7 @@ export function DynamicField({ spec, control }: { spec: FieldSpec; control: Cont
         }
 
         if (spec.kind === 'multiselect') {
-          const selected = Array.isArray(field.value) ? field.value : [];
+          const selected = Array.isArray(field.value) ? (field.value as string[]) : [];
           return (
             <Field data-invalid={invalid}>
               <fieldset aria-describedby={describedBy} className="flex flex-col">
@@ -172,7 +256,7 @@ export function DynamicField({ spec, control }: { spec: FieldSpec; control: Cont
               {...field}
               value={text}
               type={INPUT_TYPES[spec.kind]}
-              inputMode={spec.kind === 'money' || spec.kind === 'integer' ? 'numeric' : undefined}
+              inputMode={INPUT_MODES[spec.kind]}
               autoComplete={spec.kind === 'password' ? 'new-password' : 'off'}
             />
           );

@@ -3,7 +3,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { type QueryKey, useMutation, useQueryClient } from '@tanstack/react-query';
 import { type ReactNode, useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { type Control, useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 
 import { Button } from '@/components/ui/button';
@@ -76,7 +76,7 @@ function DialogForm({
     >
       <FieldGroup>
         {fields.map((spec) => (
-          <DynamicField key={spec.name} spec={spec} control={form.control} />
+          <DynamicField key={spec.name} spec={spec} control={form.control as unknown as Control} />
         ))}
         <FormRootError control={form.control} />
         <SubmitButton control={form.control} variant={destructive ? 'destructive' : 'default'}>

@@ -23,10 +23,12 @@ export type FieldSpec = Base &
         min?: number;
         max?: number;
       }
-    | { kind: 'money' | 'integer'; min?: number; max?: number }
+    | { kind: 'money' | 'integer' | 'decimal'; min?: number; max?: number }
     | { kind: 'select'; options: Option[] }
     | { kind: 'multiselect'; options: Option[] }
     | { kind: 'checkbox' }
+    /** Baris berulang; `required` berarti minimal satu baris. */
+    | { kind: 'list'; fields: FieldSpec[]; addLabel: string; rowLabel: string }
     | { kind: 'file'; accept: string }
     | {
         kind: 'lookup';
@@ -36,8 +38,12 @@ export type FieldSpec = Base &
       }
   );
 
-export type RawValue = string | boolean | string[] | File | null;
-export type RawValues = Record<string, RawValue>;
+export type RawValue = string | boolean | string[] | RawValues[] | File | null;
+// Alias `Record` tidak bisa merujuk dirinya sendiri.
+// eslint-disable-next-line @typescript-eslint/consistent-indexed-object-style
+export interface RawValues {
+  [name: string]: RawValue;
+}
 
 /** Nilai awal tiap field; `initial` menimpanya (angka dan `null` diterima). */
 export function defaultValues(
@@ -49,6 +55,13 @@ export function defaultValues(
       const value = initial[field.name];
       if (field.kind === 'checkbox') return [field.name, value === true];
       if (field.kind === 'multiselect') return [field.name, Array.isArray(value) ? value : []];
+      if (field.kind === 'list') {
+        const rows = Array.isArray(value) ? (value as RawValues[]) : [];
+        return [
+          field.name,
+          rows.length === 0 && field.required ? [defaultValues(field.fields)] : rows,
+        ];
+      }
       if (field.kind === 'file') return [field.name, null];
       return [field.name, typeof value === 'number' ? String(value) : (value ?? '')];
     }),
@@ -56,6 +69,7 @@ export function defaultValues(
 }
 
 const DIGITS = /^\d+$/;
+const DECIMAL = /^\d+([.]\d{1,2})?$/;
 
 function fieldSchema(field: FieldSpec): z.ZodType {
   const required = field.required === true;
@@ -64,6 +78,19 @@ function fieldSchema(field: FieldSpec): z.ZodType {
       return z.boolean();
     case 'multiselect':
       return required ? z.array(z.string()).min(1) : z.array(z.string());
+    case 'list': {
+      const rows = z.array(fieldsSchema(field.fields));
+      return required ? rows.min(1, 'Tambahkan minimal satu') : rows;
+    }
+    case 'decimal':
+      return z.string().superRefine((value, ctx) => {
+        const text = value.trim().replace(',', '.');
+        let message: string | null = null;
+        if (!text) message = required ? 'Wajib diisi' : null;
+        else if (!DECIMAL.test(text) || Number(text) <= 0)
+          message = 'Isi angka lebih dari nol, paling banyak dua desimal';
+        if (message) ctx.addIssue({ code: 'custom', message });
+      });
     case 'file':
       return required ? z.instanceof(File, { error: 'Pilih berkas' }) : z.any();
     case 'money':
@@ -106,13 +133,24 @@ export function fieldsSchema(fields: FieldSpec[]) {
   return z.object(shape) as unknown as z.ZodType<RawValues, RawValues>;
 }
 
-/** `YYYY-MM-DDTHH:mm` dari input lokal dibaca sebagai waktu Jakarta (tanpa DST). */
-export const jakartaIso = (local: string) => `${local}:00+07:00`;
+export const TIMEZONE_OFFSETS = {
+  'Asia/Jakarta': 7,
+  'Asia/Makassar': 8,
+  'Asia/Jayapura': 9,
+} as const;
+export type Timezone = keyof typeof TIMEZONE_OFFSETS;
 
-/** Kebalikan `jakartaIso`, untuk mengisi input `datetime-local`. */
-export function jakartaLocal(iso: string | null | undefined): string {
+const offsetOf = (timezone: string) =>
+  timezone in TIMEZONE_OFFSETS ? TIMEZONE_OFFSETS[timezone as Timezone] : 7;
+
+/** `YYYY-MM-DDTHH:mm` dari input lokal dibaca pada zona acara (zona Indonesia tanpa DST). */
+export const zonedIso = (local: string, timezone = 'Asia/Jakarta') =>
+  `${local}:00+0${String(offsetOf(timezone))}:00`;
+
+/** Kebalikan `zonedIso`, untuk mengisi input `datetime-local`. */
+export function zonedLocal(iso: string | null | undefined, timezone = 'Asia/Jakarta'): string {
   if (!iso) return '';
-  return new Date(Date.parse(iso) + 7 * 3_600_000).toISOString().slice(0, 16);
+  return new Date(Date.parse(iso) + offsetOf(timezone) * 3_600_000).toISOString().slice(0, 16);
 }
 
 /** Pembacaan bertipe atas nilai form yang sudah tervalidasi. */
@@ -153,7 +191,18 @@ export class FormValues {
 
   list(name: string): string[] {
     const value = this.raw[name];
-    return Array.isArray(value) ? value : [];
+    return Array.isArray(value) ? value.filter((item) => typeof item === 'string') : [];
+  }
+
+  /** Isi field `list`, satu pembaca per baris. */
+  rows(name: string): FormValues[] {
+    const value = this.raw[name];
+    if (!Array.isArray(value)) return [];
+    return value.flatMap((item) => (typeof item === 'string' ? [] : [new FormValues(item)]));
+  }
+
+  decimal(name: string): number {
+    return Number(this.text(name).replace(',', '.'));
   }
 
   file(name: string): File {
@@ -163,8 +212,8 @@ export class FormValues {
   }
 
   /** ISO 8601 dari input `datetime-local`; `undefined` bila kosong. */
-  dateTime(name: string): string | undefined {
+  dateTime(name: string, timezone?: string): string | undefined {
     const value = this.text(name);
-    return value ? jakartaIso(value) : undefined;
+    return value ? zonedIso(value, timezone) : undefined;
   }
 }

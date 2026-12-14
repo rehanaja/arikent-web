@@ -58,8 +58,8 @@ export const NAVIGATION: NavGroup[] = [
       { label: 'Clients', module: 'crm_clients', icon: ContactIcon, href: '/clients' },
       { label: 'Vendors', module: 'crm_vendors', icon: BriefcaseIcon },
       { label: 'Inquiry', module: 'inquiry', icon: InboxIcon, href: '/inquiries' },
-      { label: 'Booking', module: 'booking', icon: CalendarCheckIcon },
-      { label: 'Packages', module: 'packages', icon: PackageIcon },
+      { label: 'Booking', module: 'booking', icon: CalendarCheckIcon, href: '/bookings' },
+      { label: 'Packages', module: 'packages', icon: PackageIcon, href: '/packages' },
       { label: 'Marketing', module: 'marketing', icon: MegaphoneIcon },
     ],
   },
@@ -97,7 +97,7 @@ export const NAVIGATION: NavGroup[] = [
     items: [
       { label: 'User Management', module: 'user_management', icon: UsersIcon },
       { label: 'Role & Permission', module: 'role_permission', icon: ShieldCheckIcon },
-      { label: 'Settings', module: 'settings', icon: SettingsIcon },
+      { label: 'Settings', module: 'settings', icon: SettingsIcon, href: '/settings' },
       { label: 'Audit Log', module: 'audit_log', icon: HistoryIcon },
       // Tidak ada di Figma. Data health publik; menu hanya tampil bagi yang melihat Settings.
       { label: 'Status Sistem', module: 'settings', icon: ActivityIcon, href: '/sistem/status' },

@@ -108,7 +108,16 @@ function Actions({ data }: { data: Inquiry }) {
 }
 
 /** `related`: bagian dari fitur lain (mis. DP), dipasang oleh halaman. */
-export function InquiryDetail({ id, related }: { id: string; related?: ReactNode }) {
+export function InquiryDetail({
+  id,
+  related,
+  whenLoaded,
+}: {
+  id: string;
+  related?: ReactNode;
+  /** Bagian fitur lain yang bergantung pada data inquiry. */
+  whenLoaded?: (inquiry: Inquiry) => ReactNode;
+}) {
   const inquiry = useQuery(inquiryQuery(id));
 
   return (
@@ -145,6 +154,7 @@ export function InquiryDetail({ id, related }: { id: string; related?: ReactNode
                 ]}
               />
             </Section>
+            {whenLoaded?.(data)}
             {related}
           </>
         )}
