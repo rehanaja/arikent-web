@@ -93,6 +93,9 @@ export default defineConfig([
     files: ['src/components/ui/**/*.tsx'],
     rules: {
       '@typescript-eslint/consistent-type-imports': 'off',
+      // Gaya kode field.tsx bawaan shadcn.
+      '@typescript-eslint/array-type': 'off',
+      '@typescript-eslint/no-unnecessary-condition': 'off',
     },
   },
 

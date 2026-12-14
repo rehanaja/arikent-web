@@ -40,6 +40,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 
+import { DemoForm } from './demo-form';
 import { DemoToastButton } from './demo-toast-button';
 
 // Halaman contoh komponen dasar (W-02). Dihapus/dipindah saat app shell (W-07) tersedia.
@@ -161,6 +162,13 @@ export default function UiDemoPage() {
           <Skeleton className="h-4 w-3/4" />
           <Skeleton className="h-4 w-1/2" />
         </div>
+      </section>
+
+      <section aria-labelledby="sec-form" className="flex flex-col gap-3">
+        <h2 id="sec-form" className="text-lg font-medium">
+          Form
+        </h2>
+        <DemoForm />
       </section>
 
       <section aria-labelledby="sec-table" className="flex flex-col gap-3">
