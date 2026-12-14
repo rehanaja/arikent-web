@@ -3,10 +3,11 @@ import Link from 'next/link';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { authMode } from '@/lib/auth/mode';
 
 export const metadata: Metadata = { title: 'Masuk' };
 
-// Placeholder: form masuk menyusul bersama endpoint autentikasi (W-09).
+// Placeholder. Form masuk nantinya mengarahkan ke `safeNextPath(searchParams.next)`.
 export default function LoginPage() {
   return (
     <Card>
@@ -14,13 +15,15 @@ export default function LoginPage() {
         <CardTitle>
           <h1>Masuk ke Arikent ERP</h1>
         </CardTitle>
-        <CardDescription>Halaman masuk belum tersedia.</CardDescription>
+        <CardDescription>Form masuk belum tersedia.</CardDescription>
       </CardHeader>
-      <CardContent>
-        <Button asChild variant="outline" className="w-full">
-          <Link href="/dashboard">Ke Beranda</Link>
-        </Button>
-      </CardContent>
+      {authMode === 'dev' ? (
+        <CardContent>
+          <Button asChild variant="outline" className="w-full">
+            <Link href="/dashboard">Ke Beranda</Link>
+          </Button>
+        </CardContent>
+      ) : null}
     </Card>
   );
 }

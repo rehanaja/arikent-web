@@ -40,9 +40,12 @@ export const serverEnvSchema = z.object({
 
 /**
  * Variabel yang dikirim ke browser. Wajib berawalan `NEXT_PUBLIC_` dan nilainya
- * di-inline saat `next build`. Belum ada yang dipakai.
+ * di-inline saat `next build`.
  */
-export const clientEnvSchema = z.object({});
+export const clientEnvSchema = z.object({
+  /** Sumber sesi; lihat src/lib/auth/mode.ts dan docs/security.md. */
+  NEXT_PUBLIC_AUTH_MODE: z.enum(['dev', 'api'], { error: 'harus `dev` atau `api`' }).optional(),
+});
 
 export type ServerEnv = z.infer<typeof serverEnvSchema>;
 export type ClientEnv = z.infer<typeof clientEnvSchema>;

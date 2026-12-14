@@ -118,3 +118,7 @@ pnpm dev
 ```
 
 Lalu buka `http://localhost:3001/api/health`: respons datang dari arikent-api.
+
+## `NEXT_PUBLIC_AUTH_MODE`
+
+Opsional: `dev` atau `api`. Di-inline saat build. Lihat [security.md](security.md#mode).

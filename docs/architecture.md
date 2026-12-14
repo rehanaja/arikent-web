@@ -9,7 +9,7 @@ src/app/
   not-found.tsx     # 404
   error.tsx         # error di luar (app), termasuk dari layout (app)
   global-error.tsx  # error di root layout
-  (app)/            # halaman aplikasi, memakai app shell; akan diproteksi (W-09)
+  (app)/            # halaman aplikasi, terproteksi, memakai app shell
     layout.tsx
     error.tsx       # error halaman; sidebar dan header tetap tampil
     loading.tsx
@@ -28,6 +28,7 @@ Daftar menu ada di `src/config/navigation.ts`, mengikuti Figma "05 — Navigatio
 
 1. Tambah `src/app/(app)/<modul>/page.tsx`.
 2. Isi `href` item tersebut (diperiksa typecheck lewat `typedRoutes`).
+3. Bungkus isi halaman dengan `<RequirePermission module="…">`.
 
 Judul header dan breadcrumb diturunkan dari daftar yang sama.
 
@@ -37,7 +38,7 @@ Judul header dan breadcrumb diturunkan dari daftar yang sama.
   `localStorage`). Di bawahnya: drawer.
 - Pencarian, notifikasi, dan menu akun masih placeholder.
 - Belum dipakai dari Figma: bottom bar mobile dan tabs (menunggu halaman yang membutuhkannya).
-- Penyaringan menu menurut hak akses menyusul bersama autentikasi (W-09).
+- Menu tanpa hak View disembunyikan (lihat [security.md](security.md)).
 
 ## Komponen halaman (`src/components/common`)
 

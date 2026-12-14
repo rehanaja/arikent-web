@@ -3,8 +3,10 @@
 import { TriangleAlertIcon } from 'lucide-react';
 import { useEffect } from 'react';
 
+import { AccessDenied } from '@/components/common/access-denied';
 import { EmptyState } from '@/components/common/empty-state';
 import { Button } from '@/components/ui/button';
+import { isForbiddenError } from '@/lib/query/retry';
 
 export interface ErrorBoundaryProps {
   error: unknown;
@@ -16,6 +18,8 @@ export function ErrorFallback({ error, retry }: ErrorBoundaryProps) {
   useEffect(() => {
     console.error(error);
   }, [error]);
+
+  if (isForbiddenError(error)) return <AccessDenied />;
 
   const digest =
     error instanceof Error && 'digest' in error && typeof error.digest === 'string'

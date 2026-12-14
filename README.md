@@ -89,6 +89,7 @@ Struktur lengkap (`features/`, dll.) ditambahkan bertahap pada W-04..W-10.
 ## Dokumentasi
 
 - [Struktur route dan app shell](docs/architecture.md)
+- [Sesi, hak akses, dan batas keamanan klien](docs/security.md)
 - [Konfigurasi dan proxy API](docs/configuration.md)
 - [UI: Tailwind CSS, shadcn/ui, dan tema](docs/ui.md)
 - [API client, error, dan format](docs/api-client.md)

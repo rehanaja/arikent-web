@@ -3,6 +3,11 @@ import { ErrorCode, isApiError } from '@/lib/api';
 /** Jumlah percobaan ulang maksimum untuk query (total 3 percobaan). */
 export const MAX_QUERY_RETRIES = 2;
 
+/** API menolak karena hak akses; ditampilkan sebagai halaman 403. */
+export function isForbiddenError(error: unknown): boolean {
+  return isApiError(error) && error.code === ErrorCode.FORBIDDEN;
+}
+
 /** Server menolak request (4xx): mengulang tanpa perubahan tidak akan berhasil. */
 export function isClientError(error: unknown): boolean {
   return isApiError(error) && error.status >= 400 && error.status < 500;

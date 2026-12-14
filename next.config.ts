@@ -1,10 +1,11 @@
 import type { NextConfig } from 'next';
 
-import { parseEnv, serverEnvSchema } from './src/config/env.schema';
+import { clientEnvSchema, parseEnv, serverEnvSchema } from './src/config/env.schema';
 
 // Validasi env saat config dimuat: `next dev`, `next build`, dan `next start` gagal
 // dengan pesan yang menyebut nama variabel bila env tidak valid.
 const env = parseEnv(serverEnvSchema, process.env);
+parseEnv(clientEnvSchema, process.env);
 
 const nextConfig: NextConfig = {
   // Jangan bocorkan teknologi server lewat header `X-Powered-By`.
