@@ -10,8 +10,15 @@ export function InquiryView({ id }: { id: string }) {
   return (
     <InquiryDetail
       id={id}
-      whenLoaded={(inquiry) => <ConvertInquiry inquiryId={id} status={inquiry.status} />}
-      related={<InquiryDownPayments inquiryId={id} />}
+      whenLoaded={(inquiry) => (
+        <>
+          <ConvertInquiry inquiryId={id} status={inquiry.status} />
+          <InquiryDownPayments
+            inquiryId={id}
+            awaitingPayment={inquiry.status === 'Menunggu DP' && !inquiry.archivedAt}
+          />
+        </>
+      )}
     />
   );
 }

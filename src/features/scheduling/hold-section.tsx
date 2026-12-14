@@ -28,10 +28,13 @@ const inquiryLookup: LookupSource = {
         signal,
       }),
     );
-    return page.items.map((item) => ({
-      value: item.id,
-      label: `${item.code} — ${item.client.name}`,
-    }));
+    // Server menolak hold untuk inquiry yang sudah dikonversi atau ditutup.
+    return page.items
+      .filter((item) => item.status !== 'Dikonversi' && item.status !== 'Ditutup')
+      .map((item) => ({
+        value: item.id,
+        label: `${item.code} — ${item.client.name}`,
+      }));
   },
 };
 

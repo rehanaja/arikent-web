@@ -79,6 +79,7 @@ export function useTransactionFields(kind: ExpenseKind, direction?: 'masuk' | 'k
       name: 'payeeUserId',
       label: 'Penerima honor',
       kind: 'select',
+      required: true,
       options: (payees.data ?? []).map((item) => ({
         value: item.id,
         label: `${item.name} (${item.role})`,

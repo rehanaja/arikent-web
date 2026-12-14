@@ -20,15 +20,25 @@ import {
   inquiryDownPaymentColumns,
 } from './down-payment-parts';
 
-function List({ inquiryId }: { inquiryId: string }) {
-  const canCreate = useCan('payment_tracking', 'C');
+interface Props {
+  inquiryId: string;
+  /** Server hanya menerima DP saat inquiry berstatus Menunggu DP. */
+  awaitingPayment: boolean;
+}
+
+function List({ inquiryId, awaitingPayment }: Props) {
+  const canCreate = useCan('payment_tracking', 'C') && awaitingPayment;
   const list = useQuery(downPaymentListQuery({ inquiryId, limit: 100 }));
   const methods = useQuery(paymentMethodOptionsQuery);
 
   return (
     <Section
       title="DP"
-      description="Uang muka yang diterima untuk inquiry ini."
+      description={
+        awaitingPayment
+          ? 'Uang muka yang diterima untuk inquiry ini.'
+          : 'DP bisa dicatat saat inquiry berstatus Menunggu DP.'
+      }
       actions={
         canCreate ? (
           <FormDialog
@@ -58,6 +68,6 @@ function List({ inquiryId }: { inquiryId: string }) {
   );
 }
 
-export function InquiryDownPayments({ inquiryId }: { inquiryId: string }) {
-  return useCan('payment_tracking', 'V') ? <List inquiryId={inquiryId} /> : null;
+export function InquiryDownPayments(props: Props) {
+  return useCan('payment_tracking', 'V') ? <List {...props} /> : null;
 }
