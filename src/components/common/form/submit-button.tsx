@@ -1,5 +1,6 @@
 'use client';
 
+import { LoaderCircleIcon } from 'lucide-react';
 import type { ComponentProps, ReactNode } from 'react';
 import { type Control, type FieldValues, useFormState } from 'react-hook-form';
 
@@ -30,7 +31,17 @@ export function SubmitButton<TValues extends FieldValues, TOutput extends FieldV
       disabled={disabled === true || isSubmitting}
       aria-busy={isSubmitting}
     >
-      {isSubmitting ? pendingLabel : children}
+      {isSubmitting ? (
+        <>
+          <LoaderCircleIcon
+            className="animate-spin motion-reduce:animate-none"
+            aria-hidden="true"
+          />
+          {pendingLabel}
+        </>
+      ) : (
+        children
+      )}
     </Button>
   );
 }

@@ -38,31 +38,50 @@ pnpm format
   Perubahan manual yang diizinkan saat ini:
 
   - `dialog.tsx`: teks tombol tutup `Close` → `Tutup` (UI berbahasa Indonesia).
+  - Penyesuaian desain sistem Figma: `button`, `input`, `textarea`, `select`, `checkbox`,
+    `radio-group`, `switch`, `calendar` (ukuran, warna, state), `label` dan `field` (tipografi),
+    `card`, `dialog`, `dropdown-menu`, `popover`, `table` (permukaan Glass/solid).
 
 - Aturan `@typescript-eslint/consistent-type-imports` dimatikan khusus untuk
   `src/components/ui/**` karena pola `import * as React from 'react'` bawaan shadcn.
 - Prettier (dengan `prettier-plugin-tailwindcss`) tetap merapikan file `ui/`, termasuk
   urutan class Tailwind.
 
-## Design token
+## Desain sistem (Figma)
 
-Semua warna, radius, dan font memakai CSS variable di `src/app/globals.css`:
+Sumber: file Figma "ERP Arikent Entertainment" (halaman 02 Color & Themes dan 04 Components).
 
-- `:root` untuk tema terang, `.dark` untuk tema gelap (warna dalam `oklch`).
-- `@theme inline` memetakan variable ke utilitas Tailwind, mis. `--primary` → `bg-primary`.
-- Gunakan token semantik (`bg-background`, `text-muted-foreground`, `border-border`,
-  `bg-destructive`), **bukan** warna mentah (`bg-zinc-900`, `#fff`), agar kedua tema konsisten.
-- Font: Geist lewat `next/font/google` (`--font-sans`), dipasang di `src/app/layout.tsx`.
+- Warna, radius, bayangan, dan font memakai CSS variable di `src/app/globals.css`; namanya
+  mengikuti konvensi shadcn, nilainya dari token semantic Figma (`action/primary` → `--primary`,
+  `surface/canvas` → `--background`, `border/strong` → `--input`, `text/secondary` →
+  `--muted-foreground`, `text/muted` → `--placeholder`).
+- Gunakan token semantik (`bg-card`, `text-muted-foreground`, `bg-success`), bukan warna mentah.
+- Font: Inter lewat `next/font/google`.
+- Tinggi kontrol: 48 px di layar sempit, 40 px mulai `md`; tombol kecil 32 px.
 
-Kontras (WCAG AA, teks ≥ 4,5:1):
+### Tema Glass
 
-- `muted-foreground` di atas `background`: sekitar 4,7:1 (terang) dan 7,6:1 (gelap).
-- `--destructive` mode terang digelapkan dari bawaan shadcn (`oklch(0.577 0.245 27.325)`)
-  menjadi `oklch(0.49 0.2 27.325)`. Teks destructive di atas latar `destructive/10`
-  menjadi sekitar 5,8:1 dan 4,7:1 saat hover (`/20`); sebelumnya 4,0:1 dan 3,3:1.
-- **Belum memenuhi** WCAG 1.4.11 (kontras non-teks 3:1): `--border` dan `--input` mode
-  terang (`oklch(0.922 0 0)`) sekitar 1,3:1 di atas putih. Ini bawaan shadcn; ditinjau saat
-  pola form dibuat (W-06).
+- Latar `public/theme/glass-{light,dark}.svg` dipasang di `body::before`.
+- `glass-panel` (kartu, section), `glass-bar` (sidebar, topbar), `glass-modal` (dialog, drawer),
+  `glass-subtle` (kartu di dalam panel). Tanpa `backdrop-filter` atau saat
+  `prefers-reduced-transparency`, permukaannya solid.
+- Input, select, menu, tabel, dan tombol tetap solid. Maksimal dua lapis kaca.
+
+### Komponen di `src/components/common`
+
+`SearchInput`, `DateField` (ketik `DD / MM / YYYY` atau pilih), `DatePicker` (tunggal/rentang),
+`ChoiceRow` (baris checkbox/radio/switch), dan komponen form (`docs/forms.md`).
+
+### Penyimpangan dari Figma
+
+- Tombol berisi warna mendapat outline saat fokus keyboard; border fokus di Figma sewarna
+  isiannya sehingga tidak terlihat.
+- Teks antarmuka berbahasa Indonesia ("Terapkan tanggal", nama hari).
+
+### Kontras
+
+Varian `link` (`text-primary`) di atas panel kaca pada bagian latar paling jingga sekitar
+3,9:1 (di bawah 4,5:1, perkiraan). Pakai di permukaan solid.
 
 ## Tema
 

@@ -1,0 +1,38 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1440" height="1024" viewBox="0 0 1440 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Theme/Glass backdrop" clip-path="url(#clip0_0_8)">
+<rect width="1440" height="1024" fill="url(#paint0_linear_0_8)"/>
+<g id="Glow" filter="url(#filter0_f_0_8)">
+<circle cx="1290" cy="150" r="310" fill="#D97706" fill-opacity="0.55"/>
+</g>
+<g id="Glow_2" filter="url(#filter1_f_0_8)">
+<circle cx="100" cy="800" r="280" fill="#7C3AED" fill-opacity="0.45"/>
+</g>
+<g id="Glow_3" filter="url(#filter2_f_0_8)">
+<circle cx="1210" cy="1010" r="310" fill="#0EA5E9" fill-opacity="0.3"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_0_8" x="820" y="-320" width="940" height="940" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="80" result="effect1_foregroundBlur_0_8"/>
+</filter>
+<filter id="filter1_f_0_8" x="-340" y="360" width="880" height="880" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="80" result="effect1_foregroundBlur_0_8"/>
+</filter>
+<filter id="filter2_f_0_8" x="740" y="540" width="940" height="940" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="80" result="effect1_foregroundBlur_0_8"/>
+</filter>
+<linearGradient id="paint0_linear_0_8" x1="205.714" y1="146.286" x2="896.601" y2="1117.85" gradientUnits="userSpaceOnUse">
+<stop stop-color="#0B1020"/>
+<stop offset="1" stop-color="#1E1B4B"/>
+</linearGradient>
+<clipPath id="clip0_0_8">
+<rect width="1440" height="1024" fill="white"/>
+</clipPath>
+</defs>
+</svg>

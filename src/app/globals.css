@@ -38,95 +38,235 @@
   --color-card: var(--card);
   --color-foreground: var(--foreground);
   --color-background: var(--background);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  --color-primary-hover: var(--primary-hover);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-hover: var(--destructive-hover);
+  --color-hover: var(--hover);
+  --color-selected: var(--selected);
+  --color-placeholder: var(--placeholder);
+  --color-disabled-foreground: var(--disabled-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-error: var(--error);
+  --color-error-foreground: var(--error-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-neutral-status: var(--neutral-status);
+  --color-neutral-status-foreground: var(--neutral-status-foreground);
+  --color-scrim: var(--scrim);
+  /* Radius dari Figma (radius/4..16). */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-3xl: 16px;
+  --radius-4xl: 999px;
+  --shadow-raised: 0 1px 3px #080f1a0f;
+  --shadow-overlay: 0 8px 24px #080f1a1f;
+  --shadow-modal: 0 20px 48px #080f1a2e;
 }
 
+/* Token semantic "Arikent" dari Figma (halaman 02 - Color & Themes). */
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  /* Lebih gelap dari bawaan shadcn (0.577 0.245) agar teks destructive di atas latar
-     destructive/10 dan /20 memenuhi WCAG AA (lihat docs/ui.md). */
-  --destructive: oklch(0.49 0.2 27.325);
-  --border: oklch(0.922 0 0);
-  /* Batas field form: kontras >= 3:1 terhadap latar (WCAG 1.4.11). */
-  --input: oklch(0.65 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --primary: #b45309;
+  --primary-foreground: #ffffff;
+  --primary-hover: #92400e;
+  --secondary: #f1f5f9;
+  --secondary-foreground: #0f172a;
+  --muted: #f1f5f9;
+  --muted-foreground: #475569;
+  --accent: #f1f5f9;
+  --accent-foreground: #0f172a;
+  --destructive: #b91c1c;
+  --destructive-foreground: #ffffff;
+  --destructive-hover: #dc2626;
+  --border: #e2e8f0;
+  --input: #64748b;
+  --ring: #b45309;
+  --hover: #f8fafc;
+  --selected: #fffbeb;
+  --placeholder: #64748b;
+  --disabled-foreground: #64748b;
+  --success: #f0fdf4;
+  --success-foreground: #15803d;
+  --warning: #fffbeb;
+  --warning-foreground: #92400e;
+  --error: #fef2f2;
+  --error-foreground: #b91c1c;
+  --info: #eff6ff;
+  --info-foreground: #1d4ed8;
+  --neutral-status: #f1f5f9;
+  --neutral-status-foreground: #475569;
+  --scrim: #00000066;
+  --glass: #ffffff8c;
+  --glass-strong: #ffffffb8;
+  --glass-subtle: #ffffff66;
+  --glass-border: #ffffffa6;
+  --chart-1: #d97706;
+  --chart-2: #1d4ed8;
+  --chart-3: #15803d;
+  --chart-4: #b91c1c;
+  --chart-5: #64748b;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0f172a;
+  --sidebar-primary: #b45309;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f1f5f9;
+  --sidebar-accent-foreground: #0f172a;
+  --sidebar-border: #e2e8f0;
+  --sidebar-ring: #b45309;
+  --radius: 8px;
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(0.53 0 0);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --background: #080f1c;
+  --foreground: #f8fafc;
+  --card: #0f172a;
+  --card-foreground: #f8fafc;
+  --popover: #0f172a;
+  --popover-foreground: #f8fafc;
+  --primary: #fbbf24;
+  --primary-foreground: #080f1c;
+  --primary-hover: #fcd34d;
+  --secondary: #1e293b;
+  --secondary-foreground: #f8fafc;
+  --muted: #1e293b;
+  --muted-foreground: #cbd5e1;
+  --accent: #1e293b;
+  --accent-foreground: #f8fafc;
+  --destructive: #fca5a5;
+  --destructive-foreground: #450a0a;
+  --destructive-hover: #fef2f2;
+  --border: #334155;
+  --input: #64748b;
+  --ring: #fbbf24;
+  --hover: #1e293b;
+  --selected: #451a03;
+  --placeholder: #94a3b8;
+  --disabled-foreground: #94a3b8;
+  --success: #052e16;
+  --success-foreground: #86efac;
+  --warning: #451a03;
+  --warning-foreground: #fcd34d;
+  --error: #450a0a;
+  --error-foreground: #fca5a5;
+  --info: #172554;
+  --info-foreground: #93c5fd;
+  --neutral-status: #1e293b;
+  --neutral-status-foreground: #cbd5e1;
+  --scrim: #000000a3;
+  --glass: #0f172a73;
+  --glass-strong: #0f172a9e;
+  --glass-subtle: #1e293b66;
+  --glass-border: #ffffff1f;
+  --chart-1: #f59e0b;
+  --chart-2: #93c5fd;
+  --chart-3: #86efac;
+  --chart-4: #fca5a5;
+  --chart-5: #94a3b8;
+  --sidebar: #0f172a;
+  --sidebar-foreground: #f8fafc;
+  --sidebar-primary: #fbbf24;
+  --sidebar-primary-foreground: #080f1c;
+  --sidebar-accent: #1e293b;
+  --sidebar-accent-foreground: #f8fafc;
+  --sidebar-border: #334155;
+  --sidebar-ring: #fbbf24;
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
-  body {
-    @apply bg-background text-foreground;
-  }
   html {
-    @apply font-sans;
+    @apply bg-background font-sans;
+  }
+  body {
+    @apply text-foreground;
+  }
+  /* Theme/Glass backdrop (Figma 113:17): lapisan paling bawah, meregang seukuran layar.
+     Latar body sengaja transparan agar lapisan ini terlihat. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: url('/theme/glass-light.svg') center / 100% 100% no-repeat;
+  }
+  .dark body::before {
+    background-image: url('/theme/glass-dark.svg');
+  }
+}
+
+/* Tema Glass (Figma 113:18). Input, select, tabel, dan tombol tetap solid.
+   Jangan menumpuk lebih dari dua lapis kaca. Blur CSS = setengah radius blur Figma. */
+@utility glass-panel {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: 0 12px 40px #0f172a1a;
+  @supports (backdrop-filter: blur(1px)) {
+    background-color: var(--glass);
+    border-color: var(--glass-border);
+    backdrop-filter: blur(14px);
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    background-color: var(--card);
+    border-color: var(--border);
+    backdrop-filter: none;
+  }
+}
+
+@utility glass-bar {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  @supports (backdrop-filter: blur(1px)) {
+    background-color: var(--glass-strong);
+    border-color: var(--glass-border);
+    backdrop-filter: blur(12px);
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    background-color: var(--card);
+    border-color: var(--border);
+    backdrop-filter: none;
+  }
+}
+
+@utility glass-modal {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: 0 24px 64px #0f172a38;
+  @supports (backdrop-filter: blur(1px)) {
+    background-color: var(--glass-strong);
+    border-color: var(--glass-border);
+    backdrop-filter: blur(16px);
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    background-color: var(--card);
+    border-color: var(--border);
+    backdrop-filter: none;
+  }
+}
+
+@utility glass-subtle {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  @supports (backdrop-filter: blur(1px)) {
+    background-color: var(--glass-subtle);
+    border-color: var(--glass-border);
+    backdrop-filter: blur(14px);
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    background-color: var(--card);
+    border-color: var(--border);
+    backdrop-filter: none;
   }
 }

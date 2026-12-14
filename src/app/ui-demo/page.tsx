@@ -40,6 +40,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 
+import { DemoControls } from './demo-controls';
 import { DemoForm } from './demo-form';
 import { DemoToastButton } from './demo-toast-button';
 
@@ -58,7 +59,7 @@ const SAMPLE_ROWS = [
 export default function UiDemoPage() {
   return (
     <main className="mx-auto flex max-w-4xl flex-col gap-8 p-6 md:p-8">
-      <header className="flex items-center justify-between gap-4">
+      <header className="flex items-center justify-between gap-4 rounded-2xl glass-bar p-4">
         <div>
           <h1 className="font-heading text-2xl font-semibold">Contoh Komponen</h1>
           <p className="text-sm text-muted-foreground">
@@ -68,7 +69,10 @@ export default function UiDemoPage() {
         <ThemeToggle />
       </header>
 
-      <section aria-labelledby="sec-button" className="flex flex-col gap-3">
+      <section
+        aria-labelledby="sec-button"
+        className="flex flex-col gap-3 rounded-2xl glass-panel p-4 md:p-6"
+      >
         <h2 id="sec-button" className="text-lg font-medium">
           Tombol dan badge
         </h2>
@@ -89,7 +93,10 @@ export default function UiDemoPage() {
         </div>
       </section>
 
-      <section aria-labelledby="sec-form" className="flex flex-col gap-3">
+      <section
+        aria-labelledby="sec-form"
+        className="flex flex-col gap-3 rounded-2xl glass-panel p-4 md:p-6"
+      >
         <h2 id="sec-form" className="text-lg font-medium">
           Input
         </h2>
@@ -132,7 +139,10 @@ export default function UiDemoPage() {
         </Card>
       </section>
 
-      <section aria-labelledby="sec-feedback" className="flex flex-col gap-3">
+      <section
+        aria-labelledby="sec-feedback"
+        className="flex flex-col gap-3 rounded-2xl glass-panel p-4 md:p-6"
+      >
         <h2 id="sec-feedback" className="text-lg font-medium">
           Dialog, toast, dan skeleton
         </h2>
@@ -164,14 +174,30 @@ export default function UiDemoPage() {
         </div>
       </section>
 
-      <section aria-labelledby="sec-form" className="flex flex-col gap-3">
-        <h2 id="sec-form" className="text-lg font-medium">
+      <section
+        aria-labelledby="sec-rhf"
+        className="flex flex-col gap-3 rounded-2xl glass-panel p-4 md:p-6"
+      >
+        <h2 id="sec-rhf" className="text-lg font-medium">
           Form
         </h2>
         <DemoForm />
       </section>
 
-      <section aria-labelledby="sec-table" className="flex flex-col gap-3">
+      <section
+        aria-labelledby="sec-controls"
+        className="flex flex-col gap-3 rounded-2xl glass-panel p-4 md:p-6"
+      >
+        <h2 id="sec-controls" className="text-lg font-medium">
+          Kontrol form
+        </h2>
+        <DemoControls />
+      </section>
+
+      <section
+        aria-labelledby="sec-table"
+        className="flex flex-col gap-3 rounded-2xl glass-panel p-4 md:p-6"
+      >
         <h2 id="sec-table" className="text-lg font-medium">
           Tabel
         </h2>

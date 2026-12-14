@@ -45,9 +45,10 @@ export function FormInput<TValues extends FieldValues, TOutput extends FieldValu
       control={control}
       name={name}
       render={({ field, fieldState, formState }) => {
-        const describedBy = [description ? descriptionId : null, fieldState.error ? errorId : null]
-          .filter(Boolean)
-          .join(' ');
+        // Sesuai Figma: petunjuk digantikan pesan error saat validasi gagal.
+        const showDescription = Boolean(description) && !fieldState.error;
+        let describedBy = showDescription ? descriptionId : undefined;
+        if (fieldState.error) describedBy = errorId;
         const value: unknown = field.value;
         return (
           <Field data-invalid={fieldState.invalid}>
@@ -61,9 +62,9 @@ export function FormInput<TValues extends FieldValues, TOutput extends FieldValu
               readOnly={inputProps.readOnly === true || formState.isSubmitting}
               disabled={disabled}
               aria-invalid={fieldState.invalid}
-              aria-describedby={describedBy || undefined}
+              aria-describedby={describedBy}
             />
-            {description ? (
+            {showDescription ? (
               <FieldDescription id={descriptionId}>{description}</FieldDescription>
             ) : null}
             <FieldError id={errorId} errors={[fieldState.error]} />
