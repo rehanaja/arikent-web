@@ -39,11 +39,13 @@ export default defineConfig([
     },
   },
 
-  // Environment hanya dibaca di src/config (dan next.config.ts); kode lain memakai
-  // serverEnv / clientEnv agar nilainya tervalidasi (lihat docs/configuration.md).
+  // Environment hanya dibaca di src/config; kode lain memakai serverEnv / clientEnv agar
+  // nilainya tervalidasi (lihat docs/configuration.md). File konfigurasi tooling di root
+  // (next.config.ts, vitest/playwright config nanti) dikecualikan. Aturan ini sintaktis:
+  // alias seperti `const p = process; p.env` tidak terdeteksi.
   {
-    files: ['**/*.{ts,tsx}'],
-    ignores: ['src/config/**', 'next.config.ts'],
+    files: ['**/*.{ts,tsx,mts,cts}'],
+    ignores: ['src/config/**', '*.config.{ts,mts,cts}'],
     rules: {
       'no-restricted-properties': [
         'error',
