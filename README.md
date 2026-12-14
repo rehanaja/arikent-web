@@ -31,6 +31,7 @@ Semua versi dependency dipatok exact. TypeScript tetap 6.0 karena `typescript-es
 
 ```bash
 pnpm install
+cp .env.example .env.local   # lalu sesuaikan, lihat docs/configuration.md
 ```
 
 ## Menjalankan
@@ -42,6 +43,8 @@ pnpm start        # menjalankan hasil build, http://localhost:3001
 ```
 
 Port 3001 dipakai karena port 3000 dipakai arikent-api.
+Request ke `/api/*` diteruskan ke arikent-api (`API_URL`), lihat
+[docs/configuration.md](docs/configuration.md).
 
 ## Script
 
@@ -65,12 +68,14 @@ src/
     ui/             # komponen shadcn/ui hasil generate
     common/         # komponen bersama aplikasi
     providers/      # provider React (tema)
+  config/           # env tervalidasi Zod (server/klien)
   lib/              # utilitas (cn)
 docs/               # dokumentasi teknis
 ```
 
-Struktur lengkap (`features/`, `config/`, `lib/api`, dll.) ditambahkan bertahap pada W-03..W-10.
+Struktur lengkap (`features/`, `lib/api`, dll.) ditambahkan bertahap pada W-04..W-10.
 
 ## Dokumentasi
 
+- [Konfigurasi dan proxy API](docs/configuration.md)
 - [UI: Tailwind CSS, shadcn/ui, dan tema](docs/ui.md)

@@ -5,6 +5,9 @@ import prettierConfig from 'eslint-config-prettier';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import tseslint from 'typescript-eslint';
 
+const ENV_ACCESS_MESSAGE =
+  'process.env hanya boleh dibaca di src/config; gunakan serverEnv atau clientEnv (lihat docs/configuration.md).';
+
 export default defineConfig([
   globalIgnores(['.next/', 'out/', 'build/', 'coverage/', 'node_modules/', 'next-env.d.ts']),
 
@@ -33,6 +36,40 @@ export default defineConfig([
       '@typescript-eslint/consistent-type-imports': 'error',
       '@typescript-eslint/no-import-type-side-effects': 'error',
       '@typescript-eslint/restrict-template-expressions': ['error', { allowNumber: true }],
+    },
+  },
+
+  // Environment hanya dibaca di src/config (dan next.config.ts); kode lain memakai
+  // serverEnv / clientEnv agar nilainya tervalidasi (lihat docs/configuration.md).
+  {
+    files: ['**/*.{ts,tsx}'],
+    ignores: ['src/config/**', 'next.config.ts'],
+    rules: {
+      'no-restricted-properties': [
+        'error',
+        { object: 'process', property: 'env', message: ENV_ACCESS_MESSAGE },
+      ],
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector:
+            "ImportDeclaration[source.value=/^(node:)?process$/] > ImportSpecifier[imported.name='env']",
+          message: ENV_ACCESS_MESSAGE,
+        },
+        {
+          selector:
+            'ImportDeclaration[source.value=/^(node:)?process$/] > ImportNamespaceSpecifier',
+          message: ENV_ACCESS_MESSAGE,
+        },
+        {
+          selector: "MemberExpression[object.name='globalThis'][property.name='process']",
+          message: ENV_ACCESS_MESSAGE,
+        },
+        {
+          selector: "MemberExpression[object.name='process'][computed=true]",
+          message: ENV_ACCESS_MESSAGE,
+        },
+      ],
     },
   },
 
