@@ -11,6 +11,7 @@ import { useOnUnauthenticated } from '@/lib/query';
 
 import { authMode } from './mode';
 import { loginPath } from './redirect';
+import { replaceLocation } from './replace-location';
 import { apiSessionSource, devSessionSource, type Session, type SessionSource } from './session';
 
 const SessionContext = createContext<Session | null>(null);
@@ -22,7 +23,7 @@ const defaultSource = authMode === 'api' ? apiSessionSource : devSessionSource;
 // Muat ulang penuh, bukan navigasi klien: seluruh cache data pengguna lama ikut terbuang.
 function redirectToLogin() {
   const { pathname, search, hash } = window.location;
-  window.location.replace(loginPath(`${pathname}${search}${hash}`));
+  replaceLocation(loginPath(`${pathname}${search}${hash}`));
 }
 
 /**

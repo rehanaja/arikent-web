@@ -12,6 +12,8 @@ next-env.d.ts
 
 # Test, coverage & cache
 coverage/
+test-results/
+playwright-report/
 .eslintcache
 
 # Environment: semua .env diabaikan kecuali contoh.

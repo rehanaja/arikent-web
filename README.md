@@ -61,6 +61,8 @@ Request ke `/api/*` diteruskan ke arikent-api (`API_URL`), lihat
 | `pnpm format`       | Merapikan kode dengan Prettier                    |
 | `pnpm format:check` | Memeriksa format tanpa mengubah file              |
 | `pnpm typecheck`    | Membuat tipe route Next.js lalu menjalankan `tsc` |
+| `pnpm test`         | Test unit dan komponen (lihat docs/testing.md)    |
+| `pnpm test:e2e`     | Smoke Playwright                                  |
 | `pnpm api:types`    | Membuat ulang tipe API dari OpenAPI arikent-api   |
 
 ## Struktur
@@ -88,6 +90,7 @@ Struktur lengkap (`features/`, dll.) ditambahkan bertahap pada W-04..W-10.
 
 ## Dokumentasi
 
+- [Testing](docs/testing.md)
 - [Struktur route dan app shell](docs/architecture.md)
 - [Sesi, hak akses, dan batas keamanan klien](docs/security.md)
 - [Konfigurasi dan proxy API](docs/configuration.md)

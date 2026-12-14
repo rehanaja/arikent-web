@@ -9,3 +9,5 @@ next-env.d.ts
 .eslintcache
 # Hasil generate `pnpm api:types`
 src/lib/api/schema.d.ts
+test-results/
+playwright-report/

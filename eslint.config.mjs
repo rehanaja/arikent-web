@@ -15,6 +15,8 @@ export default defineConfig([
     'out/',
     'build/',
     'coverage/',
+    'test-results/',
+    'playwright-report/',
     'node_modules/',
     'next-env.d.ts',
     // Hasil generate `pnpm api:types`.
