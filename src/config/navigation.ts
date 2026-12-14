@@ -99,9 +99,24 @@ export const NAVIGATION: NavGroup[] = [
         icon: WalletIcon,
         href: '/payments',
       },
-      { label: 'Income & Expenses', module: 'income_expenses', icon: ArrowLeftRightIcon },
-      { label: 'Honor & Event Cost Recap', module: 'honor_event_cost', icon: ReceiptIcon },
-      { label: 'Financial Reports', module: 'financial_reports', icon: ChartColumnIcon },
+      {
+        label: 'Income & Expenses',
+        module: 'income_expenses',
+        icon: ArrowLeftRightIcon,
+        href: '/transactions',
+      },
+      {
+        label: 'Honor & Event Cost Recap',
+        module: 'honor_event_cost',
+        icon: ReceiptIcon,
+        href: '/honor-recap',
+      },
+      {
+        label: 'Financial Reports',
+        module: 'financial_reports',
+        icon: ChartColumnIcon,
+        href: '/reports',
+      },
     ],
   },
   {
