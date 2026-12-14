@@ -55,9 +55,9 @@ export const NAVIGATION: NavGroup[] = [
   {
     label: 'Komersial',
     items: [
-      { label: 'Clients', module: 'crm_clients', icon: ContactIcon },
+      { label: 'Clients', module: 'crm_clients', icon: ContactIcon, href: '/clients' },
       { label: 'Vendors', module: 'crm_vendors', icon: BriefcaseIcon },
-      { label: 'Inquiry', module: 'inquiry', icon: InboxIcon },
+      { label: 'Inquiry', module: 'inquiry', icon: InboxIcon, href: '/inquiries' },
       { label: 'Booking', module: 'booking', icon: CalendarCheckIcon },
       { label: 'Packages', module: 'packages', icon: PackageIcon },
       { label: 'Marketing', module: 'marketing', icon: MegaphoneIcon },
@@ -81,7 +81,12 @@ export const NAVIGATION: NavGroup[] = [
     label: 'Finance',
     items: [
       { label: 'Invoice', module: 'invoice', icon: FileTextIcon },
-      { label: 'Payment Tracking', module: 'payment_tracking', icon: WalletIcon },
+      {
+        label: 'Payment Tracking',
+        module: 'payment_tracking',
+        icon: WalletIcon,
+        href: '/down-payments',
+      },
       { label: 'Income & Expenses', module: 'income_expenses', icon: ArrowLeftRightIcon },
       { label: 'Honor & Event Cost Recap', module: 'honor_event_cost', icon: ReceiptIcon },
       { label: 'Financial Reports', module: 'financial_reports', icon: ChartColumnIcon },
