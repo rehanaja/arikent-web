@@ -88,9 +88,15 @@ docs/               # dokumentasi teknis
 
 Struktur lengkap (`features/`, dll.) ditambahkan bertahap pada W-04..W-10.
 
+## CI
+
+GitHub Actions menjalankan format, lint, typecheck, test, build, smoke Playwright, dan audit
+dependency di setiap Pull Request dan push ke `main`. Rincian di [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Dokumentasi
 
 - [Testing](docs/testing.md)
+- [Panduan kontribusi](CONTRIBUTING.md)
 - [Struktur route dan app shell](docs/architecture.md)
 - [Sesi, hak akses, dan batas keamanan klien](docs/security.md)
 - [Konfigurasi dan proxy API](docs/configuration.md)

@@ -1,0 +1,44 @@
+name: Bug
+description: Laporkan perilaku yang tidak sesuai harapan.
+title: 'fix: '
+labels: ['bug']
+body:
+  - type: textarea
+    id: deskripsi
+    attributes:
+      label: Deskripsi
+      description: Apa yang salah.
+    validations:
+      required: true
+  - type: textarea
+    id: langkah
+    attributes:
+      label: Langkah Reproduksi
+      value: |
+        1.
+        2.
+    validations:
+      required: true
+  - type: textarea
+    id: diharapkan
+    attributes:
+      label: Perilaku yang Diharapkan
+    validations:
+      required: true
+  - type: textarea
+    id: aktual
+    attributes:
+      label: Perilaku Aktual
+      description: Sertakan pesan error, `requestId`, atau log (tanpa data rahasia).
+    validations:
+      required: true
+  - type: input
+    id: versi
+    attributes:
+      label: Versi / Commit
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance Criteria
+      value: |
+        - [ ]
