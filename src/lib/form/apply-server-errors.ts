@@ -18,16 +18,25 @@ export function toFormPath(serverPath: string): string {
   return serverPath.replace(/\[(\d+)\]/g, '.$1');
 }
 
-/** Field dianggap ada bila key-nya ada di nilai form (walau nilainya `undefined`). */
-function hasPath(values: unknown, path: string): boolean {
-  let current = values;
+/**
+ * Field bisa menampilkan error hanya bila ada input yang terpasang (`Controller`/`register`).
+ * Nilai yang hanya ada di `defaultValues` (mis. `items` atau `address` sebagai keseluruhan,
+ * atau field di bagian form yang tidak dirender) tidak punya tempat untuk pesan.
+ * `control._fields` adalah registry internal React Hook Form; tidak ada API publiknya.
+ */
+function isRendered(fields: unknown, path: string): boolean {
+  let node = fields;
   for (const segment of path.split('.')) {
-    if (typeof current !== 'object' || current === null || !Object.hasOwn(current, segment)) {
-      return false;
-    }
-    current = (current as Record<string, unknown>)[segment];
+    if (typeof node !== 'object' || node === null || !Object.hasOwn(node, segment)) return false;
+    node = (node as Record<string, unknown>)[segment];
   }
-  return true;
+  if (typeof node !== 'object' || node === null || !('_f' in node)) return false;
+  const registration = node._f;
+  return (
+    typeof registration === 'object' &&
+    registration !== null &&
+    !('mount' in registration && registration.mount === false)
+  );
 }
 
 function fieldMessage({ constraints }: FieldError): string {
@@ -37,13 +46,13 @@ function fieldMessage({ constraints }: FieldError): string {
 /**
  * Menampilkan error dari API di form. Tidak ada error yang hilang:
  *
- * - `VALIDATION_FAILED` → pesan di bawah field; field yang tidak ada di form masuk error root;
+ * - `VALIDATION_FAILED` → pesan di bawah field; field tanpa input terpasang masuk error root;
  * - `CONFLICT` dengan `details.fields` → pesan pada field terkait;
  * - selain itu (dan `CONFLICT` tanpa field yang dikenal) → error root berisi pesan server
  *   dan ID permintaan.
  *
  * Pakai bersama `meta: { errorToast: false }` pada mutation agar tidak tampil dua kali.
- * `defaultValues` form harus memuat semua field, karena dipakai untuk mengenali nama field.
+ * Panggil selagi form terpasang: hanya input yang sedang dirender yang bisa menerima pesan.
  */
 export function applyServerErrors<TValues extends FieldValues, TContext, TOutput>(
   form: UseFormReturn<TValues, TContext, TOutput>,
@@ -56,10 +65,12 @@ export function applyServerErrors<TValues extends FieldValues, TContext, TOutput
     return;
   }
 
-  const values: unknown = form.getValues();
+  const { fieldMap = {} } = options;
   const toKnownField = (serverField: string): FieldPath<TValues> | null => {
-    const path = options.fieldMap?.[serverField] ?? toFormPath(serverField);
-    return hasPath(values, path) ? (path as FieldPath<TValues>) : null;
+    // hasOwn: nama field server seperti `constructor` tidak boleh mengambil properti prototipe.
+    const mapped = Object.hasOwn(fieldMap, serverField) ? fieldMap[serverField] : undefined;
+    const path = mapped ?? toFormPath(serverField);
+    return isRendered(form.control._fields, path) ? (path as FieldPath<TValues>) : null;
   };
 
   let applied = 0;

@@ -60,7 +60,8 @@ export function FormInput<TValues extends FieldValues, TOutput extends FieldValu
               value={typeof value === 'string' || typeof value === 'number' ? value : ''}
               // readOnly (bukan disabled) saat submit: fokus tetap bisa pindah ke field bermasalah.
               readOnly={inputProps.readOnly === true || formState.isSubmitting}
-              disabled={disabled}
+              // `useForm({ disabled })` diteruskan lewat field.disabled.
+              disabled={disabled ?? field.disabled}
               aria-invalid={fieldState.invalid}
               aria-describedby={describedBy}
             />
