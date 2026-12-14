@@ -58,6 +58,9 @@ export function useArchiveClient() {
 
 - Semua parameter yang memengaruhi hasil (`page`, `limit`, filter, pencarian) wajib masuk key.
   Aturan ESLint `@tanstack/query/exhaustive-deps` memeriksanya.
+- Parameter `list()` harus berupa objek biasa (`Record<string, unknown>`). `URLSearchParams`,
+  `Map`, dan `Set` ditolak karena semuanya di-hash menjadi `{}`; ubah dulu dengan
+  `Object.fromEntries`. Gunakan `type`, bukan `interface`, untuk tipe parameternya.
 - Satu factory per fitur, didefinisikan sekali dan diimpor di semua tempat; jangan menulis key
   sebagai array literal di komponen.
 - Key tambahan di luar pola ini ditulis di factory fiturnya dengan prefiks `all`, mis.
@@ -74,31 +77,46 @@ export function useArchiveClient() {
 
 ## Default
 
-| Opsi                   | Nilai              | Alasan                                                     |
-| ---------------------- | ------------------ | ---------------------------------------------------------- |
-| `staleTime`            | 30 detik           | Navigasi bolak-balik tidak memicu request ulang            |
-| `retry` (query)        | maks. 2 kali ulang | Hanya `NETWORK_ERROR` (termasuk timeout) dan status 5xx    |
-| `retry` (mutation)     | tidak              | Mutation belum tentu idempoten                             |
-| `refetchOnWindowFocus` | ya                 | Data ERP diubah banyak pengguna; dibatasi oleh `staleTime` |
+| Opsi                     | Nilai                            | Alasan                                                     |
+| ------------------------ | -------------------------------- | ---------------------------------------------------------- |
+| `staleTime`              | 30 detik                         | Navigasi bolak-balik tidak memicu request ulang            |
+| `retry` (query)          | maks. 2 kali ulang               | Hanya `NETWORK_ERROR` (termasuk timeout) dan status 5xx    |
+| `retry` (mutation)       | tidak                            | Mutation belum tentu idempoten                             |
+| `refetchOnWindowFocus`   | ya, kecuali query yang gagal 4xx | Data ERP diubah banyak pengguna                            |
+| `networkMode` (mutation) | `always`                         | Gagal langsung saat offline, tidak dikirim diam-diam nanti |
 
 Error 4xx (validasi, izin, tidak ditemukan, `RATE_LIMITED`) tidak di-retry karena hasilnya tidak
-akan berubah; mengulang `RATE_LIMITED` justru memperpanjang pembatasan. Error yang bukan
+akan berubah; request yang langsung diulang saat dibatasi juga akan ditolak lagi. Error yang bukan
 `ApiError` adalah bug kode dan juga tidak di-retry.
+
+Hal yang perlu diketahui:
+
+- `staleTime` tidak berlaku untuk query yang gagal: TanStack selalu menganggapnya basi. Query yang
+  gagal 4xx tidak diminta ulang saat kembali ke tab, tetapi tetap diminta ulang saat komponennya
+  dipasang lagi (mis. navigasi). Query yang gagal jaringan/5xx diminta ulang saat kembali ke tab.
+- Saat browser offline, **query** dijeda (`fetchStatus: 'paused'`, tanpa toast) dan jalan sendiri
+  ketika online. **Mutation** tetap dicoba dan gagal dengan `NETWORK_ERROR`.
+- Retry juga dijeda saat tab tidak fokus, jadi toast error baru muncul setelah pengguna kembali.
 
 Opsi ini boleh ditimpa per query bila ada alasannya (mis. `staleTime: Infinity` untuk data
 referensi yang jarang berubah).
 
 ## Penanganan error global
 
-`QueryCache` dan `MutationCache` memanggil `handleGlobalError` sekali per query/mutation yang
-gagal, setelah semua retry habis:
+`QueryCache` dan `MutationCache` memanggil `handleGlobalError` untuk setiap fetch atau mutation
+yang gagal, setelah semua retry habis (refetch yang gagal lagi memanggilnya lagi, termasuk refetch
+latar belakang saat data lama masih tampil):
 
-| Error                               | Perilaku                                                    |
-| ----------------------------------- | ----------------------------------------------------------- |
-| `UNAUTHENTICATED`                   | Memanggil listener sesi berakhir (lihat bawah), tanpa toast |
-| `NETWORK_ERROR`, `INVALID_RESPONSE` | Satu toast bersama, walau banyak query gagal bersamaan      |
-| `ApiError` lain                     | Toast berisi `message` dan `ID permintaan: <requestId>`     |
-| Bukan `ApiError` (bug kode)         | `console.error` dan toast "kesalahan yang tidak terduga"    |
+| Error                                               | Perilaku                                                                            |
+| --------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `AbortError` (dibatalkan pemanggil)                 | Diabaikan                                                                           |
+| `UNAUTHENTICATED`                                   | Memanggil listener sesi berakhir, tanpa toast; bila belum ada listener, toast biasa |
+| `NETWORK_ERROR`, `INVALID_RESPONSE`, `RATE_LIMITED` | Satu toast bersama, walau banyak query gagal bersamaan                              |
+| `ApiError` lain                                     | Toast berisi `message` dan `ID permintaan: <requestId>`                             |
+| Bukan `ApiError` (bug kode)                         | `console.error` dan toast "kesalahan yang tidak terduga"                            |
+
+Toast query memakai `queryHash` sebagai ID, sehingga kegagalan berulang query yang sama
+memperbarui toast yang sama alih-alih menumpuk.
 
 Opsi per query/mutation lewat `meta` (bertipe, lihat `AppQueryMeta`):
 
@@ -123,6 +141,10 @@ useOnUnauthenticated(() => {
   router.replace('/login');
 });
 ```
+
+Saat logout, sesi berakhir, atau pengguna berganti, panggil `queryClient.clear()`: redirect di
+sisi klien tidak menghapus cache, sehingga pengguna berikutnya di tab yang sama bisa melihat data
+pengguna sebelumnya.
 
 Listener dipanggil setiap kali query/mutation gagal dengan `UNAUTHENTICATED`; beberapa query
 bisa gagal bersamaan, jadi callback harus idempoten. Redirect ke login dipasang di alur auth

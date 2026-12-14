@@ -1,5 +1,5 @@
 export { api, unwrap } from './client';
-export { ApiError, ErrorCode, isApiError } from './errors';
+export { ApiError, ErrorCode, isAbortError, isApiError } from './errors';
 export type {
   ApiSchema,
   ErrorResponse,

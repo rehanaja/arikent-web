@@ -1,7 +1,7 @@
 import { environmentManager, MutationCache, QueryCache, QueryClient } from '@tanstack/react-query';
 
 import { handleGlobalError } from './error-handler';
-import { shouldRetryQuery } from './retry';
+import { isClientError, shouldRetryQuery } from './retry';
 
 /** Data dianggap segar 30 detik: navigasi bolak-balik tidak memicu request ulang. */
 export const DEFAULT_STALE_TIME_MS = 30_000;
@@ -10,7 +10,8 @@ export function makeQueryClient(): QueryClient {
   return new QueryClient({
     queryCache: new QueryCache({
       onError: (error, query) => {
-        handleGlobalError(error, query.meta);
+        // queryHash sebagai ID toast: kegagalan berulang query yang sama tidak menumpuk.
+        handleGlobalError(error, query.meta, query.queryHash);
       },
     }),
     mutationCache: new MutationCache({
@@ -22,11 +23,16 @@ export function makeQueryClient(): QueryClient {
       queries: {
         staleTime: DEFAULT_STALE_TIME_MS,
         retry: shouldRetryQuery,
-        // Tetap aktif: data ERP diubah banyak pengguna; staleTime mencegah request berlebih.
-        refetchOnWindowFocus: true,
+        // Aktif karena data ERP diubah banyak pengguna. Query yang gagal selalu dianggap
+        // basi (staleTime tidak membatasinya), jadi yang gagal 4xx dikecualikan agar tidak
+        // diminta ulang dan memunculkan toast setiap kembali ke tab.
+        refetchOnWindowFocus: (query) => !isClientError(query.state.error),
       },
       mutations: {
         retry: false,
+        // Default 'online' menjeda mutation saat offline lalu mengirimnya diam-diam ketika
+        // koneksi kembali. 'always' membuatnya langsung gagal (NETWORK_ERROR).
+        networkMode: 'always',
       },
     },
   });

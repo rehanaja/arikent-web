@@ -3,6 +3,11 @@ import { ErrorCode, isApiError } from '@/lib/api';
 /** Jumlah percobaan ulang maksimum untuk query (total 3 percobaan). */
 export const MAX_QUERY_RETRIES = 2;
 
+/** Server menolak request (4xx): mengulang tanpa perubahan tidak akan berhasil. */
+export function isClientError(error: unknown): boolean {
+  return isApiError(error) && error.status >= 400 && error.status < 500;
+}
+
 /**
  * Error yang layak dicoba ulang: request tidak sampai ke server, timeout, atau server
  * membalas 5xx. Error 4xx (validasi, izin, tidak ditemukan, rate limit) tidak akan

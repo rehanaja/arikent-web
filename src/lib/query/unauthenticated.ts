@@ -6,9 +6,13 @@ type Listener = () => void;
 
 const listeners = new Set<Listener>();
 
-/** Dipanggil handler error global saat API membalas `UNAUTHENTICATED`. */
-export function emitUnauthenticated(): void {
+/**
+ * Dipanggil handler error global saat API membalas `UNAUTHENTICATED`. Mengembalikan `false`
+ * bila tidak ada listener, agar error tidak hilang tanpa jejak.
+ */
+export function emitUnauthenticated(): boolean {
   for (const listener of listeners) listener();
+  return listeners.size > 0;
 }
 
 /** Mendaftarkan listener sesi berakhir; mengembalikan fungsi untuk berhenti. */

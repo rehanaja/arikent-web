@@ -19,7 +19,10 @@ export function createQueryKeys<const TFeature extends string>(feature: TFeature
   return {
     all,
     lists: () => [...all, 'list'] as const,
-    list: <TParams extends object>(params: TParams) => [...all, 'list', params] as const,
+    // Record, bukan object: URLSearchParams/Map/Set di-hash menjadi {} sehingga semua filter
+    // berbagi satu cache.
+    list: <TParams extends Record<string, unknown>>(params: TParams) =>
+      [...all, 'list', params] as const,
     details: () => [...all, 'detail'] as const,
     detail: (id: string) => [...all, 'detail', id] as const,
   };
