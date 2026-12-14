@@ -60,7 +60,7 @@ export const NAVIGATION: NavGroup[] = [
       { label: 'Inquiry', module: 'inquiry', icon: InboxIcon, href: '/inquiries' },
       { label: 'Booking', module: 'booking', icon: CalendarCheckIcon, href: '/bookings' },
       { label: 'Packages', module: 'packages', icon: PackageIcon, href: '/packages' },
-      { label: 'Marketing', module: 'marketing', icon: MegaphoneIcon },
+      { label: 'Marketing', module: 'marketing', icon: MegaphoneIcon, href: '/marketing' },
     ],
   },
   {
