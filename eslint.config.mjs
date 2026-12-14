@@ -1,5 +1,6 @@
 // @ts-check
 import eslint from '@eslint/js';
+import pluginQuery from '@tanstack/eslint-plugin-query';
 import nextVitals from 'eslint-config-next/core-web-vitals';
 import prettierConfig from 'eslint-config-prettier';
 import { defineConfig, globalIgnores } from 'eslint/config';
@@ -25,6 +26,8 @@ export default defineConfig([
   ...nextVitals,
   tseslint.configs.strictTypeChecked,
   tseslint.configs.stylisticTypeChecked,
+  // Aturan TanStack Query (exhaustive deps query key, objek QueryClient stabil, dll.).
+  ...pluginQuery.configs['flat/recommended'],
 
   {
     languageOptions: {

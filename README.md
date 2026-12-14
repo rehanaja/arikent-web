@@ -18,6 +18,7 @@ Backend-nya ada di [arikent-api](https://github.com/rehanaja/arikent-api).
 | Tailwind CSS    | 4.3                          |
 | shadcn/ui       | CLI 4.24, base Radix         |
 | openapi-fetch   | 0.17 (+ openapi-typescript)  |
+| TanStack Query  | 5.108                        |
 
 Semua versi dependency dipatok exact. TypeScript tetap 6.0 karena `typescript-eslint` dan
 `eslint-config-next` belum mendukung TypeScript 7.
@@ -69,11 +70,12 @@ src/
   components/
     ui/             # komponen shadcn/ui hasil generate
     common/         # komponen bersama aplikasi
-    providers/      # provider React (tema)
+    providers/      # provider React (tema, TanStack Query)
   config/           # env tervalidasi Zod (server/klien)
   lib/
     api/            # client arikent-api, ApiError, tipe OpenAPI
     format/         # format uang (IDR) dan tanggal (Asia/Jakarta)
+    query/          # TanStack Query: client, retry, error global, query key
     utils.ts        # cn
 scripts/            # script tooling (api:types)
 docs/               # dokumentasi teknis
@@ -86,3 +88,4 @@ Struktur lengkap (`features/`, dll.) ditambahkan bertahap pada W-04..W-10.
 - [Konfigurasi dan proxy API](docs/configuration.md)
 - [UI: Tailwind CSS, shadcn/ui, dan tema](docs/ui.md)
 - [API client, error, dan format](docs/api-client.md)
+- [Data fetching (TanStack Query)](docs/data-fetching.md)
