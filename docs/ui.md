@@ -8,8 +8,9 @@
   Konfigurasi CLI di `components.json`.
 - **next-themes** untuk tema `light` / `dark` / `system`.
 - **sonner** untuk toast.
-- Utilitas `cn()` dari paket `cn` (resmi shadcn, pengganti `clsx` + `tailwind-merge`),
-  diekspor ulang dari `@/lib/utils`.
+- Utilitas `cn()` dari paket `cn` (resmi shadcn, pengganti `clsx` + `tailwind-merge`).
+  Komponen hasil generate di `ui/` mengimpornya langsung dari `'cn'`; kode aplikasi
+  memakai `@/lib/utils` yang mengekspor ulang fungsi yang sama.
 
 ## Struktur
 
@@ -31,7 +32,13 @@ pnpm format
 - Jika CLI menambah dependency, patok versinya exact (`pnpm add -E paket@versi`).
 - File di `src/components/ui/` **tidak diedit manual**. Kebutuhan khusus dibuat sebagai
   komponen pembungkus di `src/components/common/`. Bila terpaksa mengubah file `ui/`,
-  catat alasannya di PR.
+  catat alasannya di PR dan di daftar di bawah, lalu ulangi perubahan setelah
+  `shadcn add --overwrite`.
+
+  Perubahan manual yang diizinkan saat ini:
+
+  - `dialog.tsx`: teks tombol tutup `Close` → `Tutup` (UI berbahasa Indonesia).
+
 - Aturan `@typescript-eslint/consistent-type-imports` dimatikan khusus untuk
   `src/components/ui/**` karena pola `import * as React from 'react'` bawaan shadcn.
 - Prettier (dengan `prettier-plugin-tailwindcss`) tetap merapikan file `ui/`, termasuk
@@ -47,8 +54,15 @@ Semua warna, radius, dan font memakai CSS variable di `src/app/globals.css`:
   `bg-destructive`), **bukan** warna mentah (`bg-zinc-900`, `#fff`), agar kedua tema konsisten.
 - Font: Geist lewat `next/font/google` (`--font-sans`), dipasang di `src/app/layout.tsx`.
 
-Kontras teks dasar memenuhi WCAG AA: `muted-foreground` di atas `background` sekitar
-4,7:1 (terang) dan 7,6:1 (gelap).
+Kontras (WCAG AA, teks ≥ 4,5:1):
+
+- `muted-foreground` di atas `background`: sekitar 4,7:1 (terang) dan 7,6:1 (gelap).
+- `--destructive` mode terang digelapkan dari bawaan shadcn (`oklch(0.577 0.245 27.325)`)
+  menjadi `oklch(0.49 0.2 27.325)`. Teks destructive di atas latar `destructive/10`
+  menjadi sekitar 5,8:1 dan 4,7:1 saat hover (`/20`); sebelumnya 4,0:1 dan 3,3:1.
+- **Belum memenuhi** WCAG 1.4.11 (kontras non-teks 3:1): `--border` dan `--input` mode
+  terang (`oklch(0.922 0 0)`) sekitar 1,3:1 di atas putih. Ini bawaan shadcn; ditinjau saat
+  pola form dibuat (W-06).
 
 ## Tema
 

@@ -3,6 +3,7 @@
 import { MonitorIcon, MoonIcon, SunIcon } from 'lucide-react';
 import { useTheme } from 'next-themes';
 
+import { THEMES, type ThemePreference } from '@/components/providers/theme-provider';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -14,11 +15,11 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 
-const OPTIONS = [
-  { value: 'light', label: 'Terang', Icon: SunIcon },
-  { value: 'dark', label: 'Gelap', Icon: MoonIcon },
-  { value: 'system', label: 'Ikuti sistem', Icon: MonitorIcon },
-] as const;
+const OPTION_META: Record<ThemePreference, { label: string; Icon: typeof SunIcon }> = {
+  light: { label: 'Terang', Icon: SunIcon },
+  dark: { label: 'Gelap', Icon: MoonIcon },
+  system: { label: 'Ikuti sistem', Icon: MonitorIcon },
+};
 
 /** Pilihan tema Terang / Gelap / Ikuti sistem. */
 export function ThemeToggle(): React.JSX.Element {
@@ -36,13 +37,20 @@ export function ThemeToggle(): React.JSX.Element {
       <DropdownMenuContent align="end" className="min-w-40">
         <DropdownMenuLabel>Tema</DropdownMenuLabel>
         <DropdownMenuSeparator />
-        <DropdownMenuRadioGroup value={theme ?? 'system'} onValueChange={setTheme}>
-          {OPTIONS.map(({ value, label, Icon }) => (
-            <DropdownMenuRadioItem key={value} value={value}>
-              <Icon aria-hidden="true" />
-              {label}
-            </DropdownMenuRadioItem>
-          ))}
+        <DropdownMenuRadioGroup
+          aria-label="Tema"
+          value={theme ?? 'system'}
+          onValueChange={setTheme}
+        >
+          {THEMES.map((value) => {
+            const { label, Icon } = OPTION_META[value];
+            return (
+              <DropdownMenuRadioItem key={value} value={value}>
+                <Icon aria-hidden="true" />
+                {label}
+              </DropdownMenuRadioItem>
+            );
+          })}
         </DropdownMenuRadioGroup>
       </DropdownMenuContent>
     </DropdownMenu>

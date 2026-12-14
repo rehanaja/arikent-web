@@ -62,7 +62,9 @@
   --muted-foreground: oklch(0.556 0 0);
   --accent: oklch(0.97 0 0);
   --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
+  /* Lebih gelap dari bawaan shadcn (0.577 0.245) agar teks destructive di atas latar
+     destructive/10 dan /20 memenuhi WCAG AA (lihat docs/ui.md). */
+  --destructive: oklch(0.49 0.2 27.325);
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
   --ring: oklch(0.708 0 0);
