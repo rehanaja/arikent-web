@@ -9,7 +9,16 @@ const ENV_ACCESS_MESSAGE =
   'process.env hanya boleh dibaca di src/config; gunakan serverEnv atau clientEnv (lihat docs/configuration.md).';
 
 export default defineConfig([
-  globalIgnores(['.next/', 'out/', 'build/', 'coverage/', 'node_modules/', 'next-env.d.ts']),
+  globalIgnores([
+    '.next/',
+    'out/',
+    'build/',
+    'coverage/',
+    'node_modules/',
+    'next-env.d.ts',
+    // Hasil generate `pnpm api:types`.
+    'src/lib/api/schema.d.ts',
+  ]),
 
   eslint.configs.recommended,
   // Aturan Next.js, React, React Hooks, jsx-a11y, dan import.
