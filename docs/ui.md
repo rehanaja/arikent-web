@@ -17,7 +17,8 @@
 ```
 src/components/
   ui/         # hasil generate shadcn — jangan diedit manual
-  common/     # komponen bersama milik aplikasi (mis. ThemeToggle)
+  common/     # komponen bersama milik aplikasi (mis. DataTable, ThemeToggle)
+  layout/     # app shell (lihat architecture.md)
   providers/  # provider React (mis. ThemeProvider)
 ```
 
@@ -115,7 +116,7 @@ const column = createDataColumns<ClientDto>();
 // Di luar komponen agar referensinya stabil.
 const columns = column.columns([
   column.accessor('name', { header: 'Nama' }),
-  column.accessor('phone', { header: 'Telepon' }),
+  column.accessor('waNumber', { header: 'WhatsApp' }),
 ]);
 
 export function ClientTable() {

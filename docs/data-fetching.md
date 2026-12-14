@@ -126,7 +126,7 @@ useMutation({ mutationFn: login, meta: { authRedirect: false } }); // 401 = pass
 ```
 
 - `errorToast: false`: tanpa toast global. Pakai untuk form yang menampilkan `fieldErrors`
-  sendiri (W-06) atau komponen yang menampilkan error inline.
+  sendiri ([forms.md](forms.md)) atau komponen yang menampilkan error inline.
 - `authRedirect: false`: `UNAUTHENTICATED` diperlakukan seperti error biasa (toast), bukan sesi
   berakhir.
 - Komponen tetap bisa membaca `error` dari hook untuk tampilan inline; toast global tetap muncul
@@ -134,21 +134,13 @@ useMutation({ mutationFn: login, meta: { authRedirect: false } }); // 401 = pass
 
 ### Sesi berakhir
 
-```ts
-import { useOnUnauthenticated } from '@/lib/query';
+`SessionProvider` sudah mendengarkan kejadian ini (`useOnUnauthenticated`) dan memuat ulang ke
+`/login?next=…` ([security.md](security.md)); halaman tidak perlu menanganinya lagi. Muat ulang
+penuh dipakai agar cache data pengguna ikut terbuang.
 
-useOnUnauthenticated(() => {
-  router.replace('/login');
-});
-```
-
-Saat logout, sesi berakhir, atau pengguna berganti, panggil `queryClient.clear()`: redirect di
-sisi klien tidak menghapus cache, sehingga pengguna berikutnya di tab yang sama bisa melihat data
+Kode logout atau pergantian pengguna yang ditambahkan nanti juga harus memuat ulang halaman atau
+memanggil `queryClient.clear()`, agar pengguna berikutnya di tab yang sama tidak melihat data
 pengguna sebelumnya.
-
-Listener dipanggil setiap kali query/mutation gagal dengan `UNAUTHENTICATED`; beberapa query
-bisa gagal bersamaan, jadi callback harus idempoten. Redirect ke login dipasang di alur auth
-(#9).
 
 ## Devtools
 

@@ -34,4 +34,6 @@ Playwright menjalankan sendiri `pnpm build`, server di port 3102, dan API tiruan
 butuh hasil build biasa. Untuk menguji terhadap arikent-api yang sudah berjalan, set
 `E2E_API_URL`, mis. `http://localhost:3000`.
 
+CI menjalankan `pnpm test:cov` dan `pnpm test:e2e` ([CONTRIBUTING.md](../CONTRIBUTING.md)).
+
 Belum dicakup e2e: alur mode `api` (login, 401, 403); itu diuji di level komponen.

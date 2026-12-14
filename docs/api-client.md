@@ -56,7 +56,7 @@ const client = await unwrap(api.GET('/api/v1/clients/{id}', { params: { path: { 
   memuat `/api/v1`, dan endpoint health ada di `/api/health` tanpa versi. Request dikirim
   same-origin ke `/api/*`, lalu diteruskan proxy Next.js ke arikent-api (lihat
   [configuration.md](configuration.md)). Cookie sesi ikut terkirim (`credentials: 'include'`).
-- Client ini dipakai di **browser** (Client Component, hook TanStack Query di W-05). Pemanggilan
+- Client ini dipakai di **browser** (Client Component, hook TanStack Query). Pemanggilan
   dari Server Component tidak membawa cookie pengguna dan belum didukung.
 - `unwrap` mengembalikan `data` atau melempar `ApiError`. Untuk respons 204 atau body kosong,
   `data` adalah `undefined`.
@@ -93,11 +93,11 @@ getter `fieldErrors` (array `FieldError` untuk `VALIDATION_FAILED`, selain itu k
 - `requestId` diambil dari body, atau dari header `X-Request-Id` bila body tidak memuatnya.
   Tampilkan atau catat nilainya agar masalah bisa dilacak di log API. Respons 500 dari proxy
   Next.js saat API mati tidak punya `requestId`.
-- `/api/health/ready` membalas 503 dengan body health check (bukan `ErrorResponse`), sehingga
-  menjadi `INVALID_RESPONSE`.
-- Untuk unit test (#11): openapi-fetch menyimpan `globalThis.fetch` saat client dibuat, jadi
-  `vi.stubGlobal('fetch')` setelah import tidak berpengaruh. Pakai msw, atau opsi `fetch` per
-  request.
+- `/api/health/ready` membalas 503 dengan body health check (bukan `ErrorResponse`). Untuk kasus
+  seperti ini, `unwrap(…, { acceptError: (body, status) => … })` mengembalikan body tersebut
+  sebagai hasil alih-alih melempar.
+- Di test, request dicegat MSW ([testing.md](testing.md)). openapi-fetch menyimpan
+  `globalThis.fetch` saat client dibuat, jadi `vi.stubGlobal('fetch')` tidak berpengaruh.
 
 ```ts
 import { ErrorCode, isApiError } from '@/lib/api';
@@ -107,7 +107,7 @@ try {
 } catch (error) {
   if (isApiError(error) && error.code === ErrorCode.VALIDATION_FAILED) {
     for (const { field, constraints } of error.fieldErrors) {
-      // tampilkan di field form (W-06)
+      // untuk form, pakai applyServerErrors (forms.md)
     }
   }
   throw error;

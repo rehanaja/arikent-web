@@ -1,5 +1,8 @@
 # Struktur route dan app shell
 
+Konvensi kode ada di [coding-standards.md](coding-standards.md); langkah membuat halaman modul di
+[adding-a-module.md](adding-a-module.md).
+
 ## Route
 
 ```
@@ -25,11 +28,8 @@ Route group `(app)` dan `(auth)` tidak muncul di URL.
 ## Menu
 
 Daftar menu ada di `src/config/navigation.ts`, mengikuti Figma "05 — Navigation Structure"
-(struktur Owner). Item tanpa `href` ditampilkan nonaktif. Saat halaman modul dibuat:
-
-1. Tambah `src/app/(app)/<modul>/page.tsx`.
-2. Isi `href` item tersebut (diperiksa typecheck lewat `typedRoutes`).
-3. Bungkus isi halaman dengan `<RequirePermission module="…">`.
+(struktur Owner). Item tanpa `href` ditampilkan nonaktif. Saat halaman modul dibuat, isi `href`
+item tersebut (diperiksa typecheck lewat `typedRoutes`).
 
 Judul header dan breadcrumb diturunkan dari daftar yang sama.
 

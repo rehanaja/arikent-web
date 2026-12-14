@@ -1,9 +1,11 @@
 import { PAGINATION } from '@/lib/api';
 
-export interface PaginationParams {
+// `type`, bukan `interface`: agar bisa langsung dipakai sebagai parameter query key.
+// eslint-disable-next-line @typescript-eslint/consistent-type-definitions
+export type PaginationParams = {
   page: number;
   limit: number;
-}
+};
 
 /** Bilangan bulat positif dari query string; selain itu `null`. */
 function positiveInteger(value: string | null): number | null {
