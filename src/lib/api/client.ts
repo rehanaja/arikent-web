@@ -5,6 +5,7 @@ import {
   invalidResponseError,
   isAbortError,
   isApiError,
+  isNetworkFailure,
   networkError,
 } from './errors';
 import type { paths } from './schema';
@@ -16,6 +17,9 @@ import type { paths } from './schema';
  * Base URL kosong: request same-origin ke `/api/*` yang diteruskan proxy Next.js ke
  * arikent-api (lihat docs/configuration.md). Karena itu client ini untuk kode yang
  * berjalan di browser (Client Component, hook TanStack Query).
+ *
+ * Tidak ada timeout default; kirim `signal` (dari TanStack Query, atau
+ * `AbortSignal.timeout(ms)`).
  */
 export const api = createClient<paths>({
   baseUrl: '',
@@ -24,19 +28,31 @@ export const api = createClient<paths>({
 });
 
 /**
- * Respons 2xx yang berisi body tetapi bukan JSON ditolak sebelum di-parse, agar
- * `ApiError` tetap membawa status dan `X-Request-Id` dari respons tersebut.
+ * Memeriksa body respons 2xx yang akan di-parse sebagai JSON sebelum openapi-fetch
+ * mem-parse-nya, agar body yang bukan JSON atau rusak menjadi `ApiError`
+ * (`INVALID_RESPONSE`) yang tetap membawa status dan `X-Request-Id` respons aslinya.
+ * Body kosong dibiarkan (hasilnya `data` undefined). Respons dengan `parseAs` selain
+ * `json` (unduhan file) tidak diperiksa.
  */
 const requireJsonBody: Middleware = {
-  onResponse({ response }) {
-    if (!response.ok || response.status === 204) return undefined;
-    if (response.headers.get('content-length') === '0') return undefined;
-    const contentType = response.headers.get('content-type') ?? '';
+  async onResponse({ request, response, options }) {
+    if (!response.ok || options.parseAs !== 'json') return undefined;
+    if (response.status === 204 || request.method === 'HEAD') return undefined;
+
+    const text = await response.clone().text();
+    if (text === '') return undefined;
+
+    const contentType = (response.headers.get('content-type') ?? '').toLowerCase();
     if (!contentType.includes('json')) {
       throw invalidResponseError(
         response,
         new Error(`Content-Type tidak didukung: ${contentType}`),
       );
+    }
+    try {
+      JSON.parse(text);
+    } catch (error) {
+      throw invalidResponseError(response, error);
     }
     return undefined;
   },
@@ -55,10 +71,11 @@ interface ApiResult<T> {
  *
  * - respons bukan 2xx → kode dari `ErrorResponse`, atau `INVALID_RESPONSE` bila body
  *   bukan `ErrorResponse` (mis. proxy membalas 500 teks saat API mati);
- * - respons 2xx dengan body bukan JSON → `INVALID_RESPONSE`;
- * - request tidak sampai ke server → `NETWORK_ERROR` (status 0).
+ * - respons 2xx dengan body bukan JSON atau JSON rusak → `INVALID_RESPONSE`;
+ * - request tidak sampai ke server atau timeout → `NETWORK_ERROR` (status 0).
  *
- * Pembatalan (`AbortError`) diteruskan apa adanya.
+ * Pembatalan (`AbortError`) dan error pemrograman (mis. body tidak bisa diserialisasi)
+ * diteruskan apa adanya. Untuk respons 204, `data` adalah `undefined`.
  *
  * @example
  * const page = await unwrap(api.GET('/api/v1/clients', { params: { query: { page: 1 } } }));
@@ -68,11 +85,7 @@ export async function unwrap<T>(request: Promise<ApiResult<T>>): Promise<T> {
   try {
     result = await request;
   } catch (error) {
-    if (isAbortError(error) || isApiError(error)) throw error;
-    // Body 2xx ber-Content-Type JSON tetapi rusak; selain itu kegagalan fetch.
-    if (error instanceof SyntaxError) {
-      throw invalidResponseError(new Response(null, { status: 200 }), error);
-    }
+    if (isAbortError(error) || isApiError(error) || !isNetworkFailure(error)) throw error;
     throw networkError(error);
   }
 

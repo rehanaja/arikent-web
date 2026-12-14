@@ -1,9 +1,11 @@
 import type { ErrorResponse, FieldError, ServerErrorCode } from './types';
 
+type ClientErrorCode = 'NETWORK_ERROR' | 'INVALID_RESPONSE';
+
 /**
  * Kode error yang dipakai klien untuk bercabang. Kode server sejajar dengan enum
- * `ErrorCode` arikent-api (dicek tipe: `satisfies` gagal bila backend menambah/menghapus
- * kode dan `pnpm api:types` dijalankan). Dua kode terakhir hanya ada di klien.
+ * `ErrorCode` arikent-api: setelah `pnpm api:types`, `satisfies` gagal bila backend
+ * menambah, menghapus, atau mengganti kode. Dua kode terakhir hanya ada di klien.
  */
 export const ErrorCode = {
   VALIDATION_FAILED: 'VALIDATION_FAILED',
@@ -15,29 +17,27 @@ export const ErrorCode = {
   BUSINESS_RULE_VIOLATION: 'BUSINESS_RULE_VIOLATION',
   RATE_LIMITED: 'RATE_LIMITED',
   INTERNAL_ERROR: 'INTERNAL_ERROR',
-  /** Request tidak sampai ke server: offline, DNS, koneksi ditolak. */
+  /** Request tidak sampai ke server: offline, DNS, koneksi ditolak, atau timeout. */
   NETWORK_ERROR: 'NETWORK_ERROR',
   /** Ada respons, tetapi bukan JSON yang dikenali (mis. proxy 500 teks saat API mati). */
   INVALID_RESPONSE: 'INVALID_RESPONSE',
-} as const satisfies Record<ServerErrorCode, ServerErrorCode> &
-  Record<'NETWORK_ERROR' | 'INVALID_RESPONSE', string>;
+} as const satisfies { [K in ServerErrorCode | ClientErrorCode]: K };
 
 export type ErrorCode = (typeof ErrorCode)[keyof typeof ErrorCode];
 
-const SERVER_CODES: ReadonlySet<string> = new Set<ServerErrorCode>([
-  'VALIDATION_FAILED',
-  'BAD_REQUEST',
-  'UNAUTHENTICATED',
-  'FORBIDDEN',
-  'NOT_FOUND',
-  'CONFLICT',
-  'BUSINESS_RULE_VIOLATION',
-  'RATE_LIMITED',
-  'INTERNAL_ERROR',
+const CLIENT_CODES: ReadonlySet<string> = new Set<ClientErrorCode>([
+  ErrorCode.NETWORK_ERROR,
+  ErrorCode.INVALID_RESPONSE,
 ]);
+
+/** Kode server diturunkan dari `ErrorCode` agar tidak ada daftar kedua yang bisa tertinggal. */
+const SERVER_CODES: ReadonlySet<string> = new Set(
+  Object.values(ErrorCode).filter((code) => !CLIENT_CODES.has(code)),
+);
 
 const MESSAGES = {
   network: 'Tidak dapat terhubung ke server. Periksa koneksi internet Anda, lalu coba lagi.',
+  timeout: 'Server terlalu lama merespons. Coba lagi beberapa saat lagi.',
   invalid: 'Server sedang tidak dapat melayani permintaan. Coba lagi beberapa saat lagi.',
 } as const;
 
@@ -122,11 +122,15 @@ export function errorFromResponse(response: Response, body: unknown): ApiError {
       path: body.path,
     });
   }
+  // Bukan ErrorResponse yang dikenali (mis. kode baru dari backend sebelum `pnpm api:types`):
+  // tetap ambil requestId dari body bila ada.
+  const bodyRequestId =
+    isRecord(body) && typeof body.requestId === 'string' ? body.requestId : null;
   return new ApiError({
     status: response.status,
     code: ErrorCode.INVALID_RESPONSE,
     message: MESSAGES.invalid,
-    requestId: headerRequestId,
+    requestId: bodyRequestId ?? headerRequestId,
   });
 }
 
@@ -141,12 +145,12 @@ export function invalidResponseError(response: Response, cause: unknown): ApiErr
   });
 }
 
-/** `ApiError` untuk request yang tidak sampai ke server. */
+/** `ApiError` untuk request yang tidak sampai ke server atau melewati batas waktu. */
 export function networkError(cause: unknown): ApiError {
   return new ApiError({
     status: 0,
     code: ErrorCode.NETWORK_ERROR,
-    message: MESSAGES.network,
+    message: isTimeoutError(cause) ? MESSAGES.timeout : MESSAGES.network,
     cause,
   });
 }
@@ -154,4 +158,17 @@ export function networkError(cause: unknown): ApiError {
 /** Request yang dibatalkan (`AbortSignal`) tidak dibungkus agar TanStack Query mengenalinya. */
 export function isAbortError(error: unknown): boolean {
   return error instanceof DOMException && error.name === 'AbortError';
+}
+
+/** Batas waktu dari `AbortSignal.timeout()`. */
+export function isTimeoutError(error: unknown): boolean {
+  return error instanceof DOMException && error.name === 'TimeoutError';
+}
+
+/**
+ * Kegagalan `fetch` sendiri (offline, DNS, koneksi ditolak, CORS) selalu `TypeError`.
+ * Error lain (bug kode, body yang tidak bisa diserialisasi) tidak dibungkus.
+ */
+export function isNetworkFailure(error: unknown): boolean {
+  return error instanceof TypeError || isTimeoutError(error);
 }
