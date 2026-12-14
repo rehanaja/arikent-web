@@ -12,9 +12,12 @@ const ENV_ACCESS_MESSAGE =
 export default defineConfig([
   globalIgnores([
     '.next/',
+    '.next-e2e/',
     'out/',
     'build/',
     'coverage/',
+    'test-results/',
+    'playwright-report/',
     'node_modules/',
     'next-env.d.ts',
     // Hasil generate `pnpm api:types`.

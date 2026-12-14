@@ -1,0 +1,114 @@
+import type { Route } from 'next';
+import {
+  ActivityIcon,
+  ArrowLeftRightIcon,
+  BriefcaseIcon,
+  CalendarCheckIcon,
+  CalendarDaysIcon,
+  ChartColumnIcon,
+  ClipboardListIcon,
+  ContactIcon,
+  FileTextIcon,
+  HeadphonesIcon,
+  HistoryIcon,
+  HouseIcon,
+  InboxIcon,
+  type LucideIcon,
+  MegaphoneIcon,
+  MicIcon,
+  PackageIcon,
+  ReceiptIcon,
+  SettingsIcon,
+  ShieldCheckIcon,
+  SpeakerIcon,
+  TruckIcon,
+  UsersIcon,
+  WalletIcon,
+} from 'lucide-react';
+
+import type { ModuleKey } from '@/lib/auth/permissions';
+
+export interface NavItem {
+  label: string;
+  icon: LucideIcon;
+  /** Modul hak akses; item disembunyikan tanpa hak View. */
+  module: ModuleKey;
+  /** Tanpa `href` berarti halamannya belum ada: ditampilkan nonaktif, tidak bisa diklik. */
+  href?: Route;
+}
+
+export interface NavGroup {
+  /** `null` untuk kelompok tanpa judul (Beranda). */
+  label: string | null;
+  items: NavItem[];
+}
+
+/**
+ * Urutan, nama, dan ikon mengikuti Figma "05 — Navigation Structure". Yang ditampilkan
+ * adalah struktur lengkap (Owner); sidebar menyaringnya menurut hak akses.
+ */
+export const NAVIGATION: NavGroup[] = [
+  {
+    label: null,
+    items: [{ label: 'Beranda', module: 'dashboard', icon: HouseIcon, href: '/dashboard' }],
+  },
+  {
+    label: 'Komersial',
+    items: [
+      { label: 'Clients', module: 'crm_clients', icon: ContactIcon },
+      { label: 'Vendors', module: 'crm_vendors', icon: BriefcaseIcon },
+      { label: 'Inquiry', module: 'inquiry', icon: InboxIcon },
+      { label: 'Booking', module: 'booking', icon: CalendarCheckIcon },
+      { label: 'Packages', module: 'packages', icon: PackageIcon },
+      { label: 'Marketing', module: 'marketing', icon: MegaphoneIcon },
+    ],
+  },
+  {
+    label: 'Resource',
+    items: [
+      { label: 'Scheduling', module: 'scheduling', icon: CalendarDaysIcon },
+      { label: 'Talent & Crew', module: 'talent_crew', icon: MicIcon },
+      { label: 'Sound System & Assets', module: 'sound_assets', icon: SpeakerIcon },
+      { label: 'Operators', module: 'operators', icon: HeadphonesIcon },
+      { label: 'Vendor Usage', module: 'vendor_usage', icon: TruckIcon },
+    ],
+  },
+  {
+    label: 'Operasional',
+    items: [{ label: 'Event Operations', module: 'event_operations', icon: ClipboardListIcon }],
+  },
+  {
+    label: 'Finance',
+    items: [
+      { label: 'Invoice', module: 'invoice', icon: FileTextIcon },
+      { label: 'Payment Tracking', module: 'payment_tracking', icon: WalletIcon },
+      { label: 'Income & Expenses', module: 'income_expenses', icon: ArrowLeftRightIcon },
+      { label: 'Honor & Event Cost Recap', module: 'honor_event_cost', icon: ReceiptIcon },
+      { label: 'Financial Reports', module: 'financial_reports', icon: ChartColumnIcon },
+    ],
+  },
+  {
+    label: 'Administrasi',
+    items: [
+      { label: 'User Management', module: 'user_management', icon: UsersIcon },
+      { label: 'Role & Permission', module: 'role_permission', icon: ShieldCheckIcon },
+      { label: 'Settings', module: 'settings', icon: SettingsIcon },
+      { label: 'Audit Log', module: 'audit_log', icon: HistoryIcon },
+      // Tidak ada di Figma. Data health publik; menu hanya tampil bagi yang melihat Settings.
+      { label: 'Status Sistem', module: 'settings', icon: ActivityIcon, href: '/sistem/status' },
+    ],
+  },
+];
+
+export function isActivePath(pathname: string, href: string): boolean {
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+/** Menu (beserta kelompoknya) yang memuat `pathname`. */
+export function findNavEntry(pathname: string): { group: NavGroup; item: NavItem } | null {
+  for (const group of NAVIGATION) {
+    const item = group.items.find((entry) => entry.href && isActivePath(pathname, entry.href));
+    if (item) return { group, item };
+  }
+  return null;
+}

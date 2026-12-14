@@ -1,0 +1,55 @@
+name: Feature / Task
+description: Pekerjaan baru yang berasal dari planning yang sudah disetujui.
+title: 'feat: '
+labels: ['enhancement']
+body:
+  - type: textarea
+    id: tujuan
+    attributes:
+      label: Tujuan
+      description: Hasil apa yang ingin dicapai.
+    validations:
+      required: true
+  - type: textarea
+    id: ruang-lingkup
+    attributes:
+      label: Ruang Lingkup
+      description: Apa saja yang dikerjakan.
+    validations:
+      required: true
+  - type: textarea
+    id: di-luar-scope
+    attributes:
+      label: Di Luar Scope
+      description: Apa yang sengaja tidak dikerjakan.
+  - type: textarea
+    id: ketergantungan
+    attributes:
+      label: Ketergantungan
+      description: Issue lain yang harus selesai lebih dulu (mis. #2).
+  - type: textarea
+    id: hasil
+    attributes:
+      label: Hasil yang Diharapkan
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance Criteria
+      description: Gunakan checklist `- [ ]`.
+      value: |
+        - [ ]
+    validations:
+      required: true
+  - type: textarea
+    id: testing
+    attributes:
+      label: Testing
+    validations:
+      required: true
+  - type: textarea
+    id: dokumentasi
+    attributes:
+      label: Dokumentasi
+      description: Dokumen yang perlu dibuat atau diperbarui.

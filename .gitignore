@@ -4,6 +4,7 @@ node_modules/
 
 # Next.js build output
 .next/
+.next-e2e/
 out/
 build/
 *.tsbuildinfo
@@ -12,6 +13,8 @@ next-env.d.ts
 
 # Test, coverage & cache
 coverage/
+test-results/
+playwright-report/
 .eslintcache
 
 # Environment: semua .env diabaikan kecuali contoh.

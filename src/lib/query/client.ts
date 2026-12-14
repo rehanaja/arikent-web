@@ -1,7 +1,7 @@
 import { environmentManager, MutationCache, QueryCache, QueryClient } from '@tanstack/react-query';
 
 import { handleGlobalError } from './error-handler';
-import { isClientError, shouldRetryQuery } from './retry';
+import { isClientError, isForbiddenError, shouldRetryQuery } from './retry';
 
 /** Data dianggap segar 30 detik: navigasi bolak-balik tidak memicu request ulang. */
 export const DEFAULT_STALE_TIME_MS = 30_000;
@@ -10,6 +10,8 @@ export function makeQueryClient(): QueryClient {
   return new QueryClient({
     queryCache: new QueryCache({
       onError: (error, query) => {
+        // Sudah ditampilkan sebagai halaman 403 lewat `throwOnError`.
+        if (isForbiddenError(error)) return;
         // queryHash sebagai ID toast: kegagalan berulang query yang sama tidak menumpuk.
         handleGlobalError(error, query.meta, query.queryHash);
       },
@@ -23,6 +25,8 @@ export function makeQueryClient(): QueryClient {
       queries: {
         staleTime: DEFAULT_STALE_TIME_MS,
         retry: shouldRetryQuery,
+        // 403 diteruskan ke error boundary, yang menampilkan halaman akses ditolak.
+        throwOnError: isForbiddenError,
         // Aktif karena data ERP diubah banyak pengguna. Query yang gagal selalu dianggap
         // basi (staleTime tidak membatasinya), jadi yang gagal 4xx dikecualikan agar tidak
         // diminta ulang dan memunculkan toast setiap kembali ke tab.

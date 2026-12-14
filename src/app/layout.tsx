@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Geist } from 'next/font/google';
+import { Inter } from 'next/font/google';
 import type { ReactNode } from 'react';
 
 import { QueryProvider } from '@/components/providers/query-provider';
@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils';
 
 import './globals.css';
 
-const geistSans = Geist({ subsets: ['latin'], variable: '--font-sans' });
+const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
 
 export const metadata: Metadata = {
   title: {
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     // suppressHydrationWarning: next-themes menambah class tema di <html> sebelum hydration.
-    <html lang="id" className={cn('font-sans', geistSans.variable)} suppressHydrationWarning>
+    <html lang="id" className={cn('font-sans', inter.variable)} suppressHydrationWarning>
       <body className="min-h-dvh antialiased">
         <ThemeProvider>
           <QueryProvider>{children}</QueryProvider>

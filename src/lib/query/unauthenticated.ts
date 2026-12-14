@@ -25,7 +25,7 @@ export function onUnauthenticated(listener: Listener): () => void {
 
 /**
  * Menjalankan `callback` setiap kali query/mutation gagal dengan `UNAUTHENTICATED`
- * (sesi tidak ada atau kedaluwarsa). Dipakai alur login (#9) untuk redirect ke login.
+ * (sesi tidak ada atau kedaluwarsa). Dipakai `SessionProvider` untuk mengalihkan ke login.
  * Beberapa query bisa gagal bersamaan; `callback` sebaiknya idempoten.
  */
 export function useOnUnauthenticated(callback: Listener): void {

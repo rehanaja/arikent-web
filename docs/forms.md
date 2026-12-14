@@ -43,8 +43,11 @@ const onSubmit = form.handleSubmit(async (values) => {
 
 Aturan:
 
-- `defaultValues` **wajib memuat semua field** (termasuk opsional, mis. `''`): input tetap
-  terkontrol, dan `applyServerErrors` memakai key-nya untuk mengenali nama field.
+- `defaultValues` **wajib memuat semua field** (termasuk opsional, mis. `''`) agar input tetap
+  terkontrol.
+- Field opsional yang dibiarkan kosong berisi `''`, bukan `undefined`, sehingga
+  `z.string().min(3).optional()` atau `z.email().optional()` menolaknya dengan "Wajib diisi".
+  Bungkus dengan `z.preprocess((v) => (v === '' ? undefined : v), z.email().optional())`.
 - `noValidate` pada `<form>`: validasi dan pesannya dari Zod, bukan browser.
 - `await mutateAsync` di dalam `handleSubmit` agar `isSubmitting` bertahan sampai selesai;
   selama itu tombol nonaktif dan input `readOnly`.
@@ -71,7 +74,7 @@ Kontrol lain (select, checkbox, textarea) dibuat mengikuti pola `FormInput` saat
 | Error                               | Tampil di                                    |
 | ----------------------------------- | -------------------------------------------- |
 | `VALIDATION_FAILED`                 | Bawah field (`items[0].qty` → `items.0.qty`) |
-| Field server yang tidak ada di form | Error form: pesan server + `field: pesan`    |
+| Field tanpa input yang terpasang    | Error form: pesan server + `field: pesan`    |
 | `CONFLICT` dengan `details.fields`  | Bawah field: "Sudah digunakan"               |
 | `CONFLICT` tanpa field yang dikenal | Error form: pesan server                     |
 | `ApiError` lain                     | Error form: pesan server + ID permintaan     |
@@ -85,8 +88,10 @@ Catatan tentang arikent-api:
 
 - Pesan validasi dikirim apa adanya dari server. Sebagian masih berbahasa Inggris (pesan
   bawaan class-validator); perbaikannya di arikent-api.
-- `details.fields` pada `CONFLICT` berasal dari Prisma dan bisa berisi nama constraint atau
-  kosong. Dalam kasus itu pesan server tampil di error form.
+- `details.fields` pada `CONFLICT` diambil API dari `meta.target` Prisma. Dengan driver adapter
+  (`@prisma/adapter-pg`) nilainya diperkirakan kosong (belum diuji ke database), sehingga pesan
+  server tampil di error form. Pesan "Sudah digunakan" di demo memakai data rekaan; agar tampil di
+  data asli, arikent-api perlu mengirim nama field.
 
 ## Pesan validasi
 
@@ -94,6 +99,9 @@ Catatan tentang arikent-api:
 umum ("Wajib diisi", "Minimal 3 karakter"). Dipasang global di browser lewat
 `src/instrumentation-client.ts`. Pesan di skema tetap menang:
 `z.string().min(1, 'Nama klien wajib diisi')`.
+
+Di kode klien impor Zod dengan `import * as z from 'zod'`. `import { z } from 'zod'` membawa
+semua locale (~50 bahasa) ke bundle browser.
 
 ## Kontras batas field
 

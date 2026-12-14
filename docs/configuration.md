@@ -5,11 +5,12 @@
 Salin `.env.example` ke `.env.local`, lalu sesuaikan. Semua file `.env*` kecuali
 `.env.example` diabaikan git.
 
-| Variabel  | Wajib | Contoh                  | Keterangan                                                                   |
-| --------- | ----- | ----------------------- | ---------------------------------------------------------------------------- |
-| `API_URL` | ya    | `http://localhost:3000` | Origin arikent-api (**tanpa** `/api`). Khusus server. Tujuan proxy `/api/*`. |
+| Variabel                | Wajib | Contoh                  | Keterangan                                                                   |
+| ----------------------- | ----- | ----------------------- | ---------------------------------------------------------------------------- |
+| `API_URL`               | ya    | `http://localhost:3000` | Origin arikent-api (**tanpa** `/api`). Khusus server. Tujuan proxy `/api/*`. |
+| `NEXT_PUBLIC_AUTH_MODE` | tidak | `api`                   | `dev` atau `api`, di-inline saat build ([security.md](security.md#mode)).    |
 
-Belum ada variabel `NEXT_PUBLIC_*`.
+Variabel khusus smoke test (`E2E_*`) ada di [testing.md](testing.md).
 
 ### Validasi
 
