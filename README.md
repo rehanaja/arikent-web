@@ -15,6 +15,8 @@ Backend-nya ada di [arikent-api](https://github.com/rehanaja/arikent-api).
 | React           | 19.3                         |
 | TypeScript      | 6.0 (strict)                 |
 | ESLint/Prettier | 10 / 3                       |
+| Tailwind CSS    | 4.3                          |
+| shadcn/ui       | CLI 4.24, base Radix         |
 
 Semua versi dependency dipatok exact. TypeScript tetap 6.0 karena `typescript-eslint` dan
 `eslint-config-next` belum mendukung TypeScript 7.
@@ -58,8 +60,17 @@ Port 3001 dipakai karena port 3000 dipakai arikent-api.
 
 ```
 src/
-  app/        # route App Router (layout, page)
+  app/              # route App Router (layout, page)
+  components/
+    ui/             # komponen shadcn/ui hasil generate
+    common/         # komponen bersama aplikasi
+    providers/      # provider React (tema)
+  lib/              # utilitas (cn)
+docs/               # dokumentasi teknis
 ```
 
-Struktur lengkap (`components/`, `features/`, `lib/`, `config/`) ditambahkan bertahap
-pada W-02..W-10.
+Struktur lengkap (`features/`, `config/`, `lib/api`, dll.) ditambahkan bertahap pada W-03..W-10.
+
+## Dokumentasi
+
+- [UI: Tailwind CSS, shadcn/ui, dan tema](docs/ui.md)

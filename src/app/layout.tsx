@@ -1,7 +1,14 @@
 import type { Metadata } from 'next';
+import { Geist } from 'next/font/google';
 import type { ReactNode } from 'react';
 
+import { ThemeProvider } from '@/components/providers/theme-provider';
+import { Toaster } from '@/components/ui/sonner';
+import { cn } from '@/lib/utils';
+
 import './globals.css';
+
+const geistSans = Geist({ subsets: ['latin'], variable: '--font-sans' });
 
 export const metadata: Metadata = {
   title: {
@@ -13,8 +20,14 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="id">
-      <body>{children}</body>
+    // suppressHydrationWarning: next-themes menambah class tema di <html> sebelum hydration.
+    <html lang="id" className={cn('font-sans', geistSans.variable)} suppressHydrationWarning>
+      <body className="min-h-dvh antialiased">
+        <ThemeProvider>
+          {children}
+          <Toaster richColors closeButton />
+        </ThemeProvider>
+      </body>
     </html>
   );
 }
