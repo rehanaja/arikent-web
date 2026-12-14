@@ -102,3 +102,46 @@ Varian `link` (`text-primary`) di atas panel kaca pada bagian latar paling jingg
 
 `/ui-demo` menampilkan komponen dasar di semua tema (tidak diindeks mesin pencari).
 Halaman ini berada di luar app shell dan tidak ada di menu.
+
+## DataTable
+
+`DataTable` (`@/components/common/data-table`) untuk semua endpoint daftar. Halaman baru cukup
+mendefinisikan kolom dan query:
+
+```tsx
+'use client';
+
+const column = createDataColumns<ClientDto>();
+// Di luar komponen agar referensinya stabil.
+const columns = column.columns([
+  column.accessor('name', { header: 'Nama' }),
+  column.accessor('phone', { header: 'Telepon' }),
+]);
+
+export function ClientTable() {
+  return (
+    <DataTable
+      label="Daftar klien"
+      columns={columns}
+      getRowId={(client) => client.id}
+      query={(params) =>
+        queryOptions({
+          queryKey: clientKeys.list(params),
+          queryFn: ({ signal }) =>
+            unwrap(api.GET('/api/v1/clients', { params: { query: params }, signal })),
+        })
+      }
+    />
+  );
+}
+```
+
+- `page` dan `limit` disimpan di URL (`usePaginationParams`), jadi bisa dimuat ulang dan dibagikan.
+  Nilai tidak valid memakai default (1 dan 20), `limit` di atas 100 dipangkas ke 100.
+- Halaman yang memakai tabel harus membungkusnya dengan `<Suspense>`.
+- Satu halaman hanya bisa memuat satu `DataTable` (nama parameter URL sama).
+- Loading, kosong, halaman di luar jangkauan, dan error (dengan "Coba lagi") sudah ditangani;
+  error tidak memunculkan toast global.
+- Kolom angka/uang: `meta: { align: 'right' }`.
+- Parameter filter yang ditambahkan nanti harus ikut masuk query key dan mengembalikan `page` ke 1.
+  Pengurutan belum tersedia.

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
 
 import { ThemeToggle } from '@/components/common/theme-toggle';
 import { Badge } from '@/components/ui/badge';
@@ -42,6 +43,7 @@ import {
 
 import { DemoControls } from './demo-controls';
 import { DemoForm } from './demo-form';
+import { DemoTable } from './demo-table';
 import { DemoToastButton } from './demo-toast-button';
 
 // Halaman contoh komponen dasar; di luar app shell dan tidak ada di menu.
@@ -221,6 +223,10 @@ export default function UiDemoPage() {
             ))}
           </TableBody>
         </Table>
+        <h3 className="text-base font-semibold">DataTable</h3>
+        <Suspense fallback={<Skeleton className="h-40 w-full" />}>
+          <DemoTable />
+        </Suspense>
       </section>
     </main>
   );
