@@ -15,6 +15,7 @@ import { useCan } from '@/lib/auth';
 import { formatDateTime, formatRupiah } from '@/lib/format';
 
 import {
+  type Booking,
   type BookingEvent,
   bookingKeys,
   bookingQuery,
@@ -83,7 +84,13 @@ function EventItem({
 }
 
 /** `related`: bagian dari fitur lain (invoice, WhatsApp), dipasang oleh halaman. */
-export function BookingDetail({ id, related }: { id: string; related?: ReactNode }) {
+export function BookingDetail({
+  id,
+  related,
+}: {
+  id: string;
+  related?: (booking: Booking) => ReactNode;
+}) {
   const booking = useQuery(bookingQuery(id));
   const canEdit = useCan('booking', 'E');
   const canCancel = useCan('booking', 'D');
@@ -168,7 +175,7 @@ export function BookingDetail({ id, related }: { id: string; related?: ReactNode
                 ))}
               </ul>
             </Section>
-            {related}
+            {related?.(data)}
           </>
         )}
       </QueryState>
