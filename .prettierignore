@@ -7,3 +7,5 @@ pnpm-lock.yaml
 next-env.d.ts
 *.tsbuildinfo
 .eslintcache
+# Hasil generate `pnpm api:types`
+src/lib/api/schema.d.ts

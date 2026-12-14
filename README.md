@@ -17,6 +17,7 @@ Backend-nya ada di [arikent-api](https://github.com/rehanaja/arikent-api).
 | ESLint/Prettier | 10 / 3                       |
 | Tailwind CSS    | 4.3                          |
 | shadcn/ui       | CLI 4.24, base Radix         |
+| openapi-fetch   | 0.17 (+ openapi-typescript)  |
 
 Semua versi dependency dipatok exact. TypeScript tetap 6.0 karena `typescript-eslint` dan
 `eslint-config-next` belum mendukung TypeScript 7.
@@ -58,6 +59,7 @@ Request ke `/api/*` diteruskan ke arikent-api (`API_URL`), lihat
 | `pnpm format`       | Merapikan kode dengan Prettier                    |
 | `pnpm format:check` | Memeriksa format tanpa mengubah file              |
 | `pnpm typecheck`    | Membuat tipe route Next.js lalu menjalankan `tsc` |
+| `pnpm api:types`    | Membuat ulang tipe API dari OpenAPI arikent-api   |
 
 ## Struktur
 
@@ -69,13 +71,18 @@ src/
     common/         # komponen bersama aplikasi
     providers/      # provider React (tema)
   config/           # env tervalidasi Zod (server/klien)
-  lib/              # utilitas (cn)
+  lib/
+    api/            # client arikent-api, ApiError, tipe OpenAPI
+    format/         # format uang (IDR) dan tanggal (Asia/Jakarta)
+    utils.ts        # cn
+scripts/            # script tooling (api:types)
 docs/               # dokumentasi teknis
 ```
 
-Struktur lengkap (`features/`, `lib/api`, dll.) ditambahkan bertahap pada W-04..W-10.
+Struktur lengkap (`features/`, dll.) ditambahkan bertahap pada W-04..W-10.
 
 ## Dokumentasi
 
 - [Konfigurasi dan proxy API](docs/configuration.md)
 - [UI: Tailwind CSS, shadcn/ui, dan tema](docs/ui.md)
+- [API client, error, dan format](docs/api-client.md)

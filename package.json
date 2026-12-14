@@ -17,7 +17,8 @@
     "lint:fix": "eslint . --fix",
     "format": "prettier . --write",
     "format:check": "prettier . --check",
-    "typecheck": "next typegen && tsc --noEmit"
+    "typecheck": "next typegen && tsc --noEmit",
+    "api:types": "node scripts/api-types.mjs"
   },
   "dependencies": {
     "class-variance-authority": "0.7.1",
@@ -25,6 +26,7 @@
     "lucide-react": "1.91.0",
     "next": "16.5.1",
     "next-themes": "0.4.6",
+    "openapi-fetch": "0.17.0",
     "radix-ui": "1.8.4",
     "react": "19.3.1",
     "react-dom": "19.3.1",
@@ -42,6 +44,7 @@
     "eslint": "10.17.0",
     "eslint-config-next": "16.5.1",
     "eslint-config-prettier": "10.2.0",
+    "openapi-typescript": "7.13.0",
     "postcss": "8.5.35",
     "prettier": "3.10.2",
     "prettier-plugin-tailwindcss": "0.8.1",
