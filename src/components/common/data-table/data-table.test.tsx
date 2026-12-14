@@ -1,7 +1,7 @@
 import { queryOptions } from '@tanstack/react-query';
 import { screen, within } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
-import { Component, type ReactNode } from 'react';
+import { Component, type ReactNode, useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { ErrorFallback } from '@/components/common/error-fallback';
@@ -68,6 +68,24 @@ class Boundary extends Component<{ children: ReactNode }, { error: unknown }> {
       this.props.children
     );
   }
+}
+
+/** Meniru pergi lalu kembali ke halaman (boundary dan tabel dipasang ulang). */
+function Revisit() {
+  const [open, setOpen] = useState(true);
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => {
+          setOpen((value) => !value);
+        }}
+      >
+        Pindah halaman
+      </button>
+      {open ? <Boundary>{table}</Boundary> : null}
+    </>
+  );
 }
 
 describe('DataTable', () => {
@@ -152,6 +170,25 @@ describe('DataTable', () => {
     renderWithProviders(<Boundary>{table}</Boundary>);
 
     expect(await screen.findByRole('heading', { name: 'Akses ditolak' })).toBeInTheDocument();
+  });
+});
+
+describe('setelah 403', () => {
+  it('bertanya lagi ke API saat halaman dikunjungi ulang', async () => {
+    serveClients();
+    server.use(
+      http.get('*/api/v1/clients', () => errorBody(403, 'FORBIDDEN', 'Tidak boleh'), {
+        once: true,
+      }),
+    );
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    const { user } = renderWithProviders(<Revisit />);
+    await screen.findByRole('heading', { name: 'Akses ditolak' });
+
+    await user.click(screen.getByRole('button', { name: 'Pindah halaman' }));
+    await user.click(screen.getByRole('button', { name: 'Pindah halaman' }));
+
+    expect(await screen.findByRole('cell', { name: 'Klien 1' })).toBeInTheDocument();
   });
 });
 

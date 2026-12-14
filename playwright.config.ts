@@ -40,6 +40,7 @@ export default defineConfig({
       env: {
         API_URL: realApi ?? `http://127.0.0.1:${String(API_PORT)}`,
         NEXT_PUBLIC_AUTH_MODE: 'dev',
+        ALLOW_DEV_AUTH_BUILD: '1',
       },
     },
   ],

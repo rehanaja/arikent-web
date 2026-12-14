@@ -21,8 +21,22 @@ function isUnhealthyReport(body: unknown, status: number): body is Health {
   );
 }
 
-const withTimeout = (signal: AbortSignal) =>
-  AbortSignal.any([signal, AbortSignal.timeout(TIMEOUT_MS)]);
+// Tanpa `AbortSignal.any`: browser target Next.js (mis. Safari 16) belum mendukungnya.
+function withTimeout(signal: AbortSignal): AbortSignal {
+  const controller = new AbortController();
+  const timer = setTimeout(() => {
+    controller.abort(new DOMException('Waktu habis', 'TimeoutError'));
+  }, TIMEOUT_MS);
+  signal.addEventListener(
+    'abort',
+    () => {
+      clearTimeout(timer);
+      controller.abort(signal.reason);
+    },
+    { once: true },
+  );
+  return controller.signal;
+}
 
 // Status harus mencerminkan pemeriksaan terakhir: tanpa retry, dan kegagalan tampil di halaman.
 const common = {

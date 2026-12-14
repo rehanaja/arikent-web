@@ -23,7 +23,7 @@ jobs:
   verify:
     name: Verify
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
 
     steps:
       # Action dipin ke commit SHA (tag hanya sebagai komentar); Dependabot memperbaruinya.
@@ -61,8 +61,9 @@ jobs:
       - name: Build
         run: pnpm build
 
+      # Tanpa `--with-deps`: image ubuntu-latest sudah memuat pustakanya (apt makan ±10 menit).
       - name: Install Chromium
-        run: pnpm exec playwright install --with-deps chromium
+        run: pnpm exec playwright install --only-shell chromium
 
       # Membangun ulang dengan mode auth `dev`, menjalankan server, lalu menguji terhadap
       # API tiruan (lihat playwright.config.ts).

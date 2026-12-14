@@ -102,7 +102,8 @@ Varian `link` (`text-primary`) di atas panel kaca pada bagian latar paling jingg
 ## Halaman contoh
 
 `/ui-demo` menampilkan komponen dasar di semua tema (tidak diindeks mesin pencari).
-Halaman ini berada di luar app shell dan tidak ada di menu.
+Halaman ini berada di luar app shell, tidak ada di menu, dan hanya ada pada mode auth `dev`
+(404 pada build biasa).
 
 ## DataTable
 

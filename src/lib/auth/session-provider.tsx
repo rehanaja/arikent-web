@@ -1,12 +1,12 @@
 'use client';
 
-import { useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import { KeyRoundIcon, TriangleAlertIcon } from 'lucide-react';
 import { createContext, type ReactNode, useContext } from 'react';
 
 import { EmptyState } from '@/components/common/empty-state';
 import { Button } from '@/components/ui/button';
-import { ErrorCode, isApiError } from '@/lib/api';
+import { api, ErrorCode, isApiError, unwrap } from '@/lib/api';
 import { useOnUnauthenticated } from '@/lib/query';
 
 import { authMode } from './mode';
@@ -24,6 +24,26 @@ const defaultSource = authMode === 'api' ? apiSessionSource : devSessionSource;
 function redirectToLogin() {
   const { pathname, search, hash } = window.location;
   replaceLocation(loginPath(`${pathname}${search}${hash}`));
+}
+
+function LogoutButton() {
+  const logout = useMutation({
+    mutationFn: () => unwrap(api.POST('/api/v1/auth/logout')),
+    onSuccess: () => {
+      replaceLocation('/login');
+    },
+  });
+  return (
+    <Button
+      variant="outline"
+      disabled={logout.isPending}
+      onClick={() => {
+        logout.mutate();
+      }}
+    >
+      Keluar
+    </Button>
+  );
 }
 
 /**
@@ -58,6 +78,7 @@ export function SessionProvider({
             icon={KeyRoundIcon}
             title="Ganti password sementara"
             description="Akun ini harus mengganti password sebelum dipakai. Form ganti password belum tersedia; hubungi administrator."
+            action={<LogoutButton />}
           />
         </main>
       );

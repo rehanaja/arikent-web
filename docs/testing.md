@@ -30,8 +30,8 @@ pnpm exec playwright install chromium
 Atau pakai Chrome terpasang dengan env `E2E_BROWSER_CHANNEL=chrome`.
 
 Playwright menjalankan sendiri `pnpm build`, server di port 3102, dan API tiruan di port 3101
-(`e2e/mock-api.ts`). Build memakai mode auth `dev`; setelahnya jalankan `pnpm build` lagi bila
-butuh hasil build biasa. Untuk menguji terhadap arikent-api yang sudah berjalan, set
+(`e2e/mock-api.ts`). Build memakai mode auth `dev` dan ditaruh di `.next-e2e`, jadi tidak
+menimpa hasil `pnpm build`. Untuk menguji terhadap arikent-api yang sudah berjalan, set
 `E2E_API_URL`, mis. `http://localhost:3000`.
 
 CI menjalankan `pnpm test:cov` dan `pnpm test:e2e` ([CONTRIBUTING.md](../CONTRIBUTING.md)).

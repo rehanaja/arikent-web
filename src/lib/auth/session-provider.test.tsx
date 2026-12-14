@@ -72,6 +72,20 @@ describe('SessionProvider', () => {
     expect(screen.queryByText('Dhea Uji')).not.toBeInTheDocument();
   });
 
+  it('tetap bisa keluar saat wajib ganti password', async () => {
+    server.use(
+      http.get('*/api/v1/auth/me', () => HttpResponse.json({ ...me, mustChangePassword: true })),
+      http.post('*/api/v1/auth/logout', () => new HttpResponse(null, { status: 204 })),
+    );
+
+    renderApiSession();
+    await userEvent.click(await screen.findByRole('button', { name: 'Keluar' }));
+
+    await waitFor(() => {
+      expect(replaceLocation).toHaveBeenCalledWith('/login');
+    });
+  });
+
   it('menawarkan coba lagi bila sesi tidak bisa diperiksa', async () => {
     server.use(http.get('*/api/v1/auth/me', () => HttpResponse.json(me)));
     server.use(http.get('*/api/v1/auth/me', () => HttpResponse.error(), { once: true }));

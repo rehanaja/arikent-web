@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 
 import { ThemeToggle } from '@/components/common/theme-toggle';
@@ -40,6 +41,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import { authMode } from '@/lib/auth/mode';
 
 import { DemoControls } from './demo-controls';
 import { DemoForm } from './demo-form';
@@ -59,6 +61,9 @@ const SAMPLE_ROWS = [
 ] as const;
 
 export default function UiDemoPage() {
+  // Halaman contoh untuk pengembangan saja.
+  if (authMode !== 'dev') notFound();
+
   return (
     <main className="mx-auto flex max-w-4xl flex-col gap-8 p-6 md:p-8">
       <header className="flex items-center justify-between gap-4 rounded-2xl glass-bar p-4">

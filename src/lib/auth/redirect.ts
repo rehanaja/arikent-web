@@ -11,11 +11,13 @@ export function safeNextPath(value: string | null | undefined): string {
   if (!value?.startsWith('/')) return DEFAULT_AFTER_LOGIN;
   const url = new URL(value, BASE);
   const path = `${url.pathname}${url.search}${url.hash}`;
+  const pathname = url.pathname.replace(/\/+$/, '');
   const unsafe =
     url.origin !== BASE ||
     path.startsWith('//') ||
-    url.pathname === '/login' ||
-    url.pathname.startsWith('/api/');
+    pathname === '/login' ||
+    pathname === '/api' ||
+    pathname.startsWith('/api/');
   return unsafe ? DEFAULT_AFTER_LOGIN : path;
 }
 

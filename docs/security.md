@@ -19,11 +19,13 @@ Jangan menganggap data aman karena UI tidak menampilkannya.
 - `UNAUTHENTICATED` dari query/mutation mana pun memuat ulang ke `/login?next=…`, sehingga cache
   data pengguna terbuang.
 - `next` disaring `safeNextPath()`: hanya path di aplikasi ini. Form masuk wajib memakainya.
-- Akun yang masih wajib ganti password hanya melihat pemberitahuan.
+- Akun yang masih wajib ganti password hanya melihat pemberitahuan dan tombol Keluar.
 
 ### Mode
 
-`NEXT_PUBLIC_AUTH_MODE` (dibaca saat build):
+`NEXT_PUBLIC_AUTH_MODE` ditentukan `next.config.ts` dan ditanam ke bundle klien, server, dan proxy;
+mengubah env saat `next start` tidak berpengaruh. Build production ber-mode `dev` ditolak, kecuali
+`ALLOW_DEV_AUTH_BUILD=1` (dipakai smoke test; hasilnya di `.next-e2e`, bukan `.next`).
 
 | Nilai | Perilaku                                                               |
 | ----- | ---------------------------------------------------------------------- |

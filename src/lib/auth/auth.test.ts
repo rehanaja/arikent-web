@@ -32,6 +32,8 @@ describe('safeNextPath', () => {
     '/a/..//jahat.id',
     '/login?next=/x',
     '/api/v1/auth/logout',
+    '/api',
+    '/login/',
   ])('mengganti %j dengan beranda', (value) => {
     expect(safeNextPath(value)).toBe('/dashboard');
   });

@@ -2,7 +2,7 @@
 import { NextRequest } from 'next/server';
 import { describe, expect, it, vi } from 'vitest';
 
-import { proxy } from './proxy';
+import { config, proxy } from './proxy';
 
 vi.mock('@/lib/auth/mode', () => ({ authMode: 'api', SESSION_COOKIE: 'arikent_sid' }));
 
@@ -19,4 +19,19 @@ describe('proxy', () => {
   it('meneruskan request yang membawa cookie sesi', () => {
     expect(proxy(request('arikent_sid=x')).headers.get('location')).toBeNull();
   });
+});
+
+describe('matcher proxy', () => {
+  const matcher = new RegExp(`^${config.matcher[0] ?? ''}$`);
+
+  it.each(['/dashboard', '/clients', '/login-history', '/ui-demo-lain'])('menjaga %s', (path) => {
+    expect(matcher.test(path)).toBe(true);
+  });
+
+  it.each(['/login', '/login/', '/ui-demo', '/api/v1/auth/me', '/_next/static/a.js'])(
+    'melewatkan %s',
+    (path) => {
+      expect(matcher.test(path)).toBe(false);
+    },
+  );
 });
