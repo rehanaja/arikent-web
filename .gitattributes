@@ -22,3 +22,6 @@
 
 # Lockfile: tandai sebagai generated agar diff PR lebih ringkas.
 pnpm-lock.yaml linguist-generated=true -diff
+
+# Tipe hasil `pnpm api:types`: tandai generated agar diff PR lebih ringkas.
+src/lib/api/schema.d.ts linguist-generated=true

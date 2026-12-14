@@ -18,6 +18,8 @@ pnpm api:types path/ke/openapi.json # dari file lain
 - Repo arikent-api diharapkan berada di sebelah repo ini (`../arikent-api`).
 - Utamakan `--git origin/main` agar tipe hanya memuat endpoint yang sudah di-merge di API.
   Working tree arikent-api bisa berisi endpoint yang belum selesai.
+- Header `schema.d.ts` mencatat sumbernya, termasuk SHA commit arikent-api bila memakai `--git`.
+  Jalankan `git -C ../arikent-api fetch origin` dulu agar `origin/main` terbaru.
 - Commit `schema.d.ts` bersama perubahan yang memakainya. Bila kontrak API berubah, jalankan
   ulang script lalu `pnpm typecheck`: perbedaan kontrak muncul sebagai error tipe.
 - Script memakai API programatik openapi-typescript karena CLI-nya salah membaca path yang
@@ -50,13 +52,19 @@ const client = await unwrap(api.GET('/api/v1/clients/{id}', { params: { path: { 
 - `api` adalah client [openapi-fetch](https://openapi-ts.dev/openapi-fetch/): path, parameter,
   body, dan hasil bertipe dari kontrak. Path ditulis lengkap (`/api/v1/...`) persis seperti di
   OpenAPI.
-- Base URL kosong: request dikirim same-origin ke `/api/*`, lalu diteruskan proxy Next.js ke
-  arikent-api (lihat [configuration.md](configuration.md)). Cookie sesi ikut terkirim
-  (`credentials: 'include'`).
+- Base URL kosong (bukan `/api/v1` seperti rencana awal di issue #4): path di OpenAPI sudah
+  memuat `/api/v1`, dan endpoint health ada di `/api/health` tanpa versi. Request dikirim
+  same-origin ke `/api/*`, lalu diteruskan proxy Next.js ke arikent-api (lihat
+  [configuration.md](configuration.md)). Cookie sesi ikut terkirim (`credentials: 'include'`).
 - Client ini dipakai di **browser** (Client Component, hook TanStack Query di W-05). Pemanggilan
   dari Server Component tidak membawa cookie pengguna dan belum didukung.
-- `unwrap` mengembalikan `data` atau melempar `ApiError`. `signal` (`AbortSignal`) didukung;
-  pembatalan dilempar sebagai `AbortError` apa adanya agar TanStack Query mengenalinya.
+- `unwrap` mengembalikan `data` atau melempar `ApiError`. Untuk respons 204 atau body kosong,
+  `data` adalah `undefined`.
+- **Tidak ada timeout default.** Kirim `signal`: dari TanStack Query (`queryFn: ({ signal })`),
+  atau `AbortSignal.timeout(ms)`. Pembatalan dilempar sebagai `AbortError` apa adanya agar
+  TanStack Query mengenalinya; timeout menjadi `NETWORK_ERROR`.
+- Body respons 2xx diperiksa dulu oleh middleware: harus kosong atau JSON valid. Unduhan file
+  memakai `parseAs: 'blob'` (atau `'text'`) dan tidak ikut diperiksa.
 
 ## ApiError
 
@@ -66,20 +74,30 @@ Semua kegagalan dibungkus menjadi `ApiError`:
 | -------------------------------------------------------------------------------- | ------------ | -------------------------- |
 | API membalas `ErrorResponse`                                                     | dari respons | dari body (`NOT_FOUND`, …) |
 | Status bukan 2xx, body bukan `ErrorResponse` (mis. proxy 500 teks saat API mati) | dari respons | `INVALID_RESPONSE`         |
-| Status 2xx, body bukan JSON                                                      | dari respons | `INVALID_RESPONSE`         |
-| Request tidak sampai ke server (offline, ditolak)                                | `0`          | `NETWORK_ERROR`            |
+| Status 2xx, body bukan JSON atau JSON rusak                                      | dari respons | `INVALID_RESPONSE`         |
+| Request tidak sampai ke server (offline, ditolak) atau timeout                   | `0`          | `NETWORK_ERROR`            |
+
+Error lain, misalnya bug kode atau body request yang tidak bisa dijadikan JSON, tidak dibungkus
+dan dilempar apa adanya.
 
 Properti: `status`, `code`, `message`, `details`, `requestId`, `timestamp`, `path`, `cause`, dan
 getter `fieldErrors` (array `FieldError` untuk `VALIDATION_FAILED`, selain itu kosong).
 
 - **Bercabanglah pada `code`, bukan `message`.** `ErrorCode` berisi kode server (sejajar dengan
-  enum `ErrorCode` arikent-api dan dicek tipe terhadap `schema.d.ts`) ditambah `NETWORK_ERROR` dan
-  `INVALID_RESPONSE` yang hanya ada di klien.
+  enum `ErrorCode` arikent-api) ditambah `NETWORK_ERROR` dan `INVALID_RESPONSE` yang hanya ada di
+  klien. Setelah `pnpm api:types`, `typecheck` gagal bila backend menambah, menghapus, atau
+  mengganti kode. Sebelum tipe dibuat ulang, kode baru dari server menjadi `INVALID_RESPONSE`
+  (dengan `requestId` dari body).
 - `message` dari server sudah dalam bahasa Indonesia dan boleh ditampilkan. Untuk
   `NETWORK_ERROR`/`INVALID_RESPONSE` pesannya ditetapkan klien.
-- `requestId` diambil dari body, atau dari header `X-Request-Id` bila body tidak ada. Tampilkan
-  atau catat nilainya agar masalah bisa dilacak di log API. Respons 500 dari proxy Next.js saat
-  API mati tidak punya `requestId`.
+- `requestId` diambil dari body, atau dari header `X-Request-Id` bila body tidak memuatnya.
+  Tampilkan atau catat nilainya agar masalah bisa dilacak di log API. Respons 500 dari proxy
+  Next.js saat API mati tidak punya `requestId`.
+- `/api/health/ready` membalas 503 dengan body health check (bukan `ErrorResponse`), sehingga
+  menjadi `INVALID_RESPONSE`.
+- Untuk unit test (#11): openapi-fetch menyimpan `globalThis.fetch` saat client dibuat, jadi
+  `vi.stubGlobal('fetch')` setelah import tidak berpengaruh. Pakai msw, atau opsi `fetch` per
+  request.
 
 ```ts
 import { ErrorCode, isApiError } from '@/lib/api';
@@ -102,19 +120,23 @@ try {
 import { formatDate, formatDateTime, formatRupiah } from '@/lib/format';
 ```
 
-| Fungsi           | Masukan                   | Contoh                                                   |
-| ---------------- | ------------------------- | -------------------------------------------------------- |
-| `formatRupiah`   | string `Decimal` dari API | `'1500000'` → `Rp 1.500.000`, `'1250.5'` → `Rp 1.250,50` |
-| `formatDate`     | ISO 8601 UTC              | `'2026-12-13T18:30:00.000Z'` → `14 Des 2026`             |
-| `formatDateTime` | ISO 8601 UTC              | `'2026-12-14T03:11:29.105Z'` → `14 Des 2026, 10.11`      |
+| Fungsi           | Masukan                                     | Contoh                                                                       |
+| ---------------- | ------------------------------------------- | ---------------------------------------------------------------------------- |
+| `formatRupiah`   | `number` atau string desimal                | `1500000` → `Rp 1.500.000`, `'1250.5'` → `Rp 1.250,50`                       |
+| `formatDate`     | ISO 8601 dengan zona, atau tanggal kalender | `'2026-12-13T18:30:00.000Z'` → `14 Des 2026`; `'2026-12-14'` → `14 Des 2026` |
+| `formatDateTime` | ISO 8601 dengan zona                        | `'2026-12-14T03:11:29.105Z'` → `14 Des 2026, 10.11`                          |
 
-- Uang dikirim API sebagai string `Decimal` dan diformat **langsung dari string**, tanpa diubah
-  ke `number`, sehingga nominal besar tidak kehilangan presisi. Nominal bulat tampil tanpa desimal;
-  nominal berdesimal selalu dua angka (dibulatkan half-expand).
-- Tanggal ditampilkan di zona `Asia/Jakarta` (`DISPLAY_TIME_ZONE`), apa pun zona waktu perangkat
-  pengguna.
+- arikent-api mengirim uang sebagai `number` rupiah bulat (kolom `numeric(14,0)`, maksimal 14
+  digit, masih di bawah `Number.MAX_SAFE_INTEGER`). String desimal juga diterima dan diformat
+  **langsung dari string** tanpa diubah ke `number`. Nominal bulat tampil tanpa desimal; nominal
+  berdesimal selalu dua angka (dibulatkan half-expand). Nol tidak diberi tanda minus.
+- Tanggal-waktu ditampilkan di zona `Asia/Jakarta` (`DISPLAY_TIME_ZONE`), apa pun zona waktu
+  perangkat pengguna. Tanggal-waktu tanpa zona (`2026-12-14T10:11:00`) ditolak karena akan dibaca
+  dalam zona perangkat dan hasil server berbeda dengan browser.
+- Tanggal kalender (`YYYY-MM-DD`, kolom `date` di API) tidak digeser zona waktu. Tanggal yang
+  tidak ada (mis. `2026-02-30`) ditolak.
 - `null`, `undefined` (dan string kosong untuk tanggal) → `—` (`EMPTY_VALUE`).
-- Nilai yang bentuknya salah (mis. `'1e5'`, `'abc'`, tanggal tak valid) melempar `TypeError`
+- Nilai yang bentuknya salah (mis. `NaN`, `'1e5'`, `'abc'`, `'1'` sebagai tanggal) melempar `TypeError`
   karena itu pelanggaran kontrak API, bukan input pengguna.
 - Formatter memakai `Intl` sehingga hasil server dan browser sama; tetap hindari memformat waktu
   "sekarang" saat render server untuk mencegah hydration mismatch.
