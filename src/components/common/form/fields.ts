@@ -205,6 +205,10 @@ export class FormValues {
     return Number(this.text(name).replace(',', '.'));
   }
 
+  hasFile(name: string): boolean {
+    return this.raw[name] instanceof File;
+  }
+
   file(name: string): File {
     const value = this.raw[name];
     if (!(value instanceof File)) throw new Error(`Berkas ${name} belum dipilih`);

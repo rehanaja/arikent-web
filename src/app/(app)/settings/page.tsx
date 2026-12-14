@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 
 import { PageHeader } from '@/components/common/page-header';
+import { ReadinessSection } from '@/features/events';
 import { PolicySections } from '@/features/policies';
+import { TemplateSection } from '@/features/whatsapp';
 
 export const metadata: Metadata = { title: 'Settings' };
 
@@ -10,6 +12,8 @@ export default function Page() {
     <>
       <PageHeader title="Settings" description="Data acuan dan konfigurasi." />
       <PolicySections />
+      <ReadinessSection />
+      <TemplateSection />
     </>
   );
 }

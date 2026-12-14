@@ -80,17 +80,24 @@ export const NAVIGATION: NavGroup[] = [
   },
   {
     label: 'Operasional',
-    items: [{ label: 'Event Operations', module: 'event_operations', icon: ClipboardListIcon }],
+    items: [
+      {
+        label: 'Event Operations',
+        module: 'event_operations',
+        icon: ClipboardListIcon,
+        href: '/events',
+      },
+    ],
   },
   {
     label: 'Finance',
     items: [
-      { label: 'Invoice', module: 'invoice', icon: FileTextIcon },
+      { label: 'Invoice', module: 'invoice', icon: FileTextIcon, href: '/invoices' },
       {
         label: 'Payment Tracking',
         module: 'payment_tracking',
         icon: WalletIcon,
-        href: '/down-payments',
+        href: '/payments',
       },
       { label: 'Income & Expenses', module: 'income_expenses', icon: ArrowLeftRightIcon },
       { label: 'Honor & Event Cost Recap', module: 'honor_event_cost', icon: ReceiptIcon },
