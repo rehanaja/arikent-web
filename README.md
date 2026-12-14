@@ -67,12 +67,13 @@ Request ke `/api/*` diteruskan ke arikent-api (`API_URL`), lihat
 
 ```
 src/
-  app/              # route App Router (layout, page)
+  app/              # route App Router: (app), (auth), boundary error
   components/
     ui/             # komponen shadcn/ui hasil generate
     common/         # komponen bersama aplikasi
+    layout/         # app shell: sidebar, header, breadcrumb
     providers/      # provider React (tema, TanStack Query)
-  config/           # env tervalidasi Zod (server/klien)
+  config/           # env tervalidasi Zod dan daftar menu
   lib/
     api/            # client arikent-api, ApiError, tipe OpenAPI
     format/         # format uang (IDR) dan tanggal (Asia/Jakarta)
@@ -87,6 +88,7 @@ Struktur lengkap (`features/`, dll.) ditambahkan bertahap pada W-04..W-10.
 
 ## Dokumentasi
 
+- [Struktur route dan app shell](docs/architecture.md)
 - [Konfigurasi dan proxy API](docs/configuration.md)
 - [UI: Tailwind CSS, shadcn/ui, dan tema](docs/ui.md)
 - [API client, error, dan format](docs/api-client.md)

@@ -44,7 +44,7 @@ import { DemoControls } from './demo-controls';
 import { DemoForm } from './demo-form';
 import { DemoToastButton } from './demo-toast-button';
 
-// Halaman contoh komponen dasar (W-02). Dihapus/dipindah saat app shell (W-07) tersedia.
+// Halaman contoh komponen dasar; di luar app shell dan tidak ada di menu.
 export const metadata: Metadata = {
   title: 'Contoh Komponen',
   robots: { index: false, follow: false },

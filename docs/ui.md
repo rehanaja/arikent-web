@@ -40,7 +40,9 @@ pnpm format
   - `dialog.tsx`: teks tombol tutup `Close` → `Tutup` (UI berbahasa Indonesia).
   - Penyesuaian desain sistem Figma: `button`, `input`, `textarea`, `select`, `checkbox`,
     `radio-group`, `switch`, `calendar` (ukuran, warna, state), `label` dan `field` (tipografi),
-    `card`, `dialog`, `dropdown-menu`, `popover`, `table` (permukaan Glass/solid).
+    `card`, `dialog`, `dropdown-menu`, `popover`, `table`, `sheet`, `alert-dialog`
+    (permukaan Glass/solid).
+  - `sheet.tsx`, `breadcrumb.tsx`: teks untuk pembaca layar diterjemahkan.
 
 - Aturan `@typescript-eslint/consistent-type-imports` dimatikan khusus untuk
   `src/components/ui/**` karena pola `import * as React from 'react'` bawaan shadcn.
@@ -99,4 +101,4 @@ Varian `link` (`text-primary`) di atas panel kaca pada bagian latar paling jingg
 ## Halaman contoh
 
 `/ui-demo` menampilkan komponen dasar di semua tema (tidak diindeks mesin pencari).
-Halaman ini dihapus atau dipindah setelah app shell (W-07) tersedia.
+Halaman ini berada di luar app shell dan tidak ada di menu.

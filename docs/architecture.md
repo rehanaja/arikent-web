@@ -1,0 +1,49 @@
+# Struktur route dan app shell
+
+## Route
+
+```
+src/app/
+  layout.tsx        # root: font, tema, TanStack Query, toaster
+  page.tsx          # `/` → redirect ke /dashboard
+  not-found.tsx     # 404
+  error.tsx         # error di luar (app), termasuk dari layout (app)
+  global-error.tsx  # error di root layout
+  (app)/            # halaman aplikasi, memakai app shell; akan diproteksi (W-09)
+    layout.tsx
+    error.tsx       # error halaman; sidebar dan header tetap tampil
+    loading.tsx
+    dashboard/
+  (auth)/           # halaman publik tanpa app shell
+    login/          # placeholder
+  ui-demo/          # contoh komponen
+```
+
+Route group `(app)` dan `(auth)` tidak muncul di URL.
+
+## Menu
+
+Daftar menu ada di `src/config/navigation.ts`, mengikuti Figma "05 — Navigation Structure"
+(struktur Owner). Item tanpa `href` ditampilkan nonaktif. Saat halaman modul dibuat:
+
+1. Tambah `src/app/(app)/<modul>/page.tsx`.
+2. Isi `href` item tersebut (diperiksa typecheck lewat `typedRoutes`).
+
+Judul header dan breadcrumb diturunkan dari daftar yang sama.
+
+## App shell (`src/components/layout`)
+
+- Layar ≥ 1024 px: sidebar 272 px, bisa diciutkan menjadi rail 72 px (tersimpan di
+  `localStorage`). Di bawahnya: drawer.
+- Pencarian, notifikasi, dan menu akun masih placeholder.
+- Belum dipakai dari Figma: bottom bar mobile dan tabs (menunggu halaman yang membutuhkannya).
+- Penyaringan menu menurut hak akses menyusul bersama autentikasi (W-09).
+
+## Komponen halaman (`src/components/common`)
+
+| Komponen        | Fungsi                                                          |
+| --------------- | --------------------------------------------------------------- |
+| `PageHeader`    | `h1`, deskripsi, dan aksi halaman                               |
+| `EmptyState`    | Data kosong, tidak ditemukan, atau gagal                        |
+| `ConfirmDialog` | Konfirmasi aksi; tombol nonaktif selama `onConfirm` berjalan    |
+| `ErrorFallback` | Isi `error.tsx`; pesan asli error tidak ditampilkan ke pengguna |
