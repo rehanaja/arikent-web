@@ -56,7 +56,7 @@ export const NAVIGATION: NavGroup[] = [
     label: 'Komersial',
     items: [
       { label: 'Clients', module: 'crm_clients', icon: ContactIcon, href: '/clients' },
-      { label: 'Vendors', module: 'crm_vendors', icon: BriefcaseIcon },
+      { label: 'Vendors', module: 'crm_vendors', icon: BriefcaseIcon, href: '/vendors' },
       { label: 'Inquiry', module: 'inquiry', icon: InboxIcon, href: '/inquiries' },
       { label: 'Booking', module: 'booking', icon: CalendarCheckIcon, href: '/bookings' },
       { label: 'Packages', module: 'packages', icon: PackageIcon, href: '/packages' },
@@ -66,11 +66,16 @@ export const NAVIGATION: NavGroup[] = [
   {
     label: 'Resource',
     items: [
-      { label: 'Scheduling', module: 'scheduling', icon: CalendarDaysIcon },
-      { label: 'Talent & Crew', module: 'talent_crew', icon: MicIcon },
-      { label: 'Sound System & Assets', module: 'sound_assets', icon: SpeakerIcon },
-      { label: 'Operators', module: 'operators', icon: HeadphonesIcon },
-      { label: 'Vendor Usage', module: 'vendor_usage', icon: TruckIcon },
+      { label: 'Scheduling', module: 'scheduling', icon: CalendarDaysIcon, href: '/scheduling' },
+      { label: 'Talent & Crew', module: 'talent_crew', icon: MicIcon, href: '/talent-crew' },
+      {
+        label: 'Sound System & Assets',
+        module: 'sound_assets',
+        icon: SpeakerIcon,
+        href: '/assets',
+      },
+      { label: 'Operators', module: 'operators', icon: HeadphonesIcon, href: '/operators' },
+      { label: 'Vendor Usage', module: 'vendor_usage', icon: TruckIcon, href: '/vendor-usages' },
     ],
   },
   {
