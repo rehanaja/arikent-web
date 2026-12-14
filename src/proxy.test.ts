@@ -28,10 +28,14 @@ describe('matcher proxy', () => {
     expect(matcher.test(path)).toBe(true);
   });
 
-  it.each(['/login', '/login/', '/ui-demo', '/api/v1/auth/me', '/_next/static/a.js'])(
-    'melewatkan %s',
-    (path) => {
-      expect(matcher.test(path)).toBe(false);
-    },
-  );
+  it.each([
+    '/login',
+    '/login/',
+    '/pemulihan/verifikasi',
+    '/ui-demo',
+    '/api/v1/auth/me',
+    '/_next/static/a.js',
+  ])('melewatkan %s', (path) => {
+    expect(matcher.test(path)).toBe(false);
+  });
 });

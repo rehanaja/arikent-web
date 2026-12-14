@@ -32,7 +32,7 @@ function Who() {
 function renderApiSession() {
   render(
     <QueryClientProvider client={makeTestQueryClient()}>
-      <SessionProvider source={apiSessionSource}>
+      <SessionProvider source={apiSessionSource} passwordChange={<h1>Ganti password</h1>}>
         <Who />
       </SessionProvider>
     </QueryClientProvider>,
@@ -68,22 +68,8 @@ describe('SessionProvider', () => {
 
     renderApiSession();
 
-    expect(await screen.findByRole('heading', { name: 'Ganti password sementara' })).toBeVisible();
+    expect(await screen.findByRole('heading', { name: 'Ganti password' })).toBeVisible();
     expect(screen.queryByText('Dhea Uji')).not.toBeInTheDocument();
-  });
-
-  it('tetap bisa keluar saat wajib ganti password', async () => {
-    server.use(
-      http.get('*/api/v1/auth/me', () => HttpResponse.json({ ...me, mustChangePassword: true })),
-      http.post('*/api/v1/auth/logout', () => new HttpResponse(null, { status: 204 })),
-    );
-
-    renderApiSession();
-    await userEvent.click(await screen.findByRole('button', { name: 'Keluar' }));
-
-    await waitFor(() => {
-      expect(replaceLocation).toHaveBeenCalledWith('/login');
-    });
   });
 
   it('menawarkan coba lagi bila sesi tidak bisa diperiksa', async () => {

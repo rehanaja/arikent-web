@@ -38,7 +38,7 @@ export function renderWithProviders(
     return (
       <ThemeProvider>
         <QueryClientProvider client={queryClient}>
-          <SessionProvider source={source}>
+          <SessionProvider source={source} passwordChange={<p>Ganti password sementara</p>}>
             <TooltipProvider>{children}</TooltipProvider>
           </SessionProvider>
           <Toaster />

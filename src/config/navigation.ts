@@ -100,6 +100,12 @@ export const NAVIGATION: NavGroup[] = [
   },
 ];
 
+/** Nama menu untuk kunci modul; kuncinya sendiri bila modul tidak punya menu. */
+export function moduleLabel(module: string): string {
+  const item = NAVIGATION.flatMap((group) => group.items).find((entry) => entry.module === module);
+  return item?.label ?? module;
+}
+
 export function isActivePath(pathname: string, href: string): boolean {
   return pathname === href || pathname.startsWith(`${href}/`);
 }

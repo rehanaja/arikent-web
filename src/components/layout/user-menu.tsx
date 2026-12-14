@@ -1,6 +1,7 @@
 'use client';
 
 import { CircleUserRoundIcon } from 'lucide-react';
+import Link from 'next/link';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -11,11 +12,13 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { useLogout } from '@/features/auth';
 import { useSession } from '@/lib/auth/session-provider';
 
-/** Menu akun. Profil dan keluar menyusul bersama form masuk. */
+/** Menu akun: Akun Saya dan keluar. */
 export function UserMenu() {
   const { user } = useSession();
+  const logout = useLogout();
 
   return (
     <DropdownMenu>
@@ -30,8 +33,17 @@ export function UserMenu() {
           <span className="block capitalize">{user.role}</span>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
-        <DropdownMenuItem disabled>Profil (belum tersedia)</DropdownMenuItem>
-        <DropdownMenuItem disabled>Keluar (belum tersedia)</DropdownMenuItem>
+        <DropdownMenuItem asChild>
+          <Link href="/akun">Akun Saya</Link>
+        </DropdownMenuItem>
+        <DropdownMenuItem
+          disabled={logout.isPending}
+          onSelect={() => {
+            logout.mutate();
+          }}
+        >
+          Keluar
+        </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );

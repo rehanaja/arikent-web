@@ -3,7 +3,7 @@
  * Do not make direct changes to the file.
  */
 
-// Sumber: arikent-api origin/main (8572f17):openapi.json. Buat ulang dengan `pnpm api:types`.
+// Sumber: arikent-api origin/main (302e1b1):openapi.json. Buat ulang dengan `pnpm api:types`.
 
 export interface paths {
     "/api/v1/auth/login": {
@@ -65,6 +65,166 @@ export interface paths {
         put?: never;
         post: operations["AuthController_changePassword_v1"];
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/recovery-email": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["RecoveryController_get_v1"];
+        put: operations["RecoveryController_set_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/recovery-email/resend": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["RecoveryController_resend_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/recovery-email/verify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["RecoveryController_verify_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/recovery/request": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["RecoveryController_request_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/recovery/reset": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["RecoveryController_reset_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/preferences": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["AccountController_setPreferences_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/grants": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AccountController_grants_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/sessions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AccountController_sessions_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/sessions/revoke-others": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AccountController_revokeOthers_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/sessions/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["AccountController_revoke_v1"];
         options?: never;
         head?: never;
         patch?: never;
@@ -534,6 +694,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/bookings/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["BookingsController_cancel_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/bookings/{id}/events/{eventId}/reschedule": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["BookingsController_reschedule_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/inquiries/{inquiryId}/convert": {
         parameters: {
             query?: never;
@@ -678,6 +870,1638 @@ export interface paths {
         patch: operations["InvoicesController_updateDraft_v1"];
         trace?: never;
     };
+    "/api/v1/payments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["PaymentsController_list_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payments/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["PaymentsController_get_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["PaymentsController_update_v1"];
+        trace?: never;
+    };
+    "/api/v1/invoices/{id}/payment-summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["PaymentsController_summary_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/invoices/{id}/payments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["PaymentsController_create_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payments/{id}/refunds": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["PaymentsController_refund_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payments/{id}/verify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["PaymentsController_verify_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payments/{id}/request-correction": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["PaymentsController_requestCorrection_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payments/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["PaymentsController_cancel_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/talents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["TalentsController_list_v1"];
+        put?: never;
+        post: operations["TalentsController_create_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/talents/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["TalentsController_update_v1"];
+        trace?: never;
+    };
+    "/api/v1/talents/{id}/deactivate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["TalentsController_deactivate_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/talents/{id}/activate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["TalentsController_activate_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/crews": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["CrewsController_list_v1"];
+        put?: never;
+        post: operations["CrewsController_create_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/crews/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["CrewsController_update_v1"];
+        trace?: never;
+    };
+    "/api/v1/crews/{id}/deactivate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["CrewsController_deactivate_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/crews/{id}/activate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["CrewsController_activate_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/assets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AssetsController_list_v1"];
+        put?: never;
+        post: operations["AssetsController_create_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/assets/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["AssetsController_update_v1"];
+        trace?: never;
+    };
+    "/api/v1/assets/{id}/deactivate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AssetsController_deactivate_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/assets/{id}/activate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AssetsController_activate_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/operators": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["OperatorsController_list_v1"];
+        put?: never;
+        post: operations["OperatorsController_create_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/operators/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["OperatorsController_update_v1"];
+        trace?: never;
+    };
+    "/api/v1/operators/{id}/deactivate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["OperatorsController_deactivate_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/operators/{id}/activate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["OperatorsController_activate_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/allocations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["SchedulingController_list_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/bookings/{id}/events/{eventId}/allocations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["SchedulingController_create_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/allocations/{id}/release": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["SchedulingController_release_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/duration-configs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["SchedulingController_listDurations_v1"];
+        put: operations["SchedulingController_setDuration_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/schedule-holds": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["HoldsController_list_v1"];
+        put?: never;
+        post: operations["HoldsController_create_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/schedule-holds/{id}/release": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["HoldsController_release_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/settings/schedule-hold": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["HoldsController_getDuration_v1"];
+        put: operations["HoldsController_setDuration_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/vendors": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["VendorsController_list_v1"];
+        put?: never;
+        post: operations["VendorsController_create_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/vendors/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["VendorsController_update_v1"];
+        trace?: never;
+    };
+    "/api/v1/vendors/{id}/archive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["VendorsController_archive_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/vendor-usages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["VendorUsagesController_list_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/vendor-usages/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["VendorUsagesController_get_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/bookings/{id}/events/{eventId}/vendor-usages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["VendorUsagesController_create_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/vendor-usages/{id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["VendorUsagesController_approve_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/vendor-usages/{id}/confirm-schedule": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["VendorUsagesController_confirmSchedule_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/vendor-usages/{id}/order": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["VendorUsagesController_order_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/vendor-usages/{id}/fulfill": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["VendorUsagesController_fulfill_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/vendor-usages/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["VendorUsagesController_cancel_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["EventsController_list_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/events/{eventId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["EventsController_get_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/events/{eventId}/operations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["EventsController_update_v1"];
+        trace?: never;
+    };
+    "/api/v1/events/{eventId}/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["EventsController_changeStatus_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/events/{eventId}/status-corrections": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["EventsController_correctStatus_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/events/{eventId}/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["EventsController_history_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/events/{eventId}/checklist/{itemId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["EventsController_tick_v1"];
+        trace?: never;
+    };
+    "/api/v1/settings/readiness-template": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["EventsController_getTemplate_v1"];
+        put: operations["EventsController_setTemplate_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/events/{eventId}/notes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["EventLogController_listNotes_v1"];
+        put?: never;
+        post: operations["EventLogController_addNote_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/issues": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["EventLogController_listIssues_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/events/{eventId}/issues": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["EventLogController_report_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/issues/{id}/resolve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["EventLogController_resolve_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/issues/{id}/attachment": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["EventLogController_attachment_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/assignments/{allocationId}/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AssignmentsController_history_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/assignments/{allocationId}/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AssignmentsController_advance_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/assignments/{allocationId}/status-corrections": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AssignmentsController_correct_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/assignments/photos/{photoId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AssignmentsController_photo_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/transactions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["TransactionsController_list_v1"];
+        put?: never;
+        post: operations["TransactionsController_create_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/transactions/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["TransactionsController_get_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["TransactionsController_update_v1"];
+        trace?: never;
+    };
+    "/api/v1/transactions/{id}/verify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["TransactionsController_verify_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/transactions/{id}/request-correction": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["TransactionsController_requestCorrection_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/transactions/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["TransactionsController_cancel_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/transactions/{id}/proof": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["TransactionsController_proof_v1"];
+        put?: never;
+        post: operations["TransactionsController_attachProof_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/transaction-categories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["FinanceSummaryController_listCategories_v1"];
+        put?: never;
+        post: operations["FinanceSummaryController_createCategory_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/transaction-categories/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["FinanceSummaryController_updateCategory_v1"];
+        trace?: never;
+    };
+    "/api/v1/honor-payees": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["FinanceSummaryController_payees_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/honor-recap": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["FinanceSummaryController_recaps_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/honor-recap/{eventId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["FinanceSummaryController_recap_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reports/financial": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["FinanceSummaryController_report_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reports/financial/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["FinanceSummaryController_export_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["NotificationsController_list_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications/unread-count": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["NotificationsController_unreadCount_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications/read-all": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["NotificationsController_readAll_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications/{id}/read": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["NotificationsController_read_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/campaigns": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["CampaignsController_list_v1"];
+        put?: never;
+        post: operations["CampaignsController_create_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/campaigns/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["CampaignsController_get_v1"];
+        put?: never;
+        post?: never;
+        delete: operations["CampaignsController_archive_v1"];
+        options?: never;
+        head?: never;
+        patch: operations["CampaignsController_update_v1"];
+        trace?: never;
+    };
+    "/api/v1/content-platforms": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["CampaignsController_platforms_v1"];
+        put?: never;
+        post: operations["CampaignsController_createPlatform_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/content-platforms/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["CampaignsController_updatePlatform_v1"];
+        trace?: never;
+    };
+    "/api/v1/promo-activities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["PlansController_activities_v1"];
+        put?: never;
+        post: operations["PlansController_createActivity_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/promo-activities/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["PlansController_activity_v1"];
+        put?: never;
+        post?: never;
+        delete: operations["PlansController_archiveActivity_v1"];
+        options?: never;
+        head?: never;
+        patch: operations["PlansController_updateActivity_v1"];
+        trace?: never;
+    };
+    "/api/v1/content-ideas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["PlansController_ideas_v1"];
+        put?: never;
+        post: operations["PlansController_createIdea_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/content-ideas/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["PlansController_archiveIdea_v1"];
+        options?: never;
+        head?: never;
+        patch: operations["PlansController_updateIdea_v1"];
+        trace?: never;
+    };
+    "/api/v1/content-calendar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["PlansController_calendar_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/content-schedules": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["PlansController_createContent_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/content-schedules/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["PlansController_content_v1"];
+        put?: never;
+        post?: never;
+        delete: operations["PlansController_archiveContent_v1"];
+        options?: never;
+        head?: never;
+        patch: operations["PlansController_updateContent_v1"];
+        trace?: never;
+    };
+    "/api/v1/audit-logs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AuditController_list_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/audit-logs/options": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AuditController_options_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/audit-logs/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AuditController_export_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/audit-logs/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AuditController_get_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["SettingsController_get_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/settings/timezone": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["SettingsController_setTimezone_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/settings/retention": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["SettingsController_setRetention_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/settings/payment-methods": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["SettingsController_methods_v1"];
+        put?: never;
+        post: operations["SettingsController_createMethod_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/settings/payment-methods/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["SettingsController_updateMethod_v1"];
+        trace?: never;
+    };
+    "/api/v1/whatsapp-templates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["WhatsappController_usable_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/settings/whatsapp-templates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["WhatsappController_all_v1"];
+        put?: never;
+        post: operations["WhatsappController_create_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/settings/whatsapp-templates/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["WhatsappController_update_v1"];
+        trace?: never;
+    };
+    "/api/v1/bookings/{bookingId}/whatsapp/client-invoicing": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["WhatsappController_clientInvoicing_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/events/{eventId}/whatsapp/team-brief": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["WhatsappController_teamBrief_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/dashboard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["DashboardController_get_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/health": {
         parameters: {
             query?: never;
@@ -742,6 +2566,53 @@ export interface components {
             /** Format: password */
             newPassword: string;
         };
+        RecoveryEmailDto: {
+            email: string | null;
+            verified: boolean;
+            /** @description False bila SMTP server belum diisi. */
+            mailAvailable: boolean;
+        };
+        SetRecoveryEmailDto: {
+            /** @example nama@email.com */
+            email: string;
+            /** Format: password */
+            currentPassword: string;
+        };
+        RecoveryTokenDto: {
+            /** @description Token dari fragmen tautan di email. */
+            token: string;
+        };
+        RecoveryRequestDto: {
+            /** @example owner */
+            username: string;
+        };
+        RecoveryResetDto: {
+            /** @description Token dari fragmen tautan di email. */
+            token: string;
+            /** Format: password */
+            newPassword: string;
+        };
+        PreferencesDto: {
+            /** @enum {string} */
+            themePref: "light" | "dark" | "system";
+        };
+        OwnGrantDto: {
+            module: string;
+            action: string;
+            /** Format: date-time */
+            validUntil: string | null;
+        };
+        SessionDto: {
+            id: string;
+            /** @description Sesi yang sedang dipakai. */
+            current: boolean;
+            userAgent: string | null;
+            ip: string | null;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            lastSeenAt: string;
+        };
         UserDto: {
             id: string;
             username: string;
@@ -788,8 +2659,6 @@ export interface components {
         UpdateUserDto: {
             fullName?: string;
             phone?: string;
-            /** @enum {string} */
-            role?: "iskandar" | "lusi" | "dhea" | "operator";
             /** @description false menonaktifkan akun dan mencabut semua sesinya. */
             isActive?: boolean;
         };
@@ -1200,6 +3069,27 @@ export interface components {
             items: components["schemas"]["BookingDto"][];
             meta: components["schemas"]["PaginationMetaDto"];
         };
+        CancelBookingDto: {
+            /** @description Alasan pembatalan, wajib. */
+            reason: string;
+            /** @description Dampak pembatalan (uang, jadwal, pihak terkait), wajib. */
+            impact: string;
+        };
+        RescheduleEventDto: {
+            /** @example 2027-02-20T19:00:00+07:00 */
+            startsAt: string;
+            /** @example 2027-02-20T23:00:00+07:00 */
+            endsAt: string;
+            /**
+             * @description Kosong: tidak berubah.
+             * @enum {string}
+             */
+            timezone?: "Asia/Jakarta" | "Asia/Makassar" | "Asia/Jayapura";
+            /** @description Tidak dikirim: tetap. */
+            location?: string | null;
+            /** @description Alasan perubahan, dicatat di riwayat. */
+            reason: string;
+        };
         ConvertEventDto: {
             /** Format: uuid */
             packageVersionId: string;
@@ -1283,6 +3173,1172 @@ export interface components {
             discount?: number;
             /** @example 2027-01-10 */
             dueDate?: string | null;
+        };
+        PaymentRefDto: {
+            id: string;
+            code: string;
+        };
+        PaymentDto: {
+            id: string;
+            /** @enum {string} */
+            kind: "DP" | "pelunasan" | "sebagian" | "refund";
+            /** @enum {string} */
+            direction: "masuk" | "keluar";
+            /** @enum {string} */
+            status: "Dicatat" | "Tervalidasi" | "Perlu Koreksi" | "Dibatalkan";
+            amount: number;
+            /** @example 2026-12-14 */
+            paidOn: string;
+            paymentMethod: components["schemas"]["PaymentMethodDto"] | null;
+            note: string | null;
+            invoice: components["schemas"]["PaymentRefDto"] | null;
+            booking: components["schemas"]["PaymentRefDto"] | null;
+            inquiry: components["schemas"]["PaymentRefDto"] | null;
+            refundOfId: string | null;
+            createdBy: components["schemas"]["ActorDto"] | null;
+            /** Format: date-time */
+            createdAt: string;
+            /**
+             * Format: date-time
+             * @description Dikirim kembali saat verifikasi.
+             */
+            updatedAt: string;
+            validatedBy: components["schemas"]["ActorDto"] | null;
+            /** Format: date-time */
+            validatedAt: string | null;
+        };
+        PaginatedPaymentDtoResponse: {
+            /** @description Item pada halaman ini */
+            items: components["schemas"]["PaymentDto"][];
+            meta: components["schemas"]["PaginationMetaDto"];
+        };
+        PaymentDetailDto: {
+            id: string;
+            /** @enum {string} */
+            kind: "DP" | "pelunasan" | "sebagian" | "refund";
+            /** @enum {string} */
+            direction: "masuk" | "keluar";
+            /** @enum {string} */
+            status: "Dicatat" | "Tervalidasi" | "Perlu Koreksi" | "Dibatalkan";
+            amount: number;
+            /** @example 2026-12-14 */
+            paidOn: string;
+            paymentMethod: components["schemas"]["PaymentMethodDto"] | null;
+            note: string | null;
+            invoice: components["schemas"]["PaymentRefDto"] | null;
+            booking: components["schemas"]["PaymentRefDto"] | null;
+            inquiry: components["schemas"]["PaymentRefDto"] | null;
+            refundOfId: string | null;
+            createdBy: components["schemas"]["ActorDto"] | null;
+            /** Format: date-time */
+            createdAt: string;
+            /**
+             * Format: date-time
+             * @description Dikirim kembali saat verifikasi.
+             */
+            updatedAt: string;
+            validatedBy: components["schemas"]["ActorDto"] | null;
+            /** Format: date-time */
+            validatedAt: string | null;
+            history: components["schemas"]["DownPaymentHistoryDto"][];
+        };
+        PaymentSummaryDto: {
+            invoiceId: string;
+            total: number;
+            downPaymentValidated: number;
+            otherPaymentsValidated: number;
+            refundsValidated: number;
+            netPaid: number;
+            remaining: number;
+            overpayment: number;
+            /** @enum {string} */
+            paymentStatus: "Unpaid" | "Partially Paid" | "Paid";
+        };
+        CreatePaymentDto: {
+            /**
+             * @description Rupiah utuh.
+             * @example 2000000
+             */
+            amount: number;
+            /**
+             * @description Tanggal uang diterima atau dikembalikan.
+             * @example 2026-12-14
+             */
+            paidOn: string;
+            /** Format: uuid */
+            paymentMethodId?: string | null;
+            /** @enum {string} */
+            kind: "pelunasan" | "sebagian";
+            /** @description Referensi transaksi. */
+            note?: string | null;
+        };
+        CreateRefundDto: {
+            /**
+             * @description Rupiah utuh.
+             * @example 2000000
+             */
+            amount: number;
+            /**
+             * @description Tanggal uang diterima atau dikembalikan.
+             * @example 2026-12-14
+             */
+            paidOn: string;
+            /** Format: uuid */
+            paymentMethodId?: string | null;
+            /** @description Alasan refund, wajib. */
+            reason: string;
+        };
+        UpdatePaymentDto: {
+            amount?: number;
+            paidOn?: string;
+            /** Format: uuid */
+            paymentMethodId?: string | null;
+            note?: string | null;
+        };
+        TalentDto: {
+            id: string;
+            name: string;
+            isActive: boolean;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+            category: string | null;
+        };
+        PaginatedTalentDtoResponse: {
+            /** @description Item pada halaman ini */
+            items: components["schemas"]["TalentDto"][];
+            meta: components["schemas"]["PaginationMetaDto"];
+        };
+        CreateTalentDto: {
+            name: string;
+            category?: string | null;
+        };
+        UpdateTalentDto: {
+            name?: string;
+            category?: string | null;
+        };
+        CrewDto: {
+            id: string;
+            name: string;
+            isActive: boolean;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+            roleLabel: string | null;
+        };
+        PaginatedCrewDtoResponse: {
+            /** @description Item pada halaman ini */
+            items: components["schemas"]["CrewDto"][];
+            meta: components["schemas"]["PaginationMetaDto"];
+        };
+        CreateCrewDto: {
+            name: string;
+            roleLabel?: string | null;
+        };
+        UpdateCrewDto: {
+            name?: string;
+            roleLabel?: string | null;
+        };
+        AssetDto: {
+            id: string;
+            name: string;
+            isActive: boolean;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+            code: string;
+            category: string | null;
+            /** @enum {string} */
+            condition: "Good" | "Needs Maintenance" | "Damaged";
+        };
+        PaginatedAssetDtoResponse: {
+            /** @description Item pada halaman ini */
+            items: components["schemas"]["AssetDto"][];
+            meta: components["schemas"]["PaginationMetaDto"];
+        };
+        CreateAssetDto: {
+            /** @description Unik, disimpan huruf besar, misalnya SPK-01. */
+            code: string;
+            name: string;
+            category?: string | null;
+            /**
+             * @default Good
+             * @enum {string}
+             */
+            condition: "Good" | "Needs Maintenance" | "Damaged";
+        };
+        UpdateAssetDto: {
+            name?: string;
+            category?: string | null;
+            /** @enum {string} */
+            condition?: "Good" | "Needs Maintenance" | "Damaged";
+        };
+        OperatorDto: {
+            id: string;
+            name: string;
+            isActive: boolean;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+            userId: string;
+        };
+        PaginatedOperatorDtoResponse: {
+            /** @description Item pada halaman ini */
+            items: components["schemas"]["OperatorDto"][];
+            meta: components["schemas"]["PaginationMetaDto"];
+        };
+        CreateOperatorDto: {
+            /**
+             * Format: uuid
+             * @description Akun aktif ber-role operator.
+             */
+            userId: string;
+            name: string;
+        };
+        UpdateOperatorDto: {
+            name?: string;
+        };
+        AllocationEventDto: {
+            /** @description Sama dengan `events[].id` pada booking. */
+            bookingEventId: string;
+            bookingId: string;
+            bookingCode: string;
+            title: string;
+            /** Format: date-time */
+            startsAt: string;
+            /** Format: date-time */
+            endsAt: string;
+            timezone: string;
+            location: string | null;
+            status: string;
+        };
+        SegmentDto: {
+            /** @enum {string} */
+            kind: "perjalanan" | "persiapan" | "pelaksanaan" | "bongkar" | "buffer";
+            /** Format: date-time */
+            start: string | null;
+            /** Format: date-time */
+            end: string | null;
+        };
+        AllocationDto: {
+            id: string;
+            /** @enum {string} */
+            resourceType: "talent" | "crew" | "asset" | "operator";
+            resourceId: string;
+            resourceName: string;
+            event: components["schemas"]["AllocationEventDto"];
+            segments: components["schemas"]["SegmentDto"][];
+            /** @description Ada segmen Belum Lengkap: potential conflict. */
+            incomplete: boolean;
+            overrideReason: string | null;
+            /** Format: date-time */
+            releasedAt: string | null;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        PaginatedAllocationDtoResponse: {
+            /** @description Item pada halaman ini */
+            items: components["schemas"]["AllocationDto"][];
+            meta: components["schemas"]["PaginationMetaDto"];
+        };
+        DurationsDto: {
+            /** @description Menit; 0 = tidak ada. */
+            perjalanan?: number | null;
+            persiapan?: number | null;
+            bongkar?: number | null;
+            buffer?: number | null;
+        };
+        OverrideDto: {
+            /** @description Alasan override bentrok, wajib. */
+            reason: string;
+        };
+        CreateAllocationDto: {
+            /** @enum {string} */
+            resourceType: "talent" | "crew" | "asset" | "operator";
+            /** Format: uuid */
+            resourceId: string;
+            /** @description Tidak dikirim: durasi bawaan Owner. null: belum diketahui. */
+            durations?: components["schemas"]["DurationsDto"];
+            /** @description Hanya Owner, untuk bentrok pasti. */
+            override?: components["schemas"]["OverrideDto"];
+        };
+        DurationConfigDto: {
+            /** @enum {string} */
+            resourceType: "talent" | "crew" | "asset" | "operator";
+            /** @enum {string} */
+            segmentKind: "perjalanan" | "persiapan" | "bongkar" | "buffer";
+            /** @description null menghapus nilai bawaan. */
+            durationMinutes: number | null;
+        };
+        HoldDto: {
+            id: string;
+            inquiryId: string;
+            inquiryCode: string;
+            /** @enum {string} */
+            resourceType: "talent" | "crew" | "asset" | "operator";
+            resourceId: string;
+            resourceName: string;
+            /** Format: date-time */
+            startsAt: string;
+            /** Format: date-time */
+            endsAt: string;
+            reason: string;
+            /** Format: date-time */
+            expiresAt: string;
+            /** @enum {string} */
+            status: "Aktif" | "Kedaluwarsa" | "Dilepas" | "Dikonversi";
+            /** @description Alokasi yang bertumpuk; hanya peringatan. */
+            overlappingAllocations: number;
+            /** @description Hold aktif lain yang bertumpuk; hanya peringatan. */
+            overlappingHolds: number;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        PaginatedHoldDtoResponse: {
+            /** @description Item pada halaman ini */
+            items: components["schemas"]["HoldDto"][];
+            meta: components["schemas"]["PaginationMetaDto"];
+        };
+        CreateHoldDto: {
+            /** Format: uuid */
+            inquiryId: string;
+            /** @enum {string} */
+            resourceType: "talent" | "crew" | "asset" | "operator";
+            /** Format: uuid */
+            resourceId: string;
+            /** Format: date-time */
+            startsAt: string;
+            /** Format: date-time */
+            endsAt: string;
+            reason: string;
+        };
+        HoldDurationViewDto: {
+            hours: number | null;
+        };
+        HoldDurationDto: {
+            /** @description Masa berlaku hold dalam jam. Belum diatur: hold ditolak. */
+            hours: number;
+        };
+        VendorDto: {
+            id: string;
+            name: string;
+            category: string | null;
+            contactName: string | null;
+            waNumber: string | null;
+            notes: string | null;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        PaginatedVendorDtoResponse: {
+            /** @description Item pada halaman ini */
+            items: components["schemas"]["VendorDto"][];
+            meta: components["schemas"]["PaginationMetaDto"];
+        };
+        CreateVendorDto: {
+            name: string;
+            category?: string;
+            contactName?: string;
+            waNumber?: string;
+            notes?: string;
+        };
+        UpdateVendorDto: {
+            name?: string;
+            category?: string;
+            contactName?: string;
+            waNumber?: string;
+            notes?: string;
+        };
+        VendorUsageDto: {
+            id: string;
+            bookingId: string;
+            bookingCode: string;
+            bookingEventId: string;
+            eventTitle: string;
+            vendorId: string;
+            vendorName: string;
+            description: string;
+            technicalNeeds: string | null;
+            /** Format: date-time */
+            startsAt: string;
+            /** Format: date-time */
+            endsAt: string;
+            /** @enum {string} */
+            status: "Diajukan" | "Disetujui" | "Dipesan" | "Terpenuhi" | "Dibatalkan";
+            approvedByName: string | null;
+            /** Format: date-time */
+            approvedAt: string | null;
+            cancelReason: string | null;
+            /** @description Jadwal acara berubah; perlu dikonfirmasi ke vendor. */
+            scheduleChanged: boolean;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        PaginatedVendorUsageDtoResponse: {
+            /** @description Item pada halaman ini */
+            items: components["schemas"]["VendorUsageDto"][];
+            meta: components["schemas"]["PaginationMetaDto"];
+        };
+        CreateVendorUsageDto: {
+            /** Format: uuid */
+            vendorId: string;
+            /** @description Layanan yang dipakai. */
+            description: string;
+            technicalNeeds?: string;
+            /**
+             * Format: date-time
+             * @description Bawaan: jadwal acara.
+             */
+            startsAt?: string;
+            /** Format: date-time */
+            endsAt?: string;
+        };
+        ConfirmVendorScheduleDto: {
+            /**
+             * Format: date-time
+             * @description Tidak dikirim: waktu tetap.
+             */
+            startsAt?: string;
+            /** Format: date-time */
+            endsAt?: string;
+        };
+        CancelVendorUsageDto: {
+            reason: string;
+        };
+        EventSummaryDto: {
+            /** @description Sama dengan `events[].id` pada booking. */
+            eventId: string;
+            bookingId: string;
+            bookingCode: string;
+            title: string;
+            /** Format: date-time */
+            startsAt: string;
+            /** Format: date-time */
+            endsAt: string;
+            timezone: string;
+            location: string | null;
+            /** @enum {string} */
+            status: "Scheduled" | "Preparing" | "Ready" | "In Progress" | "Completed" | "Issue Reported" | "Cancelled";
+            openIssues: number;
+        };
+        PaginatedEventSummaryDtoResponse: {
+            /** @description Item pada halaman ini */
+            items: components["schemas"]["EventSummaryDto"][];
+            meta: components["schemas"]["PaginationMetaDto"];
+        };
+        OperationsDto: {
+            /** Format: date-time */
+            loadingAt: string | null;
+            technicalRundown: string | null;
+            musicFormat: string | null;
+            technicalNeeds: string | null;
+            contactName: string | null;
+            contactPhone: string | null;
+            operatorsNeeded: number | null;
+            talentCrewNeeded: number | null;
+            /** Format: date-time */
+            actualStartAt: string | null;
+            /** Format: date-time */
+            actualEndAt: string | null;
+            /** Format: date-time */
+            teardownDoneAt: string | null;
+        };
+        TeamMemberDto: {
+            allocationId: string;
+            resourceType: string;
+            resourceName: string;
+            /** @description Hanya untuk operator. */
+            assignmentStatus: string | null;
+        };
+        ChecklistItemDto: {
+            id: string;
+            label: string;
+            done: boolean;
+            doneByName: string | null;
+            /** Format: date-time */
+            doneAt: string | null;
+        };
+        RequirementDto: {
+            key: string;
+            label: string;
+            met: boolean;
+            detail: string;
+        };
+        EventDetailDto: {
+            /** @description Sama dengan `events[].id` pada booking. */
+            eventId: string;
+            bookingId: string;
+            bookingCode: string;
+            title: string;
+            /** Format: date-time */
+            startsAt: string;
+            /** Format: date-time */
+            endsAt: string;
+            timezone: string;
+            location: string | null;
+            /** @enum {string} */
+            status: "Scheduled" | "Preparing" | "Ready" | "In Progress" | "Completed" | "Issue Reported" | "Cancelled";
+            openIssues: number;
+            operations: components["schemas"]["OperationsDto"];
+            team: components["schemas"]["TeamMemberDto"][];
+            checklist: components["schemas"]["ChecklistItemDto"][];
+            /** @description Syarat untuk Ready. */
+            requirements: components["schemas"]["RequirementDto"][];
+            nextStatus: string | null;
+        };
+        UpdateOperationsDto: {
+            /** Format: date-time */
+            loadingAt?: string | null;
+            technicalRundown?: string | null;
+            musicFormat?: string | null;
+            technicalNeeds?: string | null;
+            contactName?: string | null;
+            contactPhone?: string | null;
+            operatorsNeeded?: number | null;
+            talentCrewNeeded?: number | null;
+            /**
+             * Format: date-time
+             * @description Bongkar dan perjalanan pulang selesai.
+             */
+            teardownDoneAt?: string | null;
+        };
+        ChangeEventStatusDto: {
+            /**
+             * @description Hanya satu langkah maju.
+             * @enum {string}
+             */
+            status: "Scheduled" | "Preparing" | "Ready" | "In Progress" | "Completed";
+            note?: string;
+        };
+        CorrectEventStatusDto: {
+            /** @enum {string} */
+            status: "Scheduled" | "Preparing" | "Ready" | "In Progress" | "Completed";
+            reason: string;
+        };
+        StatusHistoryDto: {
+            id: string;
+            fromStatus: string;
+            status: string;
+            note: string | null;
+            reason: string | null;
+            correctsId: string | null;
+            changedByName: string;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        ChecklistUpdateDto: {
+            done: boolean;
+        };
+        ReadinessTemplateDto: {
+            items: string[];
+        };
+        NoteDto: {
+            id: string;
+            body: string;
+            correctsId: string | null;
+            createdByName: string;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        CreateNoteDto: {
+            body: string;
+            /**
+             * Format: uuid
+             * @description Catatan lama yang dikoreksi.
+             */
+            correctsId?: string;
+        };
+        IssueDto: {
+            id: string;
+            eventId: string;
+            eventTitle: string;
+            title: string;
+            description: string;
+            statusBefore: string;
+            hasAttachment: boolean;
+            reportedByName: string;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            resolvedAt: string | null;
+            resolvedByName: string | null;
+            resolution: string | null;
+        };
+        PaginatedIssueDtoResponse: {
+            /** @description Item pada halaman ini */
+            items: components["schemas"]["IssueDto"][];
+            meta: components["schemas"]["PaginationMetaDto"];
+        };
+        ResolveIssueDto: {
+            /** @enum {string} */
+            returnTo: "Scheduled" | "Preparing" | "Ready" | "In Progress" | "Completed";
+            resolution: string;
+        };
+        AssignmentHistoryDto: {
+            id: string;
+            /** @enum {string} */
+            status: "Assigned" | "On the Way" | "On Site" | "Working" | "Completed";
+            note: string | null;
+            reason: string | null;
+            correctsId: string | null;
+            changedByName: string;
+            photoIds: string[];
+            /** Format: date-time */
+            createdAt: string;
+        };
+        CorrectAssignmentDto: {
+            /** @enum {string} */
+            status: "Assigned" | "On the Way" | "On Site" | "Working" | "Completed";
+            reason: string;
+        };
+        CategoryDto: {
+            id: string;
+            name: string;
+            /** @enum {string} */
+            direction: "masuk" | "keluar";
+            isActive: boolean;
+        };
+        EventRefDto: {
+            /** @description `events[].id` pada booking. */
+            id: string;
+            title: string;
+            /** Format: date-time */
+            startsAt: string;
+        };
+        NamedRefDto: {
+            id: string;
+            name: string;
+        };
+        TransactionDto: {
+            id: string;
+            /** @enum {string} */
+            kind: "DP" | "pelunasan" | "sebagian" | "refund" | "honor" | "vendor" | "operasional";
+            /** @enum {string} */
+            direction: "masuk" | "keluar";
+            /** @enum {string} */
+            status: "Dicatat" | "Tervalidasi" | "Perlu Koreksi" | "Dibatalkan";
+            amount: number;
+            /** @example 2026-12-14 */
+            paidOn: string;
+            category: components["schemas"]["CategoryDto"] | null;
+            paymentMethod: components["schemas"]["PaymentMethodDto"] | null;
+            note: string | null;
+            booking: components["schemas"]["BookingRefDto"] | null;
+            event: components["schemas"]["EventRefDto"] | null;
+            payee: components["schemas"]["NamedRefDto"] | null;
+            vendor: components["schemas"]["NamedRefDto"] | null;
+            hasProof: boolean;
+            createdBy: components["schemas"]["ActorDto"] | null;
+            /** Format: date-time */
+            createdAt: string;
+            /**
+             * Format: date-time
+             * @description Dikirim kembali saat verifikasi.
+             */
+            updatedAt: string;
+            validatedBy: components["schemas"]["ActorDto"] | null;
+            /** Format: date-time */
+            validatedAt: string | null;
+        };
+        PaginatedTransactionDtoResponse: {
+            /** @description Item pada halaman ini */
+            items: components["schemas"]["TransactionDto"][];
+            meta: components["schemas"]["PaginationMetaDto"];
+        };
+        TransactionDetailDto: {
+            id: string;
+            /** @enum {string} */
+            kind: "DP" | "pelunasan" | "sebagian" | "refund" | "honor" | "vendor" | "operasional";
+            /** @enum {string} */
+            direction: "masuk" | "keluar";
+            /** @enum {string} */
+            status: "Dicatat" | "Tervalidasi" | "Perlu Koreksi" | "Dibatalkan";
+            amount: number;
+            /** @example 2026-12-14 */
+            paidOn: string;
+            category: components["schemas"]["CategoryDto"] | null;
+            paymentMethod: components["schemas"]["PaymentMethodDto"] | null;
+            note: string | null;
+            booking: components["schemas"]["BookingRefDto"] | null;
+            event: components["schemas"]["EventRefDto"] | null;
+            payee: components["schemas"]["NamedRefDto"] | null;
+            vendor: components["schemas"]["NamedRefDto"] | null;
+            hasProof: boolean;
+            createdBy: components["schemas"]["ActorDto"] | null;
+            /** Format: date-time */
+            createdAt: string;
+            /**
+             * Format: date-time
+             * @description Dikirim kembali saat verifikasi.
+             */
+            updatedAt: string;
+            validatedBy: components["schemas"]["ActorDto"] | null;
+            /** Format: date-time */
+            validatedAt: string | null;
+            history: components["schemas"]["DownPaymentHistoryDto"][];
+        };
+        CreateTransactionDto: {
+            /** @enum {string} */
+            kind: "honor" | "vendor" | "operasional";
+            /**
+             * @description Hanya `operasional` yang boleh `masuk`; bawaan `keluar`.
+             * @enum {string}
+             */
+            direction?: "masuk" | "keluar";
+            /**
+             * @description Rupiah utuh.
+             * @example 500000
+             */
+            amount: number;
+            /** @example 2026-12-14 */
+            paidOn: string;
+            /**
+             * Format: uuid
+             * @description `events[].id` pada booking. Wajib untuk honor dan vendor.
+             */
+            eventId?: string | null;
+            /** Format: uuid */
+            payeeUserId?: string | null;
+            /** Format: uuid */
+            vendorId?: string | null;
+            /** Format: uuid */
+            categoryId?: string | null;
+            /** Format: uuid */
+            paymentMethodId?: string | null;
+            note?: string | null;
+        };
+        UpdateTransactionDto: {
+            /**
+             * Format: uuid
+             * @description `events[].id` pada booking. Wajib untuk honor dan vendor.
+             */
+            eventId?: string | null;
+            /** Format: uuid */
+            payeeUserId?: string | null;
+            /** Format: uuid */
+            vendorId?: string | null;
+            /** Format: uuid */
+            categoryId?: string | null;
+            /** Format: uuid */
+            paymentMethodId?: string | null;
+            note?: string | null;
+            amount?: number;
+            paidOn?: string;
+        };
+        CategoryInputDto: {
+            name: string;
+            /** @enum {string} */
+            direction: "masuk" | "keluar";
+        };
+        UpdateCategoryDto: {
+            name?: string;
+            isActive?: boolean;
+        };
+        PayeeDto: {
+            id: string;
+            name: string;
+            role: string;
+        };
+        RecapDto: {
+            event: components["schemas"]["EventRefDto"];
+            booking: components["schemas"]["BookingRefDto"];
+            honor: number;
+            vendor: number;
+            operasional: number;
+            /** @description Semua yang belum dibatalkan. */
+            total: number;
+            validatedTotal: number;
+            unvalidatedCount: number;
+        };
+        PaginatedRecapDtoResponse: {
+            /** @description Item pada halaman ini */
+            items: components["schemas"]["RecapDto"][];
+            meta: components["schemas"]["PaginationMetaDto"];
+        };
+        RecapDetailDto: {
+            event: components["schemas"]["EventRefDto"];
+            booking: components["schemas"]["BookingRefDto"];
+            honor: number;
+            vendor: number;
+            operasional: number;
+            /** @description Semua yang belum dibatalkan. */
+            total: number;
+            validatedTotal: number;
+            unvalidatedCount: number;
+            transactions: components["schemas"]["TransactionDto"][];
+        };
+        CategoryRealisationDto: {
+            /** @enum {string} */
+            group: "klien" | "honor" | "vendor" | "operasional";
+            income: number;
+            refund: number;
+            expense: number;
+        };
+        UnvalidatedDto: {
+            /** @enum {string} */
+            status: "Dicatat" | "Tervalidasi" | "Perlu Koreksi" | "Dibatalkan";
+            count: number;
+            amount: number;
+        };
+        FinancialReportDto: {
+            grossIncome: number;
+            refunds: number;
+            operatingExpense: number;
+            /** @description Bruto - refund - pengeluaran. */
+            net: number;
+            groups: components["schemas"]["CategoryRealisationDto"][];
+            unvalidated: components["schemas"]["UnvalidatedDto"][];
+        };
+        NotificationDto: {
+            id: string;
+            type: string;
+            module: string;
+            title: string;
+            body: string;
+            objectType: string;
+            objectId: string;
+            /** Format: date-time */
+            readAt: string | null;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        PaginatedNotificationDtoResponse: {
+            /** @description Item pada halaman ini */
+            items: components["schemas"]["NotificationDto"][];
+            meta: components["schemas"]["PaginationMetaDto"];
+        };
+        UnreadCountDto: {
+            unread: number;
+        };
+        MaterialDto: {
+            name: string;
+            url: string;
+        };
+        PlanRefDto: {
+            id: string;
+            name: string;
+        };
+        CampaignDto: {
+            id: string;
+            name: string;
+            objective: string | null;
+            startDate: string | null;
+            endDate: string | null;
+            notes: string | null;
+            materials: components["schemas"]["MaterialDto"][];
+            packages: components["schemas"]["PlanRefDto"][];
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        PaginatedCampaignDtoResponse: {
+            /** @description Item pada halaman ini */
+            items: components["schemas"]["CampaignDto"][];
+            meta: components["schemas"]["PaginationMetaDto"];
+        };
+        CampaignInputDto: {
+            name: string;
+            objective?: string | null;
+            /** @example 2026-12-01 */
+            startDate?: string | null;
+            endDate?: string | null;
+            notes?: string | null;
+            materials?: components["schemas"]["MaterialDto"][];
+            /** @description Mengganti seluruh daftar paket tertaut. */
+            packageIds?: string[];
+        };
+        UpdateCampaignDto: {
+            name?: string;
+            objective?: string | null;
+            startDate?: string | null;
+            endDate?: string | null;
+            notes?: string | null;
+            materials?: components["schemas"]["MaterialDto"][];
+            packageIds?: string[];
+        };
+        PlatformDto: {
+            id: string;
+            name: string;
+            isActive: boolean;
+        };
+        PlatformInputDto: {
+            name: string;
+        };
+        UpdatePlatformDto: {
+            name?: string;
+            isActive?: boolean;
+        };
+        ActivityDto: {
+            id: string;
+            name: string;
+            campaign: components["schemas"]["PlanRefDto"] | null;
+            package: components["schemas"]["PlanRefDto"] | null;
+            platform: components["schemas"]["PlanRefDto"] | null;
+            plannedDate: string | null;
+            /** @enum {string} */
+            status: "Draft" | "Scheduled" | "Active" | "Paused" | "Completed" | "Archived";
+            notes: string | null;
+            materialUrl: string | null;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        PaginatedActivityDtoResponse: {
+            /** @description Item pada halaman ini */
+            items: components["schemas"]["ActivityDto"][];
+            meta: components["schemas"]["PaginationMetaDto"];
+        };
+        ActivityInputDto: {
+            name: string;
+            campaignId?: string | null;
+            packageId?: string | null;
+            platformId?: string | null;
+            plannedDate?: string | null;
+            /**
+             * @default Draft
+             * @enum {string}
+             */
+            status: "Draft" | "Scheduled" | "Active" | "Paused" | "Completed";
+            notes?: string | null;
+            materialUrl?: string | null;
+        };
+        UpdateActivityDto: {
+            name?: string;
+            campaignId?: string | null;
+            packageId?: string | null;
+            platformId?: string | null;
+            plannedDate?: string | null;
+            /** @enum {string} */
+            status?: "Draft" | "Scheduled" | "Active" | "Paused" | "Completed";
+            notes?: string | null;
+            materialUrl?: string | null;
+        };
+        IdeaDto: {
+            id: string;
+            title: string;
+            notes: string | null;
+            campaign: components["schemas"]["PlanRefDto"] | null;
+            package: components["schemas"]["PlanRefDto"] | null;
+            materialUrl: string | null;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        PaginatedIdeaDtoResponse: {
+            /** @description Item pada halaman ini */
+            items: components["schemas"]["IdeaDto"][];
+            meta: components["schemas"]["PaginationMetaDto"];
+        };
+        IdeaInputDto: {
+            title: string;
+            notes?: string | null;
+            campaignId?: string | null;
+            packageId?: string | null;
+            materialUrl?: string | null;
+        };
+        UpdateIdeaDto: {
+            title?: string;
+            notes?: string | null;
+            campaignId?: string | null;
+            packageId?: string | null;
+            materialUrl?: string | null;
+        };
+        ContentDto: {
+            id: string;
+            title: string;
+            ideaId: string | null;
+            campaign: components["schemas"]["PlanRefDto"] | null;
+            package: components["schemas"]["PlanRefDto"] | null;
+            platform: components["schemas"]["PlanRefDto"] | null;
+            plannedDate: string;
+            /** @enum {string} */
+            status: "Draft" | "Scheduled" | "Active" | "Paused" | "Completed" | "Archived";
+            notes: string | null;
+            materialUrl: string | null;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        CalendarDto: {
+            contents: components["schemas"]["ContentDto"][];
+            activities: components["schemas"]["ActivityDto"][];
+        };
+        ContentInputDto: {
+            /** @description Bawaan: judul ide bila `ideaId` diisi. */
+            title?: string;
+            /** @description Ide yang dijadwalkan; campaign, paket, dan tautannya ikut bila tidak dikirim. */
+            ideaId?: string | null;
+            campaignId?: string | null;
+            packageId?: string | null;
+            platformId?: string | null;
+            /** @example 2026-12-20 */
+            plannedDate: string;
+            /**
+             * @default Draft
+             * @enum {string}
+             */
+            status: "Draft" | "Scheduled" | "Active" | "Paused" | "Completed";
+            notes?: string | null;
+            materialUrl?: string | null;
+        };
+        UpdateContentDto: {
+            title?: string;
+            campaignId?: string | null;
+            packageId?: string | null;
+            platformId?: string | null;
+            plannedDate?: string;
+            /** @enum {string} */
+            status?: "Draft" | "Scheduled" | "Active" | "Paused" | "Completed";
+            notes?: string | null;
+            materialUrl?: string | null;
+        };
+        AuditActorDto: {
+            id: string;
+            fullName: string;
+        };
+        AuditEntryDto: {
+            /** @description Angka berurutan, dikirim sebagai teks. */
+            id: string;
+            actor: components["schemas"]["AuditActorDto"] | null;
+            action: string;
+            objectType: string;
+            objectId: string | null;
+            /** Format: date-time */
+            at: string;
+        };
+        PaginatedAuditEntryDtoResponse: {
+            /** @description Item pada halaman ini */
+            items: components["schemas"]["AuditEntryDto"][];
+            meta: components["schemas"]["PaginationMetaDto"];
+        };
+        AuditOptionsDto: {
+            actions: string[];
+            objectTypes: string[];
+        };
+        AuditDetailDto: {
+            /** @description Angka berurutan, dikirim sebagai teks. */
+            id: string;
+            actor: components["schemas"]["AuditActorDto"] | null;
+            action: string;
+            objectType: string;
+            objectId: string | null;
+            /** Format: date-time */
+            at: string;
+            before: Record<string, never> | null;
+            after: Record<string, never> | null;
+            reason: string | null;
+            requestId: string | null;
+        };
+        SettingsDto: {
+            timezone: string | null;
+            retentionMonths: number | null;
+            scheduleHoldHours: number | null;
+        };
+        TimezoneDto: {
+            /**
+             * @description Nama zona IANA.
+             * @example Asia/Jakarta
+             */
+            timezone: string;
+        };
+        RetentionDto: {
+            months: number;
+        };
+        MethodDto: {
+            id: string;
+            name: string;
+            isActive: boolean;
+        };
+        MethodInputDto: {
+            name: string;
+        };
+        UpdateMethodDto: {
+            name?: string;
+            isActive?: boolean;
+        };
+        TemplateDto: {
+            id: string;
+            name: string;
+            /** @enum {string} */
+            kind: "client_invoicing" | "team_brief";
+            body: string;
+            isActive: boolean;
+        };
+        TemplateListDto: {
+            templates: components["schemas"]["TemplateDto"][];
+            /** @description Placeholder yang tersedia per jenis. */
+            placeholders: Record<string, never>;
+        };
+        TemplateInputDto: {
+            name: string;
+            /** @enum {string} */
+            kind: "client_invoicing" | "team_brief";
+            /** @description Placeholder berbentuk {{nama}}. */
+            body: string;
+        };
+        UpdateTemplateDto: {
+            name?: string;
+            body?: string;
+            isActive?: boolean;
+        };
+        CopyDto: {
+            /**
+             * Format: uuid
+             * @description Bawaan: template aktif tertua pada jenisnya.
+             */
+            templateId?: string;
+        };
+        MessageDto: {
+            /** @description Teks untuk disalin manual; tidak dikirim otomatis. */
+            text: string;
+            recipientName: string | null;
+            recipientPhone: string | null;
+        };
+        DashboardEventDto: {
+            /** @description `events[].id` pada booking. */
+            id: string;
+            title: string;
+            /** Format: date-time */
+            startsAt: string;
+            timezone: string;
+            location: string | null;
+            status: string;
+        };
+        StatusCountDto: {
+            status: string;
+            count: number;
+        };
+        InvoiceOutstandingDto: {
+            /** @description Invoice terbit yang belum lunas. */
+            count: number;
+            amount: number;
+        };
+        MarketingSummaryDto: {
+            activeCampaigns: number;
+            /** @description Konten terjadwal 7 hari ke depan. */
+            contentsThisWeek: number;
+        };
+        DashboardDto: {
+            unreadNotifications: number;
+            upcomingEvents?: components["schemas"]["DashboardEventDto"][];
+            confirmedBookings?: number;
+            inquiries?: components["schemas"]["StatusCountDto"][];
+            paymentsNeedingAction?: components["schemas"]["StatusCountDto"][];
+            outstandingInvoices?: components["schemas"]["InvoiceOutstandingDto"];
+            openIssues?: number;
+            activeHolds?: number;
+            /** @description Biaya event bulan ini yang belum dibatalkan. */
+            eventCostThisMonth?: number;
+            /** @description Bulan berjalan. */
+            finance?: components["schemas"]["FinancialReportDto"];
+            marketing?: components["schemas"]["MarketingSummaryDto"];
         };
         HealthResponseDto: {
             /**
@@ -1451,6 +4507,224 @@ export interface operations {
                 "application/json": components["schemas"]["ChangePasswordDto"];
             };
         };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    RecoveryController_get_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecoveryEmailDto"];
+                };
+            };
+        };
+    };
+    RecoveryController_set_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetRecoveryEmailDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecoveryEmailDto"];
+                };
+            };
+        };
+    };
+    RecoveryController_resend_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    RecoveryController_verify_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RecoveryTokenDto"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    RecoveryController_request_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RecoveryRequestDto"];
+            };
+        };
+        responses: {
+            /** @description Selalu 202, ada atau tidak akunnya. */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    RecoveryController_reset_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RecoveryResetDto"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AccountController_setPreferences_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PreferencesDto"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AccountController_grants_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OwnGrantDto"][];
+                };
+            };
+        };
+    };
+    AccountController_sessions_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SessionDto"][];
+                };
+            };
+        };
+    };
+    AccountController_revokeOthers_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AccountController_revoke_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
         responses: {
             204: {
                 headers: {
@@ -2381,6 +5655,57 @@ export interface operations {
             };
         };
     };
+    BookingsController_cancel_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CancelBookingDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BookingDto"];
+                };
+            };
+        };
+    };
+    BookingsController_reschedule_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                eventId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RescheduleEventDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BookingDto"];
+                };
+            };
+        };
+    };
     BookingsController_convert_v1: {
         parameters: {
             query?: never;
@@ -2595,6 +5920,3041 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["InvoiceDto"];
+                };
+            };
+        };
+    };
+    PaymentsController_list_v1: {
+        parameters: {
+            query?: {
+                /** @description Halaman, mulai dari 1 */
+                page?: number;
+                /** @description Jumlah item per halaman */
+                limit?: number;
+                status?: "Dicatat" | "Tervalidasi" | "Perlu Koreksi" | "Dibatalkan";
+                kind?: "DP" | "pelunasan" | "sebagian" | "refund";
+                bookingId?: string;
+                invoiceId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedPaymentDtoResponse"];
+                };
+            };
+        };
+    };
+    PaymentsController_get_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaymentDetailDto"];
+                };
+            };
+        };
+    };
+    PaymentsController_update_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdatePaymentDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaymentDetailDto"];
+                };
+            };
+        };
+    };
+    PaymentsController_summary_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaymentSummaryDto"];
+                };
+            };
+        };
+    };
+    PaymentsController_create_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreatePaymentDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaymentDetailDto"];
+                };
+            };
+        };
+    };
+    PaymentsController_refund_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateRefundDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaymentDetailDto"];
+                };
+            };
+        };
+    };
+    PaymentsController_verify_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VerifyDownPaymentDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaymentDetailDto"];
+                };
+            };
+        };
+    };
+    PaymentsController_requestCorrection_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReasonDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaymentDetailDto"];
+                };
+            };
+        };
+    };
+    PaymentsController_cancel_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReasonDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaymentDetailDto"];
+                };
+            };
+        };
+    };
+    TalentsController_list_v1: {
+        parameters: {
+            query?: {
+                /** @description Halaman, mulai dari 1 */
+                page?: number;
+                /** @description Jumlah item per halaman */
+                limit?: number;
+                /** @description Cari di nama. */
+                search?: string;
+                active?: "true" | "false";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedTalentDtoResponse"];
+                };
+            };
+        };
+    };
+    TalentsController_create_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateTalentDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TalentDto"];
+                };
+            };
+        };
+    };
+    TalentsController_update_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateTalentDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TalentDto"];
+                };
+            };
+        };
+    };
+    TalentsController_deactivate_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    TalentsController_activate_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CrewsController_list_v1: {
+        parameters: {
+            query?: {
+                /** @description Halaman, mulai dari 1 */
+                page?: number;
+                /** @description Jumlah item per halaman */
+                limit?: number;
+                /** @description Cari di nama. */
+                search?: string;
+                active?: "true" | "false";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedCrewDtoResponse"];
+                };
+            };
+        };
+    };
+    CrewsController_create_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateCrewDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CrewDto"];
+                };
+            };
+        };
+    };
+    CrewsController_update_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateCrewDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CrewDto"];
+                };
+            };
+        };
+    };
+    CrewsController_deactivate_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CrewsController_activate_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AssetsController_list_v1: {
+        parameters: {
+            query?: {
+                /** @description Halaman, mulai dari 1 */
+                page?: number;
+                /** @description Jumlah item per halaman */
+                limit?: number;
+                /** @description Cari di nama. */
+                search?: string;
+                active?: "true" | "false";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedAssetDtoResponse"];
+                };
+            };
+        };
+    };
+    AssetsController_create_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateAssetDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssetDto"];
+                };
+            };
+        };
+    };
+    AssetsController_update_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateAssetDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssetDto"];
+                };
+            };
+        };
+    };
+    AssetsController_deactivate_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AssetsController_activate_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    OperatorsController_list_v1: {
+        parameters: {
+            query?: {
+                /** @description Halaman, mulai dari 1 */
+                page?: number;
+                /** @description Jumlah item per halaman */
+                limit?: number;
+                /** @description Cari di nama. */
+                search?: string;
+                active?: "true" | "false";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedOperatorDtoResponse"];
+                };
+            };
+        };
+    };
+    OperatorsController_create_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateOperatorDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OperatorDto"];
+                };
+            };
+        };
+    };
+    OperatorsController_update_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateOperatorDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OperatorDto"];
+                };
+            };
+        };
+    };
+    OperatorsController_deactivate_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    OperatorsController_activate_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    SchedulingController_list_v1: {
+        parameters: {
+            query?: {
+                /** @description Halaman, mulai dari 1 */
+                page?: number;
+                /** @description Jumlah item per halaman */
+                limit?: number;
+                /** @description Acara yang selesai setelah waktu ini. */
+                from?: string;
+                /** @description Acara yang mulai sebelum waktu ini. */
+                to?: string;
+                resourceType?: "talent" | "crew" | "asset" | "operator";
+                resourceId?: string;
+                bookingId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedAllocationDtoResponse"];
+                };
+            };
+        };
+    };
+    SchedulingController_create_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                eventId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateAllocationDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AllocationDto"];
+                };
+            };
+        };
+    };
+    SchedulingController_release_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AllocationDto"];
+                };
+            };
+        };
+    };
+    SchedulingController_listDurations_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DurationConfigDto"][];
+                };
+            };
+        };
+    };
+    SchedulingController_setDuration_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DurationConfigDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DurationConfigDto"][];
+                };
+            };
+        };
+    };
+    HoldsController_list_v1: {
+        parameters: {
+            query?: {
+                /** @description Halaman, mulai dari 1 */
+                page?: number;
+                /** @description Jumlah item per halaman */
+                limit?: number;
+                status?: "Aktif" | "Kedaluwarsa" | "Dilepas" | "Dikonversi";
+                inquiryId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedHoldDtoResponse"];
+                };
+            };
+        };
+    };
+    HoldsController_create_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateHoldDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HoldDto"];
+                };
+            };
+        };
+    };
+    HoldsController_release_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HoldDto"];
+                };
+            };
+        };
+    };
+    HoldsController_getDuration_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HoldDurationViewDto"];
+                };
+            };
+        };
+    };
+    HoldsController_setDuration_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HoldDurationDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HoldDurationViewDto"];
+                };
+            };
+        };
+    };
+    VendorsController_list_v1: {
+        parameters: {
+            query?: {
+                /** @description Halaman, mulai dari 1 */
+                page?: number;
+                /** @description Jumlah item per halaman */
+                limit?: number;
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedVendorDtoResponse"];
+                };
+            };
+        };
+    };
+    VendorsController_create_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateVendorDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VendorDto"];
+                };
+            };
+        };
+    };
+    VendorsController_update_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateVendorDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VendorDto"];
+                };
+            };
+        };
+    };
+    VendorsController_archive_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    VendorUsagesController_list_v1: {
+        parameters: {
+            query?: {
+                /** @description Halaman, mulai dari 1 */
+                page?: number;
+                /** @description Jumlah item per halaman */
+                limit?: number;
+                status?: "Diajukan" | "Disetujui" | "Dipesan" | "Terpenuhi" | "Dibatalkan";
+                bookingId?: string;
+                vendorId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedVendorUsageDtoResponse"];
+                };
+            };
+        };
+    };
+    VendorUsagesController_get_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VendorUsageDto"];
+                };
+            };
+        };
+    };
+    VendorUsagesController_create_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                eventId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateVendorUsageDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VendorUsageDto"];
+                };
+            };
+        };
+    };
+    VendorUsagesController_approve_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VendorUsageDto"];
+                };
+            };
+        };
+    };
+    VendorUsagesController_confirmSchedule_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConfirmVendorScheduleDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VendorUsageDto"];
+                };
+            };
+        };
+    };
+    VendorUsagesController_order_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VendorUsageDto"];
+                };
+            };
+        };
+    };
+    VendorUsagesController_fulfill_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VendorUsageDto"];
+                };
+            };
+        };
+    };
+    VendorUsagesController_cancel_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CancelVendorUsageDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VendorUsageDto"];
+                };
+            };
+        };
+    };
+    EventsController_list_v1: {
+        parameters: {
+            query?: {
+                /** @description Halaman, mulai dari 1 */
+                page?: number;
+                /** @description Jumlah item per halaman */
+                limit?: number;
+                search?: string;
+                status?: "Scheduled" | "Preparing" | "Ready" | "In Progress" | "Completed" | "Issue Reported" | "Cancelled";
+                /** @description Acara yang selesai setelah waktu ini. */
+                from?: string;
+                /** @description Acara yang mulai sebelum waktu ini. */
+                to?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedEventSummaryDtoResponse"];
+                };
+            };
+        };
+    };
+    EventsController_get_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                eventId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EventDetailDto"];
+                };
+            };
+        };
+    };
+    EventsController_update_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                eventId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateOperationsDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EventDetailDto"];
+                };
+            };
+        };
+    };
+    EventsController_changeStatus_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                eventId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChangeEventStatusDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EventDetailDto"];
+                };
+            };
+        };
+    };
+    EventsController_correctStatus_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                eventId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CorrectEventStatusDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EventDetailDto"];
+                };
+            };
+        };
+    };
+    EventsController_history_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                eventId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StatusHistoryDto"][];
+                };
+            };
+        };
+    };
+    EventsController_tick_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                eventId: string;
+                itemId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChecklistUpdateDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EventDetailDto"];
+                };
+            };
+        };
+    };
+    EventsController_getTemplate_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReadinessTemplateDto"];
+                };
+            };
+        };
+    };
+    EventsController_setTemplate_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReadinessTemplateDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReadinessTemplateDto"];
+                };
+            };
+        };
+    };
+    EventLogController_listNotes_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                eventId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NoteDto"][];
+                };
+            };
+        };
+    };
+    EventLogController_addNote_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                eventId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateNoteDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NoteDto"][];
+                };
+            };
+        };
+    };
+    EventLogController_listIssues_v1: {
+        parameters: {
+            query?: {
+                /** @description Halaman, mulai dari 1 */
+                page?: number;
+                /** @description Jumlah item per halaman */
+                limit?: number;
+                open?: "true" | "false";
+                eventId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedIssueDtoResponse"];
+                };
+            };
+        };
+    };
+    EventLogController_report_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                eventId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    title: string;
+                    description: string;
+                    /** Format: binary */
+                    attachment?: string;
+                };
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IssueDto"];
+                };
+            };
+        };
+    };
+    EventLogController_resolve_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResolveIssueDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IssueDto"];
+                };
+            };
+        };
+    };
+    EventLogController_attachment_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AssignmentsController_history_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                allocationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssignmentHistoryDto"][];
+                };
+            };
+        };
+    };
+    AssignmentsController_advance_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                allocationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    status: string;
+                    note?: string;
+                    /** Format: binary */
+                    photo: string;
+                };
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssignmentHistoryDto"][];
+                };
+            };
+        };
+    };
+    AssignmentsController_correct_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                allocationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CorrectAssignmentDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssignmentHistoryDto"][];
+                };
+            };
+        };
+    };
+    AssignmentsController_photo_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                photoId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    TransactionsController_list_v1: {
+        parameters: {
+            query?: {
+                /** @description Halaman, mulai dari 1 */
+                page?: number;
+                /** @description Jumlah item per halaman */
+                limit?: number;
+                from?: string;
+                to?: string;
+                direction?: "masuk" | "keluar";
+                kind?: "DP" | "pelunasan" | "sebagian" | "refund" | "honor" | "vendor" | "operasional";
+                status?: "Dicatat" | "Tervalidasi" | "Perlu Koreksi" | "Dibatalkan";
+                categoryId?: string;
+                /** @description `events[].id` pada booking. */
+                eventId?: string;
+                /** @description Cari di deskripsi. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedTransactionDtoResponse"];
+                };
+            };
+        };
+    };
+    TransactionsController_create_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateTransactionDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransactionDetailDto"];
+                };
+            };
+        };
+    };
+    TransactionsController_get_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransactionDetailDto"];
+                };
+            };
+        };
+    };
+    TransactionsController_update_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateTransactionDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransactionDetailDto"];
+                };
+            };
+        };
+    };
+    TransactionsController_verify_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VerifyDownPaymentDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransactionDetailDto"];
+                };
+            };
+        };
+    };
+    TransactionsController_requestCorrection_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReasonDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransactionDetailDto"];
+                };
+            };
+        };
+    };
+    TransactionsController_cancel_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReasonDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransactionDetailDto"];
+                };
+            };
+        };
+    };
+    TransactionsController_proof_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    TransactionsController_attachProof_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransactionDetailDto"];
+                };
+            };
+        };
+    };
+    FinanceSummaryController_listCategories_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CategoryDto"][];
+                };
+            };
+        };
+    };
+    FinanceSummaryController_createCategory_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CategoryInputDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CategoryDto"];
+                };
+            };
+        };
+    };
+    FinanceSummaryController_updateCategory_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateCategoryDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CategoryDto"];
+                };
+            };
+        };
+    };
+    FinanceSummaryController_payees_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PayeeDto"][];
+                };
+            };
+        };
+    };
+    FinanceSummaryController_recaps_v1: {
+        parameters: {
+            query?: {
+                /** @description Halaman, mulai dari 1 */
+                page?: number;
+                /** @description Jumlah item per halaman */
+                limit?: number;
+                /** @description Tanggal acara paling awal. */
+                from?: string;
+                /** @description Tanggal acara paling akhir. */
+                to?: string;
+                /** @description Judul acara atau kode booking. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedRecapDtoResponse"];
+                };
+            };
+        };
+    };
+    FinanceSummaryController_recap_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                eventId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecapDetailDto"];
+                };
+            };
+        };
+    };
+    FinanceSummaryController_report_v1: {
+        parameters: {
+            query?: {
+                from?: string;
+                to?: string;
+                categoryId?: string;
+                bookingId?: string;
+                /** @description `events[].id` pada booking. */
+                eventId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinancialReportDto"];
+                };
+            };
+        };
+    };
+    FinanceSummaryController_export_v1: {
+        parameters: {
+            query?: {
+                from?: string;
+                to?: string;
+                categoryId?: string;
+                bookingId?: string;
+                /** @description `events[].id` pada booking. */
+                eventId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    NotificationsController_list_v1: {
+        parameters: {
+            query?: {
+                /** @description Halaman, mulai dari 1 */
+                page?: number;
+                /** @description Jumlah item per halaman */
+                limit?: number;
+                /** @description `true` hanya yang belum dibaca. */
+                unread?: boolean;
+                module?: "dashboard" | "crm_clients" | "crm_vendors" | "inquiry" | "booking" | "packages" | "marketing" | "scheduling" | "talent_crew" | "sound_assets" | "operators" | "vendor_usage" | "event_operations" | "invoice" | "payment_tracking" | "income_expenses" | "honor_event_cost" | "financial_reports" | "user_management" | "role_permission" | "settings" | "audit_log" | "notifications" | "my_account";
+                /** @description Dibuat sejak waktu ini (ISO 8601). */
+                since?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedNotificationDtoResponse"];
+                };
+            };
+        };
+    };
+    NotificationsController_unreadCount_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UnreadCountDto"];
+                };
+            };
+        };
+    };
+    NotificationsController_readAll_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UnreadCountDto"];
+                };
+            };
+        };
+    };
+    NotificationsController_read_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotificationDto"];
+                };
+            };
+        };
+    };
+    CampaignsController_list_v1: {
+        parameters: {
+            query?: {
+                /** @description Halaman, mulai dari 1 */
+                page?: number;
+                /** @description Jumlah item per halaman */
+                limit?: number;
+                search?: string;
+                campaignId?: string;
+                packageId?: string;
+                /** @description Bawaan: semua kecuali Archived. */
+                status?: "Draft" | "Scheduled" | "Active" | "Paused" | "Completed" | "Archived";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedCampaignDtoResponse"];
+                };
+            };
+        };
+    };
+    CampaignsController_create_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CampaignInputDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CampaignDto"];
+                };
+            };
+        };
+    };
+    CampaignsController_get_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CampaignDto"];
+                };
+            };
+        };
+    };
+    CampaignsController_archive_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CampaignsController_update_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateCampaignDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CampaignDto"];
+                };
+            };
+        };
+    };
+    CampaignsController_platforms_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlatformDto"][];
+                };
+            };
+        };
+    };
+    CampaignsController_createPlatform_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlatformInputDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlatformDto"];
+                };
+            };
+        };
+    };
+    CampaignsController_updatePlatform_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdatePlatformDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlatformDto"];
+                };
+            };
+        };
+    };
+    PlansController_activities_v1: {
+        parameters: {
+            query?: {
+                /** @description Halaman, mulai dari 1 */
+                page?: number;
+                /** @description Jumlah item per halaman */
+                limit?: number;
+                search?: string;
+                campaignId?: string;
+                packageId?: string;
+                /** @description Bawaan: semua kecuali Archived. */
+                status?: "Draft" | "Scheduled" | "Active" | "Paused" | "Completed" | "Archived";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedActivityDtoResponse"];
+                };
+            };
+        };
+    };
+    PlansController_createActivity_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ActivityInputDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ActivityDto"];
+                };
+            };
+        };
+    };
+    PlansController_activity_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ActivityDto"];
+                };
+            };
+        };
+    };
+    PlansController_archiveActivity_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    PlansController_updateActivity_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateActivityDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ActivityDto"];
+                };
+            };
+        };
+    };
+    PlansController_ideas_v1: {
+        parameters: {
+            query?: {
+                /** @description Halaman, mulai dari 1 */
+                page?: number;
+                /** @description Jumlah item per halaman */
+                limit?: number;
+                search?: string;
+                campaignId?: string;
+                packageId?: string;
+                /** @description Bawaan: semua kecuali Archived. */
+                status?: "Draft" | "Scheduled" | "Active" | "Paused" | "Completed" | "Archived";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedIdeaDtoResponse"];
+                };
+            };
+        };
+    };
+    PlansController_createIdea_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["IdeaInputDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IdeaDto"];
+                };
+            };
+        };
+    };
+    PlansController_archiveIdea_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    PlansController_updateIdea_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateIdeaDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IdeaDto"];
+                };
+            };
+        };
+    };
+    PlansController_calendar_v1: {
+        parameters: {
+            query: {
+                from: string;
+                to: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CalendarDto"];
+                };
+            };
+        };
+    };
+    PlansController_createContent_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ContentInputDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContentDto"];
+                };
+            };
+        };
+    };
+    PlansController_content_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContentDto"];
+                };
+            };
+        };
+    };
+    PlansController_archiveContent_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    PlansController_updateContent_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateContentDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContentDto"];
+                };
+            };
+        };
+    };
+    AuditController_list_v1: {
+        parameters: {
+            query?: {
+                /** @description Halaman, mulai dari 1 */
+                page?: number;
+                /** @description Jumlah item per halaman */
+                limit?: number;
+                actorId?: string;
+                action?: string;
+                objectType?: string;
+                objectId?: string;
+                /** @description RFC 3339, dengan jam dan zona. */
+                from?: string;
+                /** @description RFC 3339, ikut dihitung. */
+                to?: string;
+                /** @description Nama pengguna atau jenis objek. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedAuditEntryDtoResponse"];
+                };
+            };
+        };
+    };
+    AuditController_options_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuditOptionsDto"];
+                };
+            };
+        };
+    };
+    AuditController_export_v1: {
+        parameters: {
+            query?: {
+                actorId?: string;
+                action?: string;
+                objectType?: string;
+                objectId?: string;
+                /** @description RFC 3339, dengan jam dan zona. */
+                from?: string;
+                /** @description RFC 3339, ikut dihitung. */
+                to?: string;
+                /** @description Nama pengguna atau jenis objek. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AuditController_get_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuditDetailDto"];
+                };
+            };
+        };
+    };
+    SettingsController_get_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SettingsDto"];
+                };
+            };
+        };
+    };
+    SettingsController_setTimezone_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TimezoneDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SettingsDto"];
+                };
+            };
+        };
+    };
+    SettingsController_setRetention_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RetentionDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SettingsDto"];
+                };
+            };
+        };
+    };
+    SettingsController_methods_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MethodDto"][];
+                };
+            };
+        };
+    };
+    SettingsController_createMethod_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MethodInputDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MethodDto"];
+                };
+            };
+        };
+    };
+    SettingsController_updateMethod_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateMethodDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MethodDto"];
+                };
+            };
+        };
+    };
+    WhatsappController_usable_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TemplateListDto"];
+                };
+            };
+        };
+    };
+    WhatsappController_all_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TemplateListDto"];
+                };
+            };
+        };
+    };
+    WhatsappController_create_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TemplateInputDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TemplateDto"];
+                };
+            };
+        };
+    };
+    WhatsappController_update_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateTemplateDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TemplateDto"];
+                };
+            };
+        };
+    };
+    WhatsappController_clientInvoicing_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bookingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CopyDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MessageDto"];
+                };
+            };
+        };
+    };
+    WhatsappController_teamBrief_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                eventId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CopyDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MessageDto"];
+                };
+            };
+        };
+    };
+    DashboardController_get_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DashboardDto"];
                 };
             };
         };

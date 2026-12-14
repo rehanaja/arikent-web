@@ -2,28 +2,26 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { AuthCard, LoginForm } from '@/features/auth';
 import { authMode } from '@/lib/auth/mode';
 
 export const metadata: Metadata = { title: 'Masuk' };
 
-// Placeholder. Form masuk nantinya mengarahkan ke `safeNextPath(searchParams.next)`.
-export default function LoginPage() {
+export default async function LoginPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ next?: string | string[] }>;
+}) {
+  const { next } = await searchParams;
+
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>
-          <h1>Masuk ke Arikent ERP</h1>
-        </CardTitle>
-        <CardDescription>Form masuk belum tersedia.</CardDescription>
-      </CardHeader>
+    <AuthCard title="Masuk ke Arikent ERP">
+      <LoginForm next={typeof next === 'string' ? next : undefined} />
       {authMode === 'dev' ? (
-        <CardContent>
-          <Button asChild variant="outline" className="w-full">
-            <Link href="/dashboard">Ke Beranda</Link>
-          </Button>
-        </CardContent>
+        <Button asChild variant="outline" className="mt-3 w-full">
+          <Link href="/dashboard">Ke Beranda (mode dev)</Link>
+        </Button>
       ) : null}
-    </Card>
+    </AuthCard>
   );
 }

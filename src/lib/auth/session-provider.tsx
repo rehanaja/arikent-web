@@ -1,12 +1,12 @@
 'use client';
 
-import { useMutation, useQuery } from '@tanstack/react-query';
-import { KeyRoundIcon, TriangleAlertIcon } from 'lucide-react';
+import { useQuery } from '@tanstack/react-query';
+import { TriangleAlertIcon } from 'lucide-react';
 import { createContext, type ReactNode, useContext } from 'react';
 
 import { EmptyState } from '@/components/common/empty-state';
 import { Button } from '@/components/ui/button';
-import { api, ErrorCode, isApiError, unwrap } from '@/lib/api';
+import { ErrorCode, isApiError } from '@/lib/api';
 import { useOnUnauthenticated } from '@/lib/query';
 
 import { authMode } from './mode';
@@ -26,26 +26,6 @@ function redirectToLogin() {
   replaceLocation(loginPath(`${pathname}${search}${hash}`));
 }
 
-function LogoutButton() {
-  const logout = useMutation({
-    mutationFn: () => unwrap(api.POST('/api/v1/auth/logout')),
-    onSuccess: () => {
-      replaceLocation('/login');
-    },
-  });
-  return (
-    <Button
-      variant="outline"
-      disabled={logout.isPending}
-      onClick={() => {
-        logout.mutate();
-      }}
-    >
-      Keluar
-    </Button>
-  );
-}
-
 /**
  * Memuat sesi sebelum merender halaman terproteksi, dan mengalihkan ke `/login` saat API
  * membalas `UNAUTHENTICATED`. Ini kenyamanan UI; otorisasi tetap dilakukan API.
@@ -53,9 +33,12 @@ function LogoutButton() {
 export function SessionProvider({
   children,
   source = defaultSource,
+  passwordChange,
 }: {
   children: ReactNode;
   source?: SessionSource;
+  /** Layar bagi akun yang masih wajib ganti password. */
+  passwordChange: ReactNode;
 }) {
   useOnUnauthenticated(redirectToLogin);
   const { data, error, isFetching, refetch } = useQuery({
@@ -70,19 +53,7 @@ export function SessionProvider({
 
   // Data lama dipertahankan bila hanya penyegaran yang gagal.
   if (data && !unauthenticated) {
-    if (data.mustChangePassword) {
-      return (
-        <main className="mx-auto flex min-h-dvh max-w-lg flex-col justify-center p-3">
-          <EmptyState
-            as="h1"
-            icon={KeyRoundIcon}
-            title="Ganti password sementara"
-            description="Akun ini harus mengganti password sebelum dipakai. Form ganti password belum tersedia; hubungi administrator."
-            action={<LogoutButton />}
-          />
-        </main>
-      );
-    }
+    if (data.mustChangePassword) return passwordChange;
     return <SessionContext value={data}>{children}</SessionContext>;
   }
 

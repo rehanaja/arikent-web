@@ -19,7 +19,9 @@ Jangan menganggap data aman karena UI tidak menampilkannya.
 - `UNAUTHENTICATED` dari query/mutation mana pun memuat ulang ke `/login?next=…`, sehingga cache
   data pengguna terbuang.
 - `next` disaring `safeNextPath()`: hanya path di aplikasi ini. Form masuk wajib memakainya.
-- Akun yang masih wajib ganti password hanya melihat pemberitahuan dan tombol Keluar.
+- Akun yang masih wajib ganti password hanya melihat form ganti password dan tombol Keluar.
+- Halaman publik: `/login`, `/pemulihan`, `/pemulihan/verifikasi`. Token pemulihan dibaca dari
+  fragmen URL (tidak terkirim ke server) dan dikirim lewat POST.
 
 ### Mode
 
@@ -32,8 +34,8 @@ mengubah env saat `next start` tidak berpengaruh. Build production ber-mode `dev
 | `dev` | Semua hak tanpa login, tanpa memanggil `/auth/me`. Default `next dev`. |
 | `api` | Sesi dari arikent-api, halaman diproteksi. Default build production.   |
 
-Jangan memakai `dev` pada deployment. Form masuk belum ada, jadi pada mode `api` sesi hanya bisa
-dibuat dengan memanggil `POST /api/v1/auth/login` sendiri.
+Jangan memakai `dev` pada deployment. Untuk mencoba mode `api` secara lokal, buat akun Owner
+dengan `pnpm owner:create` di arikent-api.
 
 ## Hak akses (RBAC)
 
