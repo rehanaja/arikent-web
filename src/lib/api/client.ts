@@ -77,10 +77,16 @@ interface ApiResult<T> {
  * Pembatalan (`AbortError`) dan error pemrograman (mis. body tidak bisa diserialisasi)
  * diteruskan apa adanya. Untuk respons 204, `data` adalah `undefined`.
  *
+ * `acceptError` untuk endpoint yang body non-2xx-nya adalah hasil, bukan error (mis. 503
+ * health check): bila mengembalikan `true`, body itu dikembalikan.
+ *
  * @example
  * const page = await unwrap(api.GET('/api/v1/clients', { params: { query: { page: 1 } } }));
  */
-export async function unwrap<T>(request: Promise<ApiResult<T>>): Promise<T> {
+export async function unwrap<T>(
+  request: Promise<ApiResult<T>>,
+  { acceptError }: { acceptError?: (body: unknown, status: number) => body is T } = {},
+): Promise<T> {
   let result: ApiResult<T>;
   try {
     result = await request;
@@ -91,6 +97,7 @@ export async function unwrap<T>(request: Promise<ApiResult<T>>): Promise<T> {
 
   const { response } = result;
   if (!response.ok) {
+    if (acceptError?.(result.error, response.status)) return result.error;
     throw errorFromResponse(response, result.error);
   }
   return result.data as T;

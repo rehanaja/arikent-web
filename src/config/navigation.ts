@@ -1,5 +1,6 @@
 import type { Route } from 'next';
 import {
+  ActivityIcon,
   ArrowLeftRightIcon,
   BriefcaseIcon,
   CalendarCheckIcon,
@@ -93,6 +94,8 @@ export const NAVIGATION: NavGroup[] = [
       { label: 'Role & Permission', module: 'role_permission', icon: ShieldCheckIcon },
       { label: 'Settings', module: 'settings', icon: SettingsIcon },
       { label: 'Audit Log', module: 'audit_log', icon: HistoryIcon },
+      // Tidak ada di Figma. Data health publik; menu hanya tampil bagi yang melihat Settings.
+      { label: 'Status Sistem', module: 'settings', icon: ActivityIcon, href: '/sistem/status' },
     ],
   },
 ];
