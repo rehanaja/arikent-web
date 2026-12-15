@@ -25,51 +25,54 @@ import {
 /** Modul administrasi tidak bisa didelegasikan. */
 const NOT_DELEGABLE = new Set(['user_management', 'role_permission', 'settings', 'audit_log']);
 
-export function Grants({ user }: { user: User }) {
+/** `canAdd` false menyembunyikan tombol tambah, mis. bila form grant ada di tempat lain. */
+export function Grants({ user, canAdd = true }: { user: User; canAdd?: boolean }) {
   const grants = useQuery(userGrantsQuery(user.id));
   return (
     <Section
       title={`Hak tambahan ${user.fullName}`}
       actions={
-        <FormDialog
-          trigger={<ActionButton>Tambah hak</ActionButton>}
-          title="Tambah hak"
-          fields={[
-            {
-              name: 'module',
-              label: 'Modul',
-              kind: 'select',
-              required: true,
-              options: MODULE_KEYS.filter((key) => !NOT_DELEGABLE.has(key)).map((key) => ({
-                value: key,
-                label: moduleLabel(key),
-              })),
-            },
-            {
-              name: 'action',
-              label: 'Aksi',
-              kind: 'select',
-              required: true,
-              options: ACTIONS.map((value) => ({ value, label: ACTION_LABELS[value] })),
-            },
-            {
-              name: 'validUntil',
-              label: 'Berlaku sampai',
-              kind: 'date',
-              description: 'Kosong: sampai dicabut.',
-            },
-          ]}
-          submitLabel="Berikan"
-          invalidate={[userKeys.all]}
-          onSubmit={(values) => {
-            const until = values.maybe('validUntil');
-            return createGrant(user.id, {
-              module: values.text('module') as GrantModule,
-              action: values.text('action') as GrantAction,
-              ...(until ? { validUntil: zonedIso(`${until}T23:59`) } : {}),
-            });
-          }}
-        />
+        canAdd ? (
+          <FormDialog
+            trigger={<ActionButton>Tambah hak</ActionButton>}
+            title="Tambah hak"
+            fields={[
+              {
+                name: 'module',
+                label: 'Modul',
+                kind: 'select',
+                required: true,
+                options: MODULE_KEYS.filter((key) => !NOT_DELEGABLE.has(key)).map((key) => ({
+                  value: key,
+                  label: moduleLabel(key),
+                })),
+              },
+              {
+                name: 'action',
+                label: 'Aksi',
+                kind: 'select',
+                required: true,
+                options: ACTIONS.map((value) => ({ value, label: ACTION_LABELS[value] })),
+              },
+              {
+                name: 'validUntil',
+                label: 'Berlaku sampai',
+                kind: 'date',
+                description: 'Kosong: sampai dicabut.',
+              },
+            ]}
+            submitLabel="Berikan"
+            invalidate={[userKeys.all]}
+            onSubmit={(values) => {
+              const until = values.maybe('validUntil');
+              return createGrant(user.id, {
+                module: values.text('module') as GrantModule,
+                action: values.text('action') as GrantAction,
+                ...(until ? { validUntil: zonedIso(`${until}T23:59`) } : {}),
+              });
+            }}
+          />
+        ) : undefined
       }
     >
       <QueryState query={grants}>
