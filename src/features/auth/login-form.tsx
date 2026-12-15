@@ -36,7 +36,7 @@ export function LoginForm({ next }: { next?: string | undefined }) {
       // Muat ulang penuh agar tidak ada cache dari sesi sebelumnya.
       replaceLocation(safeNextPath(next));
     } catch (error) {
-      applyServerErrors(form, error);
+      applyServerErrors(form, error, { hideRequestId: true });
     }
   });
 

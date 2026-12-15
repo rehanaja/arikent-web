@@ -64,6 +64,12 @@ describe('applyServerErrors', () => {
     ]);
   });
 
+  it('bisa menyembunyikan ID permintaan', () => {
+    expect(apply(error(ErrorCode.CONFLICT, null), { hideRequestId: true })).toEqual([
+      ['root.server', 'Gagal'],
+    ]);
+  });
+
   it('memberi pesan umum untuk error yang bukan dari API', () => {
     vi.spyOn(console, 'error').mockImplementation(() => undefined);
 

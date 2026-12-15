@@ -48,11 +48,12 @@ jobs:
       - name: Format check
         run: pnpm format:check
 
-      - name: Lint
-        run: pnpm lint
-
+      # Sebelum lint: `next typegen` membuat tipe route yang dibaca aturan lint bertipe.
       - name: Typecheck
         run: pnpm typecheck
+
+      - name: Lint
+        run: pnpm lint
 
       - name: Unit test + coverage
         run: pnpm test:cov

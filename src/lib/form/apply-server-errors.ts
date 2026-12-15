@@ -11,6 +11,8 @@ const CONFLICT_FIELD_MESSAGE = 'Sudah digunakan';
 export interface ApplyServerErrorsOptions<TValues extends FieldValues> {
   /** Untuk field server yang namanya berbeda di form, mis. `{ waNumber: 'phone' }`. */
   fieldMap?: Partial<Record<string, FieldPath<TValues>>>;
+  /** Sembunyikan ID permintaan, mis. di halaman masuk. */
+  hideRequestId?: boolean;
 }
 
 /** `items[0].qty` (format arikent-api) → `items.0.qty` (format React Hook Form). */
@@ -65,7 +67,7 @@ export function applyServerErrors<TValues extends FieldValues, TContext, TOutput
     return;
   }
 
-  const { fieldMap = {} } = options;
+  const { fieldMap = {}, hideRequestId = false } = options;
   const toKnownField = (serverField: string): FieldPath<TValues> | null => {
     // hasOwn: nama field server seperti `constructor` tidak boleh mengambil properti prototipe.
     const mapped = Object.hasOwn(fieldMap, serverField) ? fieldMap[serverField] : undefined;
@@ -97,7 +99,7 @@ export function applyServerErrors<TValues extends FieldValues, TContext, TOutput
   }
 
   const parts = [error.message, ...unmatched];
-  if (error.requestId) parts.push(`ID permintaan: ${error.requestId}`);
+  if (error.requestId && !hideRequestId) parts.push(`ID permintaan: ${error.requestId}`);
   form.setError(SERVER_ERROR, { type: 'server', message: parts.join('\n') });
 }
 
