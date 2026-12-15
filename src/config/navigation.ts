@@ -123,7 +123,12 @@ export const NAVIGATION: NavGroup[] = [
     label: 'Administrasi',
     items: [
       { label: 'User Management', module: 'user_management', icon: UsersIcon, href: '/users' },
-      { label: 'Role & Permission', module: 'role_permission', icon: ShieldCheckIcon },
+      {
+        label: 'Role & Permission',
+        module: 'role_permission',
+        icon: ShieldCheckIcon,
+        href: '/roles',
+      },
       { label: 'Settings', module: 'settings', icon: SettingsIcon, href: '/settings' },
       { label: 'Audit Log', module: 'audit_log', icon: HistoryIcon, href: '/audit-log' },
       // Tidak ada di Figma. Data health publik; menu hanya tampil bagi yang melihat Settings.
