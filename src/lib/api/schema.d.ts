@@ -3,7 +3,7 @@
  * Do not make direct changes to the file.
  */
 
-// Sumber: arikent-api feat/rbac-rename-function-roles (1673bee):openapi.json. Buat ulang dengan `pnpm api:types`.
+// Sumber: arikent-api feat/user-delete (6dbbffb):openapi.json. Buat ulang dengan `pnpm api:types`.
 
 export interface paths {
     "/api/v1/auth/login": {
@@ -256,7 +256,7 @@ export interface paths {
         get?: never;
         put?: never;
         post?: never;
-        delete?: never;
+        delete: operations["UsersController_remove_v1"];
         options?: never;
         head?: never;
         patch: operations["UsersController_update_v1"];
@@ -4791,6 +4791,26 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["CreatedUserDto"];
                 };
+            };
+        };
+    };
+    UsersController_remove_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Akun diarsipkan: tidak bisa masuk dan hilang dari daftar. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
