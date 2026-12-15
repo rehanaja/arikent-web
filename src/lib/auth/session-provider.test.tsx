@@ -17,9 +17,9 @@ vi.mock('./replace-location', () => ({ replaceLocation: vi.fn() }));
 
 const me = {
   id: '1',
-  username: 'dhea',
-  fullName: 'Dhea Uji',
-  role: 'dhea',
+  username: 'marketing',
+  fullName: 'Marketing Uji',
+  role: 'admin_marketing',
   themePref: 'system',
   mustChangePassword: false,
   permissions: ['marketing:V'],
@@ -46,7 +46,7 @@ describe('SessionProvider', () => {
     renderApiSession();
 
     expect(screen.getByRole('status')).toHaveTextContent('Memeriksa sesi');
-    expect(await screen.findByText('Dhea Uji')).toBeInTheDocument();
+    expect(await screen.findByText('Marketing Uji')).toBeInTheDocument();
   });
 
   it('mengalihkan ke login dengan next saat 401', async () => {
@@ -69,7 +69,7 @@ describe('SessionProvider', () => {
     renderApiSession();
 
     expect(await screen.findByRole('heading', { name: 'Ganti password' })).toBeVisible();
-    expect(screen.queryByText('Dhea Uji')).not.toBeInTheDocument();
+    expect(screen.queryByText('Marketing Uji')).not.toBeInTheDocument();
   });
 
   it('menawarkan coba lagi bila sesi tidak bisa diperiksa', async () => {
@@ -79,7 +79,7 @@ describe('SessionProvider', () => {
     renderApiSession();
     await userEvent.click(await screen.findByRole('button', { name: 'Coba lagi' }));
 
-    expect(await screen.findByText('Dhea Uji')).toBeInTheDocument();
+    expect(await screen.findByText('Marketing Uji')).toBeInTheDocument();
   });
 });
 

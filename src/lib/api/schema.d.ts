@@ -3,7 +3,7 @@
  * Do not make direct changes to the file.
  */
 
-// Sumber: arikent-api origin/main (302e1b1):openapi.json. Buat ulang dengan `pnpm api:types`.
+// Sumber: arikent-api feat/rbac-rename-function-roles (1673bee):openapi.json. Buat ulang dengan `pnpm api:types`.
 
 export interface paths {
     "/api/v1/auth/login": {
@@ -2548,8 +2548,18 @@ export interface components {
             id: string;
             username: string;
             fullName: string;
-            /** @example owner */
+            /**
+             * @description Key role, untuk ditampilkan.
+             * @example owner
+             */
             role: string;
+            /** @description Role Super Admin (Owner): memiliki semua hak. */
+            isSuperAdmin: boolean;
+            /**
+             * @description `own_assignments`: hanya acara dan tugas yang ditugaskan ke akun ini.
+             * @enum {string}
+             */
+            dataScope: "all" | "own_assignments";
             themePref: string;
             mustChangePassword: boolean;
             /**
@@ -2644,11 +2654,14 @@ export interface components {
             meta: components["schemas"]["PaginationMetaDto"];
         };
         CreateUserDto: {
-            /** @example iskandar */
+            /** @example budi */
             username: string;
             fullName: string;
-            /** @enum {string} */
-            role: "iskandar" | "lusi" | "dhea" | "operator";
+            /**
+             * @description Key role aktif: admin_client_vendor, admin_talent_sound, admin_marketing, atau operator. Role Owner hanya dibuat pengembang lewat terminal.
+             * @example admin_client_vendor
+             */
+            role: string;
             phone?: string;
         };
         CreatedUserDto: {
@@ -2976,7 +2989,7 @@ export interface components {
             /** Format: date-time */
             archivedAt: string | null;
             currentVersion: components["schemas"]["PackageVersionDto"] | null;
-            /** @description Riwayat versi; kosong selain untuk Owner dan Iskandar. */
+            /** @description Riwayat versi; kosong selain untuk Owner dan Admin Client & Vendor. */
             versions: components["schemas"]["PackageVersionDto"][];
         };
         PackageVersionInputDto: {
@@ -2994,7 +3007,7 @@ export interface components {
             code: string;
             name: string;
             /**
-             * @description true tampil ke Dhea.
+             * @description true tampil ke Admin Marketing.
              * @default false
              */
             isPublic: boolean;

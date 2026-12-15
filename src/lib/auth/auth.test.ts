@@ -50,14 +50,16 @@ describe('sumber sesi', () => {
       id: '1',
       username: 'u',
       fullName: 'U',
-      role: 'lusi',
+      role: 'admin_talent_sound',
+      isSuperAdmin: false,
+      dataScope: 'all' as const,
       themePref: 'system',
       mustChangePassword: false,
       permissions: ['booking:V'],
     };
 
     expect(toSession(me)).toEqual({
-      user: { id: '1', username: 'u', fullName: 'U', role: 'lusi' },
+      user: { id: '1', username: 'u', fullName: 'U', role: 'admin_talent_sound' },
       mustChangePassword: false,
       permissions: new Set(['booking:V']),
     });

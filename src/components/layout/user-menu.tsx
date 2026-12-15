@@ -13,6 +13,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { useLogout } from '@/features/auth';
+import { roleLabel } from '@/lib/auth/roles';
 import { useSession } from '@/lib/auth/session-provider';
 
 /** Menu akun: Akun Saya dan keluar. */
@@ -30,7 +31,7 @@ export function UserMenu() {
       <DropdownMenuContent align="end" className="min-w-48">
         <DropdownMenuLabel>
           <span className="block text-sm text-foreground">{user.fullName}</span>
-          <span className="block capitalize">{user.role}</span>
+          <span className="block">{roleLabel(user.role)}</span>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuItem asChild>

@@ -1,4 +1,5 @@
 import { ACTIONS, type Action, type ModuleKey } from '@/lib/auth/permissions';
+import { ROLE_KEYS, type RoleKey } from '@/lib/auth/roles';
 
 /**
  * Matriks hak awal role, salinan manual dari
@@ -6,16 +7,7 @@ import { ACTIONS, type Action, type ModuleKey } from '@/lib/auth/permissions';
  * membacanya). Bagian dari seed `role_permissions`: mengubahnya di backend berarti
  * migrasi baru, jadi salinan ini diperbarui bersamaan.
  */
-export const ROLE_KEYS = ['owner', 'iskandar', 'lusi', 'dhea', 'operator'] as const;
-export type RoleKey = (typeof ROLE_KEYS)[number];
-
-export const ROLE_LABELS: Record<RoleKey, string> = {
-  owner: 'Owner',
-  iskandar: 'Iskandar',
-  lusi: 'Lusi',
-  dhea: 'Dhea',
-  operator: 'Operator',
-};
+export { ROLE_KEYS, ROLE_LABELS, type RoleKey } from '@/lib/auth/roles';
 
 /** Kolom mengikuti urutan `ROLE_KEYS`; string kosong berarti semua tindakan ditolak. */
 export const MATRIX: Record<ModuleKey, readonly [string, string, string, string, string]> = {

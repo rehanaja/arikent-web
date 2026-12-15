@@ -4,7 +4,6 @@ import { api, type ApiSchema, unwrap } from '@/lib/api';
 import { createQueryKeys } from '@/lib/query';
 
 export type User = ApiSchema<'UserDto'>;
-export type NewUserRole = ApiSchema<'CreateUserDto'>['role'];
 export type GrantModule = ApiSchema<'CreateGrantDto'>['module'];
 export type GrantAction = ApiSchema<'CreateGrantDto'>['action'];
 export const userKeys = createQueryKeys('users');

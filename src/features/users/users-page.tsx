@@ -8,15 +8,9 @@ import { PageHeader } from '@/components/common/page-header';
 import { RequirePermission } from '@/components/common/require-permission';
 import { StatusBadge } from '@/components/common/status-badge';
 
-import {
-  createUser,
-  type NewUserRole,
-  resetPassword,
-  updateUser,
-  type User,
-  userKeys,
-  userListQuery,
-} from './api';
+import { createUser, resetPassword, updateUser, type User, userKeys, userListQuery } from './api';
+import { ROLE_KEYS, ROLE_LABELS, roleLabel } from '@/lib/auth/roles';
+
 import { Grants } from './grants';
 import { type Credential, TemporaryPassword } from './temporary-password';
 
@@ -29,7 +23,7 @@ function userColumns(
   return column.columns([
     column.accessor('fullName', { header: 'Nama' }),
     column.accessor('username', { header: 'Username' }),
-    column.accessor('role', { header: 'Role' }),
+    column.accessor('role', { header: 'Role', cell: (info) => roleLabel(info.getValue()) }),
     column.accessor('isActive', {
       header: 'Status',
       cell: (info) => (
@@ -137,9 +131,9 @@ export function UsersPage() {
                 label: 'Role',
                 kind: 'select',
                 required: true,
-                options: ['iskandar', 'lusi', 'dhea', 'operator'].map((value) => ({
+                options: ROLE_KEYS.filter((value) => value !== 'owner').map((value) => ({
                   value,
-                  label: value,
+                  label: ROLE_LABELS[value],
                 })),
               },
               { name: 'phone', label: 'Telepon', kind: 'tel', max: 30 },
@@ -152,7 +146,7 @@ export function UsersPage() {
               const created = await createUser({
                 username: values.text('username'),
                 fullName: values.text('fullName'),
-                role: values.text('role') as NewUserRole,
+                role: values.text('role'),
                 ...(phone ? { phone } : {}),
               });
               setCredential({

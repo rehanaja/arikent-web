@@ -15,7 +15,9 @@ import { useCan } from '@/lib/auth';
 
 import { type User, userListQuery } from '../users/api';
 import { Grants } from '../users/grants';
-import { ROLE_KEYS, ROLE_LABELS, roleActions } from './matrix';
+import { ROLE_KEYS, ROLE_LABELS, roleLabel } from '@/lib/auth/roles';
+
+import { roleActions } from './matrix';
 
 function ActionCell({ module, role }: { module: ModuleKey; role: (typeof ROLE_KEYS)[number] }) {
   const actions = roleActions(module, role);
@@ -90,7 +92,7 @@ function UserGrantsSection() {
                   <option value="">Pilih pengguna</option>
                   {candidates.map((user) => (
                     <option key={user.id} value={user.id}>
-                      {user.fullName} ({user.role})
+                      {user.fullName} ({roleLabel(user.role)})
                     </option>
                   ))}
                 </select>
