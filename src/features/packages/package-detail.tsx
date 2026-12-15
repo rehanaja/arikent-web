@@ -73,7 +73,9 @@ function Actions({ data }: { data: Detail }) {
           }}
           submitLabel="Simpan versi"
           invalidate={invalidate}
-          onSubmit={(values) => addPackageVersion(data.id, versionBody(values))}
+          onSubmit={(values) =>
+            addPackageVersion(data.id, versionBody(values, current?.composition))
+          }
         />
       ) : null}
       {canArchive ? (

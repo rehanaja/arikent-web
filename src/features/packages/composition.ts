@@ -1,5 +1,5 @@
 /** Komposisi paket berbentuk bebas; di UI ditulis satu baris per isi, `Nama: rincian`. */
-export function parseComposition(text: string): Record<string, string> {
+export function parseComposition(text: string, original: object = {}): Record<string, unknown> {
   const entries = text
     .split('\n')
     .map((line) => line.trim())
@@ -10,7 +10,14 @@ export function parseComposition(text: string): Record<string, string> {
         ? ([line, 'ya'] as const)
         : ([line.slice(0, at).trim(), line.slice(at + 1).trim()] as const);
     });
-  return Object.fromEntries(entries);
+  // Isi yang tidak diubah memakai nilai aslinya, agar tipenya tidak menjadi teks.
+  const previous = new Map(Object.entries(original));
+  return Object.fromEntries(
+    entries.map(([key, value]) => {
+      const before: unknown = previous.get(key);
+      return [key, before !== undefined && display(before) === value ? before : value];
+    }),
+  );
 }
 
 const display = (value: unknown) => (typeof value === 'string' ? value : JSON.stringify(value));

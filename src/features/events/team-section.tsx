@@ -14,6 +14,7 @@ import {
   RESOURCE_LABELS,
 } from '@/features/scheduling';
 import { useCan, useSession } from '@/lib/auth';
+import { isForbiddenError } from '@/lib/query/retry';
 import { formatDateTime } from '@/lib/format';
 
 import {
@@ -79,12 +80,29 @@ function allocationBody(type: ResourceType, values: FormValues) {
   };
 }
 
-function Assignment({ allocationId, name }: { allocationId: string; name: string }) {
-  const history = useQuery(assignmentHistoryQuery(allocationId));
+function Assignment({
+  allocationId,
+  name,
+  status,
+}: {
+  allocationId: string;
+  name: string;
+  status: string | null;
+}) {
+  // Operator hanya boleh membaca riwayat miliknya; 403 untuk rekan jangan menutup halaman.
+  const history = useQuery({ ...assignmentHistoryQuery(allocationId), throwOnError: false });
   const { user } = useSession();
   const canEdit = useCan('event_operations', 'E');
   const isOperator = user.role === 'operator';
   const invalidate = [eventKeys.all];
+
+  if (isForbiddenError(history.error)) {
+    return (
+      <p className="rounded-lg border p-3 text-sm font-medium">
+        {name}: {status ?? 'Assigned'}
+      </p>
+    );
+  }
 
   return (
     <QueryState query={history}>
@@ -244,6 +262,7 @@ export function TeamSection({ event }: { event: EventDetail }) {
           key={item.allocationId}
           allocationId={item.allocationId}
           name={item.resourceName}
+          status={item.assignmentStatus}
         />
       ))}
     </Section>

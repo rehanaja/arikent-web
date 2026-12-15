@@ -76,7 +76,7 @@ function Actions({ data }: { data: Invoice }) {
           title="Revisi invoice"
           fields={[
             ...DRAFT_FIELDS,
-            { name: 'reason', label: 'Alasan revisi', kind: 'textarea', required: true, max: 500 },
+            { name: 'reason', label: 'Alasan revisi', kind: 'textarea', required: true, max: 300 },
           ]}
           initial={draftInitial(issued)}
           submitLabel="Simpan revisi"
@@ -90,7 +90,7 @@ function Actions({ data }: { data: Invoice }) {
         <FormDialog
           trigger={<ActionButton>Void</ActionButton>}
           title="Void invoice"
-          fields={[{ name: 'reason', label: 'Alasan', kind: 'textarea', required: true, max: 500 }]}
+          fields={[{ name: 'reason', label: 'Alasan', kind: 'textarea', required: true, max: 300 }]}
           submitLabel="Void invoice"
           destructive
           invalidate={invalidate}
@@ -170,7 +170,10 @@ export function InvoiceDetail({ id, related }: { id: string; related?: ReactNode
               actions={<Actions data={data} />}
             />
             {data.draftVersion ? <Version title="Draf" version={data.draftVersion} /> : null}
-            {data.activeVersion.status === 'Draft' ? null : (
+            {data.activeVersion.status === 'Void' ? (
+              <Version title="Versi void" version={data.activeVersion} />
+            ) : null}
+            {data.activeVersion.status !== 'Issued' ? null : (
               <>
                 <Version title="Versi terbit" version={data.activeVersion} />
                 <Summary id={data.id} />

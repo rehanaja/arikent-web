@@ -8,6 +8,7 @@ import { PageHeader } from '@/components/common/page-header';
 import { QueryState } from '@/components/common/query-state';
 import { RequirePermission } from '@/components/common/require-permission';
 import { Section } from '@/components/common/section';
+import { TruncationNotice } from '@/components/common/truncation-notice';
 import { useFilterParams } from '@/lib/url/use-filter-params';
 
 import { issueListQuery } from './api';
@@ -26,7 +27,18 @@ function Issues() {
           options={[{ value: 'selesai', label: 'Selesai' }]}
         />
       </FilterBar>
-      <QueryState query={list}>{(page) => <IssueList issues={page.items} showEvent />}</QueryState>
+      <QueryState query={list}>
+        {(page) => (
+          <>
+            <IssueList issues={page.items} showEvent />
+            <TruncationNotice
+              shown={page.items.length}
+              total={page.meta.total}
+              hint="Yang lama ada di halaman acaranya."
+            />
+          </>
+        )}
+      </QueryState>
     </Section>
   );
 }

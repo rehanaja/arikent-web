@@ -41,7 +41,7 @@ function EventItem({
       <div className="min-w-0">
         <p className="font-medium break-words">{event.title}</p>
         <p className="text-muted-foreground">
-          {formatDateTime(event.startsAt)} – {formatDateTime(event.endsAt)} ·{' '}
+          {formatDateTime(event.startsAt)} – {formatDateTime(event.endsAt)} WIB ·{' '}
           {event.location ?? 'lokasi belum diisi'}
         </p>
         <p className="text-muted-foreground">
@@ -116,7 +116,7 @@ export function BookingDetail({
                           label: 'Alasan',
                           kind: 'textarea',
                           required: true,
-                          max: 1000,
+                          max: 500,
                         },
                         {
                           name: 'impact',

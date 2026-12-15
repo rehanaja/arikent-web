@@ -84,7 +84,8 @@ function Actions({ data }: { data: Detail }) {
 
 function Readiness({ data }: { data: Detail }) {
   const queryClient = useQueryClient();
-  const canEdit = useCan('event_operations', 'E');
+  const { user } = useSession();
+  const canEdit = useCan('event_operations', 'E') && user.role !== 'operator';
   const toggle = useMutation({
     mutationFn: ({ itemId, done }: { itemId: string; done: boolean }) =>
       setChecklistItem(data.eventId, itemId, done),
@@ -154,7 +155,7 @@ export function EventDetail({
               title={data.title}
               description={
                 <>
-                  {formatDateTime(data.startsAt)} – {formatDateTime(data.endsAt)} ·{' '}
+                  {formatDateTime(data.startsAt)} – {formatDateTime(data.endsAt)} WIB ·{' '}
                   {data.location ?? 'lokasi belum diisi'} ·{' '}
                   {canSeeBooking ? (
                     <TextLink href={`/bookings/${data.bookingId}`}>{data.bookingCode}</TextLink>

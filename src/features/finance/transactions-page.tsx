@@ -103,18 +103,18 @@ function TransactionTable() {
 
 export function TransactionsPage() {
   const canCreate = useCan('income_expenses', 'C');
+  // API juga memeriksa hak menurut arah uang.
+  const canIncome = useCan('payment_tracking', 'C');
+  const canExpense = useCan('honor_event_cost', 'C');
+  const types = (Object.keys(LABELS) as (keyof typeof LABELS)[]).filter((type) =>
+    type === 'income' ? canIncome : canExpense,
+  );
   return (
     <RequirePermission module="income_expenses">
       <PageHeader
         title="Income & Expenses"
         description="Semua uang masuk dan keluar."
-        actions={
-          canCreate
-            ? (Object.keys(LABELS) as (keyof typeof LABELS)[]).map((type) => (
-                <AddTransaction key={type} type={type} />
-              ))
-            : null
-        }
+        actions={canCreate ? types.map((type) => <AddTransaction key={type} type={type} />) : null}
       />
       <Suspense>
         <TransactionTable />

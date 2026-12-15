@@ -10,6 +10,7 @@ import { RequirePermission } from '@/components/common/require-permission';
 import { Section } from '@/components/common/section';
 import { TextLink } from '@/components/common/text-link';
 import { useCan } from '@/lib/auth';
+import { amountBody, amountFields, createRefund, paymentKeys } from '@/features/payments';
 import { formatDate, formatDateTime, formatRupiah } from '@/lib/format';
 
 import {
@@ -39,6 +40,8 @@ export function DownPaymentDetail({ id }: { id: string }) {
     <RequirePermission module="payment_tracking">
       <QueryState query={detail}>
         {(data) => {
+          // Setelah konversi API menolak perubahan DP; refund tetap bisa.
+          const locked = data.inquiry.status === 'Dikonversi';
           const editable = data.status === 'Dicatat' || data.status === 'Perlu Koreksi';
           return (
             <>
@@ -48,30 +51,48 @@ export function DownPaymentDetail({ id }: { id: string }) {
                 actions={
                   <>
                     <DownPaymentStatusBadge status={data.status} />
-                    {canApprove && data.status === 'Dicatat' ? (
-                      <>
-                        <FormDialog
-                          trigger={<ActionButton variant="default">Validasi</ActionButton>}
-                          title="Validasi DP ini?"
-                          description={`${formatRupiah(data.amount)}, diterima ${formatDate(data.paidOn)}.`}
-                          submitLabel="Validasi"
-                          successMessage="DP divalidasi"
-                          invalidate={invalidate}
-                          onSubmit={() => verifyDownPayment(id, data.updatedAt)}
-                        />
-                        <FormDialog
-                          trigger={<ActionButton>Minta koreksi</ActionButton>}
-                          title="Minta koreksi DP"
-                          fields={[...REASON]}
-                          submitLabel="Kirim"
-                          invalidate={invalidate}
-                          onSubmit={(values) =>
-                            requestDownPaymentCorrection(id, values.text('reason'))
-                          }
-                        />
-                      </>
+                    {canApprove && !locked && data.status === 'Dicatat' ? (
+                      <FormDialog
+                        trigger={<ActionButton variant="default">Validasi</ActionButton>}
+                        title="Validasi DP ini?"
+                        description={`${formatRupiah(data.amount)}, diterima ${formatDate(data.paidOn)}.`}
+                        submitLabel="Validasi"
+                        successMessage="DP divalidasi"
+                        invalidate={invalidate}
+                        onSubmit={() => verifyDownPayment(id, data.updatedAt)}
+                      />
                     ) : null}
-                    {canEdit && editable ? (
+                    {canApprove &&
+                    !locked &&
+                    (data.status === 'Dicatat' || data.status === 'Tervalidasi') ? (
+                      <FormDialog
+                        trigger={<ActionButton>Minta koreksi</ActionButton>}
+                        title="Minta koreksi DP"
+                        fields={[...REASON]}
+                        submitLabel="Kirim"
+                        invalidate={invalidate}
+                        onSubmit={(values) =>
+                          requestDownPaymentCorrection(id, values.text('reason'))
+                        }
+                      />
+                    ) : null}
+                    {canApprove && data.status === 'Tervalidasi' ? (
+                      <FormDialog
+                        trigger={<ActionButton>Refund</ActionButton>}
+                        title="Catat refund"
+                        fields={[...amountFields(methods.data ?? []), ...REASON]}
+                        submitLabel="Simpan refund"
+                        successMessage="Refund dicatat"
+                        invalidate={[...invalidate, paymentKeys.all]}
+                        onSubmit={(values) =>
+                          createRefund(id, {
+                            ...amountBody(values),
+                            reason: values.text('reason'),
+                          })
+                        }
+                      />
+                    ) : null}
+                    {canEdit && !locked && editable ? (
                       <FormDialog
                         trigger={<ActionButton>Ubah</ActionButton>}
                         title="Ubah DP"
@@ -87,7 +108,7 @@ export function DownPaymentDetail({ id }: { id: string }) {
                         onSubmit={(values) => updateDownPayment(id, downPaymentBody(values))}
                       />
                     ) : null}
-                    {canCancel && data.status !== 'Dibatalkan' ? (
+                    {canCancel && !locked && data.status !== 'Dibatalkan' ? (
                       <FormDialog
                         trigger={<ActionButton>Batalkan</ActionButton>}
                         title="Batalkan DP"

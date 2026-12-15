@@ -55,25 +55,25 @@ export function PaymentDetail({ id }: { id: string }) {
                   <>
                     <PaymentStatusBadge status={data.status} />
                     {canApprove && data.status === 'Dicatat' ? (
-                      <>
-                        <FormDialog
-                          trigger={<ActionButton variant="default">Validasi</ActionButton>}
-                          title="Validasi transaksi ini?"
-                          description={`${formatRupiah(data.amount)}, ${formatDate(data.paidOn)}.`}
-                          submitLabel="Validasi"
-                          successMessage="Transaksi divalidasi"
-                          invalidate={invalidate}
-                          onSubmit={() => verifyPayment(id, data.updatedAt)}
-                        />
-                        <FormDialog
-                          trigger={<ActionButton>Minta koreksi</ActionButton>}
-                          title="Minta koreksi"
-                          fields={[REASON]}
-                          submitLabel="Kirim"
-                          invalidate={invalidate}
-                          onSubmit={(values) => requestPaymentCorrection(id, values.text('reason'))}
-                        />
-                      </>
+                      <FormDialog
+                        trigger={<ActionButton variant="default">Validasi</ActionButton>}
+                        title="Validasi transaksi ini?"
+                        description={`${formatRupiah(data.amount)}, ${formatDate(data.paidOn)}.`}
+                        submitLabel="Validasi"
+                        successMessage="Transaksi divalidasi"
+                        invalidate={invalidate}
+                        onSubmit={() => verifyPayment(id, data.updatedAt)}
+                      />
+                    ) : null}
+                    {canApprove && (data.status === 'Dicatat' || data.status === 'Tervalidasi') ? (
+                      <FormDialog
+                        trigger={<ActionButton>Minta koreksi</ActionButton>}
+                        title="Minta koreksi"
+                        fields={[REASON]}
+                        submitLabel="Kirim"
+                        invalidate={invalidate}
+                        onSubmit={(values) => requestPaymentCorrection(id, values.text('reason'))}
+                      />
                     ) : null}
                     {canApprove && data.status === 'Tervalidasi' && data.direction === 'masuk' ? (
                       <FormDialog
@@ -91,13 +91,19 @@ export function PaymentDetail({ id }: { id: string }) {
                         }
                       />
                     ) : null}
-                    {canEdit && editable ? (
+                    {canEdit && editable && (data.kind !== 'refund' || canApprove) ? (
                       <FormDialog
                         trigger={<ActionButton>Ubah</ActionButton>}
                         title="Ubah transaksi"
                         fields={[
                           ...amountFields(methods.data ?? []),
-                          { name: 'note', label: 'Catatan', kind: 'textarea', max: 300 },
+                          {
+                            name: 'note',
+                            label: 'Catatan',
+                            kind: 'textarea',
+                            max: 300,
+                            required: data.kind === 'refund',
+                          },
                         ]}
                         initial={{
                           amount: data.amount,

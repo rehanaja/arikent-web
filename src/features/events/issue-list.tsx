@@ -2,7 +2,7 @@
 
 import { ActionButton, FormDialog } from '@/components/common/form/form-dialog';
 import { TextLink } from '@/components/common/text-link';
-import { useCan } from '@/lib/auth';
+import { useCan, useSession } from '@/lib/auth';
 import { formatDateTime } from '@/lib/format';
 
 import {
@@ -16,7 +16,8 @@ import {
 } from './api';
 
 export function IssueList({ issues, showEvent }: { issues: Issue[]; showEvent?: boolean }) {
-  const canResolve = useCan('event_operations', 'E');
+  const { user } = useSession();
+  const canResolve = useCan('event_operations', 'E') && user.role !== 'operator';
   if (issues.length === 0) {
     return <p className="text-sm text-muted-foreground">Tidak ada kendala.</p>;
   }

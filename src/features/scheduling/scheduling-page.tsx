@@ -8,6 +8,7 @@ import { PageHeader } from '@/components/common/page-header';
 import { QueryState } from '@/components/common/query-state';
 import { RequirePermission } from '@/components/common/require-permission';
 import { Section } from '@/components/common/section';
+import { TruncationNotice } from '@/components/common/truncation-notice';
 import { useFilterParams } from '@/lib/url/use-filter-params';
 
 import { type Allocation, allocationListQuery } from './api';
@@ -46,11 +47,11 @@ function Allocations() {
         {(page) => (
           <>
             <AllocationTable rows={page.items} />
-            {page.meta.total > page.items.length ? (
-              <p className="text-sm text-muted-foreground">
-                Menampilkan {page.items.length} dari {page.meta.total}. Persempit rentang tanggal.
-              </p>
-            ) : null}
+            <TruncationNotice
+              shown={page.items.length}
+              total={page.meta.total}
+              hint="Persempit rentang tanggal."
+            />
           </>
         )}
       </QueryState>

@@ -8,6 +8,7 @@ import { PageHeader } from '@/components/common/page-header';
 import { QueryState } from '@/components/common/query-state';
 import { RequirePermission } from '@/components/common/require-permission';
 import { Section } from '@/components/common/section';
+import { TruncationNotice } from '@/components/common/truncation-notice';
 import { useFilterParams } from '@/lib/url/use-filter-params';
 
 import { USAGE_STATUSES, usageListQuery } from './api';
@@ -22,7 +23,18 @@ function Usages() {
       <FilterBar>
         <SelectFilter label="Status" name="status" options={toOptions(USAGE_STATUSES)} />
       </FilterBar>
-      <QueryState query={list}>{(page) => <UsageTable rows={page.items} />}</QueryState>
+      <QueryState query={list}>
+        {(page) => (
+          <>
+            <UsageTable rows={page.items} />
+            <TruncationNotice
+              shown={page.items.length}
+              total={page.meta.total}
+              hint="Saring menurut status."
+            />
+          </>
+        )}
+      </QueryState>
     </Section>
   );
 }

@@ -45,9 +45,10 @@ export function useVersionFields(): FieldSpec[] | null {
   ];
 }
 
-export const versionBody = (values: FormValues) => ({
+export const versionBody = (values: FormValues, previous?: object) => ({
   publicPrice: values.number('publicPrice'),
-  composition: parseComposition(values.text('composition')),
+  // API menerima objek bebas; tipe generasinya hanya menyebut teks.
+  composition: parseComposition(values.text('composition'), previous) as Record<string, string>,
   dpPolicyId: values.text('dpPolicyId'),
   settlementPolicyId: values.text('settlementPolicyId'),
 });

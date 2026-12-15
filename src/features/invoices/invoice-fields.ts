@@ -11,7 +11,7 @@ export const DRAFT_FIELDS: FieldSpec[] = [
     kind: 'list',
     required: true,
     fields: [
-      { name: 'description', label: 'Uraian', kind: 'text', required: true, max: 300 },
+      { name: 'description', label: 'Uraian', kind: 'text', required: true, max: 200 },
       { name: 'qty', label: 'Jumlah', kind: 'decimal', required: true },
       { name: 'unitPrice', label: 'Harga satuan (rupiah)', kind: 'money', required: true },
     ],

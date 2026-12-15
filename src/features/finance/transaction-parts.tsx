@@ -87,7 +87,13 @@ export function useTransactionFields(kind: ExpenseKind, direction?: 'masuk' | 'k
     });
   }
   if (kind === 'vendor') {
-    fields.push({ name: 'vendorId', label: 'Vendor', kind: 'lookup', source: vendorLookup });
+    fields.push({
+      name: 'vendorId',
+      label: 'Vendor',
+      kind: 'lookup',
+      required: true,
+      source: vendorLookup,
+    });
   }
   fields.push(
     {

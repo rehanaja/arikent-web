@@ -53,7 +53,7 @@ function userColumns(
               trigger={<ActionButton aria-label={`Ubah ${user.fullName}`}>Ubah</ActionButton>}
               title="Ubah pengguna"
               fields={[
-                { name: 'fullName', label: 'Nama lengkap', kind: 'text', required: true, max: 120 },
+                { name: 'fullName', label: 'Nama lengkap', kind: 'text', required: true, max: 100 },
                 { name: 'phone', label: 'Telepon', kind: 'tel', max: 30 },
                 {
                   name: 'isActive',
@@ -131,7 +131,7 @@ export function UsersPage() {
                 min: 3,
                 max: 60,
               },
-              { name: 'fullName', label: 'Nama lengkap', kind: 'text', required: true, max: 120 },
+              { name: 'fullName', label: 'Nama lengkap', kind: 'text', required: true, max: 100 },
               {
                 name: 'role',
                 label: 'Role',

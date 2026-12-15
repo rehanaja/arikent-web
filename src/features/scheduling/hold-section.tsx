@@ -12,6 +12,7 @@ import { resourceLookup, type ResourceType } from '@/features/resources';
 import { api, PAGINATION, unwrap } from '@/lib/api';
 import { useCan } from '@/lib/auth';
 import { formatDateTime } from '@/lib/format';
+import { TruncationNotice } from '@/components/common/truncation-notice';
 import { useFilterParams } from '@/lib/url/use-filter-params';
 
 import { createHold, type Hold, holdKeys, holdListQuery, releaseHold } from './api';
@@ -103,45 +104,52 @@ export function HoldSection() {
       </FilterBar>
       <QueryState query={list}>
         {(page) => (
-          <ListTable
-            label="Hold jadwal"
-            rows={page.items}
-            rowKey={(row) => row.id}
-            empty="Tidak ada hold."
-            columns={[
-              { header: 'Resource', cell: (row) => row.resourceName },
-              { header: 'Inquiry', cell: (row) => row.inquiryCode },
-              {
-                header: 'Waktu',
-                cell: (row) => `${formatDateTime(row.startsAt)} – ${formatDateTime(row.endsAt)}`,
-              },
-              { header: 'Berlaku sampai', cell: (row) => formatDateTime(row.expiresAt) },
-              {
-                header: 'Bertumpuk',
-                cell: (row) => row.overlappingAllocations + row.overlappingHolds,
-                align: 'right',
-              },
-              { header: 'Status', cell: (row) => row.status },
-              {
-                header: 'Aksi',
-                cell: (row) =>
-                  canRelease && row.status === 'Aktif' ? (
-                    <FormDialog
-                      trigger={
-                        <ActionButton aria-label={`Lepas hold ${row.resourceName}`}>
-                          Lepas
-                        </ActionButton>
-                      }
-                      title="Lepas hold?"
-                      submitLabel="Lepas"
-                      destructive
-                      invalidate={[holdKeys.all]}
-                      onSubmit={() => releaseHold(row.id)}
-                    />
-                  ) : null,
-              },
-            ]}
-          />
+          <>
+            <ListTable
+              label="Hold jadwal"
+              rows={page.items}
+              rowKey={(row) => row.id}
+              empty="Tidak ada hold."
+              columns={[
+                { header: 'Resource', cell: (row) => row.resourceName },
+                { header: 'Inquiry', cell: (row) => row.inquiryCode },
+                {
+                  header: 'Waktu',
+                  cell: (row) => `${formatDateTime(row.startsAt)} – ${formatDateTime(row.endsAt)}`,
+                },
+                { header: 'Berlaku sampai', cell: (row) => formatDateTime(row.expiresAt) },
+                {
+                  header: 'Bertumpuk',
+                  cell: (row) => row.overlappingAllocations + row.overlappingHolds,
+                  align: 'right',
+                },
+                { header: 'Status', cell: (row) => row.status },
+                {
+                  header: 'Aksi',
+                  cell: (row) =>
+                    canRelease && row.status === 'Aktif' ? (
+                      <FormDialog
+                        trigger={
+                          <ActionButton aria-label={`Lepas hold ${row.resourceName}`}>
+                            Lepas
+                          </ActionButton>
+                        }
+                        title="Lepas hold?"
+                        submitLabel="Lepas"
+                        destructive
+                        invalidate={[holdKeys.all]}
+                        onSubmit={() => releaseHold(row.id)}
+                      />
+                    ) : null,
+                },
+              ]}
+            />
+            <TruncationNotice
+              shown={page.items.length}
+              total={page.meta.total}
+              hint="Saring menurut status."
+            />
+          </>
         )}
       </QueryState>
     </Section>

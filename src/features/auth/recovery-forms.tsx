@@ -3,7 +3,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation } from '@tanstack/react-query';
 import Link from 'next/link';
-import { useSyncExternalStore } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import { useForm } from 'react-hook-form';
 import * as z from 'zod';
 
@@ -27,12 +27,21 @@ const subscribe = (onChange: () => void) => {
 
 /** Token dari fragmen `#token=…` pada tautan email; fragmen tidak terkirim ke server. */
 function useToken(): string | null | undefined {
-  return useSyncExternalStore(
+  const token = useSyncExternalStore(
     subscribe,
     () => new URLSearchParams(window.location.hash.slice(1)).get('token'),
     () => undefined,
   );
+  // Disimpan agar tampilan tidak berubah setelah token dihapus dari alamat.
+  const [kept, setKept] = useState<string | null>(null);
+  if (token && token !== kept) setKept(token);
+  return token === null ? kept : token;
 }
+
+/** Token sekali pakai tidak perlu tertinggal di address bar dan riwayat. */
+const clearToken = () => {
+  window.history.replaceState(null, '', window.location.pathname);
+};
 
 const backToLogin = (
   <Button asChild variant="link" className="w-full">
@@ -108,6 +117,7 @@ function ResetForm({ token }: { token: string }) {
   const onSubmit = form.handleSubmit(async (values) => {
     try {
       await reset.mutateAsync({ token, newPassword: values.newPassword });
+      clearToken();
     } catch (error) {
       applyServerErrors(form, error);
     }
@@ -186,7 +196,7 @@ export function VerifyRecoveryEmail() {
           className="w-full"
           disabled={verify.isPending}
           onClick={() => {
-            verify.mutate({ token });
+            verify.mutate({ token }, { onSuccess: clearToken });
           }}
         >
           Verifikasi email

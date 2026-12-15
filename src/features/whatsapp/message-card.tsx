@@ -15,7 +15,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
-import { useCan } from '@/lib/auth';
+import { useCan, useSession } from '@/lib/auth';
 
 import {
   activeTemplatesQuery,
@@ -106,7 +106,9 @@ export function InvoicingMessage({ bookingId }: { bookingId: string }) {
 }
 
 export function TeamBriefMessage({ eventId }: { eventId: string }) {
-  return useCan('event_operations', 'V') ? (
+  const { user } = useSession();
+  const canView = useCan('event_operations', 'V');
+  return canView && user.role !== 'operator' ? (
     <MessageCard
       title="Brief tim (WhatsApp)"
       kind="team_brief"

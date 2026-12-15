@@ -70,8 +70,12 @@ function Edit({ data, kind }: { data: Detail; kind: ExpenseKind }) {
 }
 
 function Actions({ data }: { data: Detail }) {
-  const canEdit = useCan('income_expenses', 'E');
-  const canCreate = useCan('income_expenses', 'C');
+  // Ubah dan unggah bukti juga butuh hak menurut arah uang.
+  const moneyModule = data.direction === 'masuk' ? 'payment_tracking' : 'honor_event_cost';
+  const canEditModule = useCan(moneyModule, 'E');
+  const canCreateModule = useCan(moneyModule, 'C');
+  const canEdit = useCan('income_expenses', 'E') && canEditModule;
+  const canCreate = useCan('income_expenses', 'C') && canCreateModule;
   const canApprove = useCan('income_expenses', 'A');
   const canCancel = useCan('income_expenses', 'D');
   // Uang dari klien dikelola di menu DP dan pembayaran.
@@ -84,29 +88,35 @@ function Actions({ data }: { data: Detail }) {
   return (
     <>
       <TransactionStatusBadge status={data.status} />
+      {kind ? null : (
+        // Uang dari klien divalidasi dan diubah di halamannya sendiri.
+        <TextLink href={data.kind === 'DP' ? `/down-payments/${data.id}` : `/payments/${data.id}`}>
+          Kelola {data.kind === 'DP' ? 'DP' : 'pembayaran'}
+        </TextLink>
+      )}
       {kind && canApprove && data.status === 'Dicatat' ? (
-        <>
-          <FormDialog
-            trigger={<ActionButton variant="default">Validasi</ActionButton>}
-            title="Validasi transaksi ini?"
-            description={`${formatRupiah(data.amount)}, ${formatDate(data.paidOn)}.`}
-            submitLabel="Validasi"
-            successMessage="Transaksi divalidasi"
-            invalidate={invalidate}
-            onSubmit={() => verifyTransaction(data.id, data.updatedAt)}
-          />
-          <FormDialog
-            trigger={<ActionButton>Minta koreksi</ActionButton>}
-            title="Minta koreksi"
-            fields={[REASON]}
-            submitLabel="Kirim"
-            invalidate={invalidate}
-            onSubmit={(values) => requestTransactionCorrection(data.id, values.text('reason'))}
-          />
-        </>
+        <FormDialog
+          trigger={<ActionButton variant="default">Validasi</ActionButton>}
+          title="Validasi transaksi ini?"
+          description={`${formatRupiah(data.amount)}, ${formatDate(data.paidOn)}.`}
+          submitLabel="Validasi"
+          successMessage="Transaksi divalidasi"
+          invalidate={invalidate}
+          onSubmit={() => verifyTransaction(data.id, data.updatedAt)}
+        />
+      ) : null}
+      {kind && canApprove && (data.status === 'Dicatat' || data.status === 'Tervalidasi') ? (
+        <FormDialog
+          trigger={<ActionButton>Minta koreksi</ActionButton>}
+          title="Minta koreksi"
+          fields={[REASON]}
+          submitLabel="Kirim"
+          invalidate={invalidate}
+          onSubmit={(values) => requestTransactionCorrection(data.id, values.text('reason'))}
+        />
       ) : null}
       {kind && canEdit && editable ? <Edit data={data} kind={kind} /> : null}
-      {kind && canCreate && data.status !== 'Dibatalkan' ? (
+      {kind && canCreate && editable ? (
         <FormDialog
           trigger={<ActionButton>{data.hasProof ? 'Ganti bukti' : 'Unggah bukti'}</ActionButton>}
           title="Unggah bukti"

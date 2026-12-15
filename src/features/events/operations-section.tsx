@@ -4,7 +4,7 @@ import { Details } from '@/components/common/details';
 import { type FieldSpec, zonedLocal } from '@/components/common/form/fields';
 import { ActionButton, FormDialog } from '@/components/common/form/form-dialog';
 import { Section } from '@/components/common/section';
-import { useCan } from '@/lib/auth';
+import { useCan, useSession } from '@/lib/auth';
 import { formatDateTime } from '@/lib/format';
 
 import { type EventDetail, eventKeys, updateOperations } from './api';
@@ -22,19 +22,23 @@ const FIELDS: FieldSpec[] = [
 ];
 
 export function OperationsSection({ event }: { event: EventDetail }) {
-  const canEdit = useCan('event_operations', 'E');
+  const { user } = useSession();
+  const canEdit = useCan('event_operations', 'E') && user.role !== 'operator';
   const ops = event.operations;
   const zone = event.timezone;
 
   return (
     <Section
       title="Operasional"
+      description="Waktu ditampilkan dalam WIB."
       actions={
         canEdit && event.status !== 'Cancelled' ? (
           <FormDialog
             trigger={<ActionButton>Ubah data operasional</ActionButton>}
             title="Data operasional"
-            fields={FIELDS}
+            fields={FIELDS.map((field) =>
+              field.kind === 'datetime' ? { ...field, label: `${field.label} (${zone})` } : field,
+            )}
             initial={{
               loadingAt: zonedLocal(ops.loadingAt, zone),
               technicalRundown: ops.technicalRundown ?? '',
