@@ -13,7 +13,7 @@ import { MatrixTab } from './matrix-tab';
 import { TabBar } from './tab-bar';
 
 const TABS = [
-  { key: 'matrix', label: 'Matriks hak awal' },
+  { key: 'matrix', label: 'Matriks hak' },
   { key: 'grant', label: 'Grant tambahan' },
   { key: 'history', label: 'Riwayat' },
 ] as const;
@@ -24,7 +24,8 @@ function HistoryTab() {
   return (
     <Section title="Riwayat perubahan hak">
       <p className="text-sm text-muted-foreground">
-        Setiap pemberian dan pencabutan grant tercatat di audit log beserta pelaku dan waktunya.
+        Setiap perubahan hak role serta pemberian dan pencabutan grant tercatat di audit log beserta
+        pelaku dan waktunya.
       </p>
       {canAudit ? (
         <p className="text-sm">
@@ -41,7 +42,7 @@ export function RolesPage() {
     <RequirePermission module="role_permission">
       <PageHeader
         title="Role & Permission"
-        description="Hak awal per role (dokumen 04). Perubahan hanya melalui grant tambahan berscope."
+        description="Hak tiap role diatur Owner; hak tambahan untuk satu orang lewat grant."
       />
       <TabBar label="Bagian" tabs={TABS} value={tab} onChange={setTab} idPrefix="roles" />
       <div

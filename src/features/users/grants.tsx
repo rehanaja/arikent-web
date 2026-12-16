@@ -8,8 +8,8 @@ import { ListTable } from '@/components/common/list-table';
 import { QueryState } from '@/components/common/query-state';
 import { Section } from '@/components/common/section';
 import { moduleLabel } from '@/config/navigation';
-import { ACTION_LABELS } from '@/lib/auth/labels';
-import { ACTIONS, type Action, MODULE_KEYS } from '@/lib/auth/permissions';
+import { ACTION_LABELS, ACTION_ORDER } from '@/lib/auth/labels';
+import { type Action, MODULE_KEYS } from '@/lib/auth/permissions';
 import { formatDateTime } from '@/lib/format';
 
 import {
@@ -52,7 +52,7 @@ export function Grants({ user, canAdd = true }: { user: User; canAdd?: boolean }
                 label: 'Aksi',
                 kind: 'select',
                 required: true,
-                options: ACTIONS.map((value) => ({ value, label: ACTION_LABELS[value] })),
+                options: ACTION_ORDER.map((value) => ({ value, label: ACTION_LABELS[value] })),
               },
               {
                 name: 'validUntil',

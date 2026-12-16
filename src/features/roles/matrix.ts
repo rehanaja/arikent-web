@@ -1,44 +1,43 @@
-import { ACTIONS, type Action, type ModuleKey } from '@/lib/auth/permissions';
-import { ROLE_KEYS, type RoleKey } from '@/lib/auth/roles';
+import {
+  ACTIONS,
+  type Action,
+  ADMIN_MODULES,
+  MODULE_KEYS,
+  type ModuleKey,
+} from '@/lib/auth/permissions';
 
-/**
- * Matriks hak awal role, salinan manual dari
- * `arikent-api/src/modules/access/permission-matrix.ts` (API belum punya endpoint untuk
- * membacanya). Bagian dari seed `role_permissions`: mengubahnya di backend berarti
- * migrasi baru, jadi salinan ini diperbarui bersamaan.
- */
 export { ROLE_KEYS, ROLE_LABELS, type RoleKey } from '@/lib/auth/roles';
 
-/** Kolom mengikuti urutan `ROLE_KEYS`; string kosong berarti semua tindakan ditolak. */
-export const MATRIX: Record<ModuleKey, readonly [string, string, string, string, string]> = {
-  dashboard: ['V', 'V', 'V', 'V', 'V'],
-  crm_clients: ['VCEDX', 'VCE', '', '', ''],
-  crm_vendors: ['VCEDX', 'VCE', 'V', '', ''],
-  inquiry: ['VCEDX', 'VCE', 'V', '', ''],
-  booking: ['VCEDX', 'VCE', 'V', '', ''],
-  packages: ['VCEDX', 'V', 'V', 'V', ''],
-  marketing: ['VCEDX', '', '', 'VCED', ''],
-  scheduling: ['VCEDAX', 'V', 'VCED', '', 'V'],
-  talent_crew: ['VCEDX', '', 'VCE', '', ''],
-  sound_assets: ['VCEDX', 'V', 'VCE', '', ''],
-  operators: ['VCEDX', '', 'VE', '', ''],
-  vendor_usage: ['VCEDAX', 'VCE', 'VCE', '', ''],
-  event_operations: ['VCEDX', 'V', 'VCE', '', 'VCE'],
-  invoice: ['VCEDX', 'VCEX', '', '', ''],
-  payment_tracking: ['VCEDAX', 'VCE', '', '', ''],
-  income_expenses: ['VCEDAX', 'VCE', 'VCE', '', ''],
-  honor_event_cost: ['VCEDAX', '', 'VCE', '', ''],
-  financial_reports: ['VX', '', '', '', ''],
-  user_management: ['VCED', '', '', '', ''],
-  role_permission: ['VE', '', '', '', ''],
-  settings: ['VE', '', '', '', ''],
-  audit_log: ['VX', '', '', '', ''],
-  notifications: ['VE', 'VE', 'VE', 'VE', 'VE'],
-  my_account: ['VE', 'VE', 'VE', 'VE', 'VE'],
-};
+/** Modul yang haknya bisa diatur untuk role selain Owner. */
+export const EDITABLE_MODULES = MODULE_KEYS.filter((module) => !ADMIN_MODULES.has(module));
 
-/** Tindakan yang diizinkan `role` pada `module`, berurutan menurut `ACTIONS`. */
-export function roleActions(module: ModuleKey, role: RoleKey): Action[] {
-  const granted = MATRIX[module][ROLE_KEYS.indexOf(role)] ?? '';
-  return ACTIONS.filter((action) => granted.includes(action));
+export type Draft = ReadonlyMap<ModuleKey, ReadonlySet<Action>>;
+
+/**
+ * Centang satu tindakan dengan aturan Read: tindakan lain menambahkan Read, dan mencabut Read
+ * mencabut semua tindakan modul itu (sama dengan API).
+ */
+export function toggle(draft: Draft, module: ModuleKey, action: Action, on: boolean): Draft {
+  const next = new Map(draft);
+  const actions = new Set(next.get(module) ?? []);
+  if (on) {
+    actions.add(action);
+    actions.add('V');
+  } else if (action === 'V') {
+    actions.clear();
+  } else {
+    actions.delete(action);
+  }
+  next.set(module, actions);
+  return next;
+}
+
+/** Bentuk body `PUT /roles/{key}/permissions`, berurutan modul lalu tindakan. */
+export function toPermissions(draft: Draft): { module: ModuleKey; action: Action }[] {
+  return MODULE_KEYS.flatMap((module) =>
+    ACTIONS.filter((action) => draft.get(module)?.has(action)).map((action) => ({
+      module,
+      action,
+    })),
+  );
 }

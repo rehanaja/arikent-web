@@ -13,26 +13,19 @@ import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { moduleLabel } from '@/config/navigation';
 import { useCan } from '@/lib/auth';
-import { ACTION_LABELS } from '@/lib/auth/labels';
-import { ACTIONS, type Action, MODULE_KEYS, type ModuleKey } from '@/lib/auth/permissions';
+import { ACTION_LABELS, ACTION_ORDER, actionCodes } from '@/lib/auth/labels';
+import { type Action, ADMIN_MODULES, MODULE_KEYS, type ModuleKey } from '@/lib/auth/permissions';
 import { roleLabel } from '@/lib/auth/roles';
 
 import { createGrant, type GrantModule, userKeys, userListQuery } from '../users/api';
 import { Grants } from '../users/grants';
-import { type RoleKey, roleActions } from './matrix';
+import { roleActions, roleListQuery } from './api';
 
-/** Modul administrasi tidak bisa didelegasikan (sama dengan API). */
-const NOT_DELEGABLE = new Set<ModuleKey>([
-  'user_management',
-  'role_permission',
-  'settings',
-  'audit_log',
-]);
-const MODULES = MODULE_KEYS.filter((key) => !NOT_DELEGABLE.has(key));
+const MODULES = MODULE_KEYS.filter((key) => !ADMIN_MODULES.has(key));
 const FIELD = 'h-11 w-full rounded-md border border-input bg-card px-3 text-sm';
 
 function joinActions(actions: readonly Action[]): string {
-  return actions.length === 0 ? 'tidak ada akses' : actions.join(' ');
+  return actions.length === 0 ? 'tidak ada akses' : actionCodes(actions);
 }
 
 export function GrantTab() {
@@ -40,6 +33,7 @@ export function GrantTab() {
   const queryClient = useQueryClient();
   const canGrant = useCan('role_permission', 'E');
   const users = useQuery(userListQuery({ page: 1, limit: 100 }));
+  const roles = useQuery(roleListQuery());
   const [userId, setUserId] = useState('');
   const [module, setModule] = useState<ModuleKey>('packages');
   const [chosen, setChosen] = useState<ReadonlySet<Action>>(new Set());
@@ -76,12 +70,13 @@ export function GrantTab() {
       {(data) => {
         const candidates = data.items.filter((user) => user.role !== 'owner');
         const selected = candidates.find((user) => user.id === userId);
-        const base = selected ? roleActions(module, selected.role as RoleKey) : [];
-        const after = ACTIONS.filter(
+        const role = roles.data?.find((item) => item.key === selected?.role);
+        const base = role ? roleActions(role, module) : [];
+        const after = ACTION_ORDER.filter(
           (action) =>
             base.includes(action) || (chosen.size > 0 && (action === 'V' || chosen.has(action))),
         );
-        const blocked = ACTIONS.filter((action) => !after.includes(action));
+        const blocked = ACTION_ORDER.filter((action) => !after.includes(action));
 
         return (
           <div className="flex flex-col gap-4">
@@ -140,7 +135,7 @@ export function GrantTab() {
                   </div>
                   <fieldset className="flex flex-col gap-1">
                     <legend className="text-sm text-muted-foreground">Tindakan</legend>
-                    {ACTIONS.map((action) => {
+                    {ACTION_ORDER.map((action) => {
                       const owned = base.includes(action);
                       const forced = action === 'V';
                       const checked = owned || chosen.has(action) || (forced && chosen.size > 0);
@@ -161,7 +156,7 @@ export function GrantTab() {
                       );
                     })}
                     <p className="text-xs text-muted-foreground">
-                      View sudah dimiliki dari hak awal dan menjadi prasyarat tindakan lain.
+                      Read menjadi prasyarat tindakan lain dan ikut diberikan otomatis.
                     </p>
                   </fieldset>
                   <div className="flex flex-col gap-1.5">

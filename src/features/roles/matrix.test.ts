@@ -1,30 +1,46 @@
 import { describe, expect, it } from 'vitest';
 
-import { MODULE_KEYS } from '@/lib/auth/permissions';
-import { ROLE_KEYS } from '@/lib/auth/roles';
+import { actionCodes } from '@/lib/auth/labels';
 
-import { MATRIX, roleActions } from './matrix';
+import { roleActions } from './api';
+import { EDITABLE_MODULES, toggle, toPermissions } from './matrix';
 
 describe('matriks role', () => {
-  it('memuat semua modul hak akses', () => {
-    expect(Object.keys(MATRIX).sort()).toEqual([...MODULE_KEYS].sort());
+  it('menampilkan huruf CRUD berurutan C R U D A X', () => {
+    expect(actionCodes(['V', 'C', 'E', 'D', 'A', 'X'])).toBe('C R U D A X');
+    expect(actionCodes(['V', 'E'])).toBe('R U');
   });
 
-  it('memberi tindakan berurutan menurut ACTIONS', () => {
-    expect(roleActions('scheduling', 'owner')).toEqual(['V', 'C', 'E', 'D', 'A', 'X']);
-    expect(roleActions('crm_vendors', 'admin_talent_sound')).toEqual(['V']);
+  it('membaca tindakan satu modul dari daftar API', () => {
+    const role = { permissions: ['crm_clients:V', 'crm_clients:C', 'crm_vendors:V'] };
+    expect(roleActions(role, 'crm_clients')).toEqual(['V', 'C']);
+    expect(roleActions(role, 'invoice')).toEqual([]);
   });
 
-  it('menolak semuanya bila tidak tercantum', () => {
-    expect(roleActions('crm_clients', 'operator')).toEqual([]);
+  it('tindakan selain Read ikut menyalakan Read', () => {
+    const draft = toggle(new Map(), 'invoice', 'C', true);
+    expect([...(draft.get('invoice') ?? [])].sort()).toEqual(['C', 'V']);
   });
 
-  it('tidak pernah memberi tindakan tanpa View', () => {
-    for (const key of MODULE_KEYS) {
-      for (const role of ROLE_KEYS) {
-        const actions = roleActions(key, role);
-        if (actions.length > 0) expect(actions).toContain('V');
-      }
-    }
+  it('mencabut Read mencabut semua tindakan modul', () => {
+    let draft = toggle(new Map(), 'invoice', 'C', true);
+    draft = toggle(draft, 'invoice', 'D', true);
+    draft = toggle(draft, 'invoice', 'V', false);
+    expect(draft.get('invoice')?.size).toBe(0);
+  });
+
+  it('membentuk body API berurutan', () => {
+    const draft = toggle(toggle(new Map(), 'invoice', 'E', true), 'booking', 'V', true);
+    expect(toPermissions(draft)).toEqual([
+      { module: 'booking', action: 'V' },
+      { module: 'invoice', action: 'V' },
+      { module: 'invoice', action: 'E' },
+    ]);
+  });
+
+  it('modul khusus Owner tidak bisa diatur', () => {
+    expect(EDITABLE_MODULES).not.toContain('user_management');
+    expect(EDITABLE_MODULES).not.toContain('role_permission');
+    expect(EDITABLE_MODULES).toContain('invoice');
   });
 });

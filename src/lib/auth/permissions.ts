@@ -30,7 +30,10 @@ export const MODULE_KEYS = [
   'my_account',
 ] as const;
 
-/** V view, C create, E edit, D delete, A approve, X export. */
+/**
+ * Kode tindakan API: V read, C create, E update, D delete, A approve, X export. Tampilan memakai
+ * huruf CRUD, lihat `labels.ts`.
+ */
 export const ACTIONS = ['V', 'C', 'E', 'D', 'A', 'X'] as const;
 
 export type ModuleKey = (typeof MODULE_KEYS)[number];
@@ -38,7 +41,15 @@ export type Action = (typeof ACTIONS)[number];
 /** Bentuk yang dikirim `GET /auth/me`, mis. `booking:V`. */
 export type Permission = `${ModuleKey}:${Action}`;
 
-/** Sama dengan guard API: tindakan apa pun juga mensyaratkan View pada modulnya. */
+/** Modul khusus Owner: tidak bisa diberikan lewat grant atau hak role (sama dengan API). */
+export const ADMIN_MODULES: ReadonlySet<ModuleKey> = new Set<ModuleKey>([
+  'user_management',
+  'role_permission',
+  'settings',
+  'audit_log',
+]);
+
+/** Sama dengan guard API: tindakan apa pun juga mensyaratkan Read (V) pada modulnya. */
 export function can(permissions: ReadonlySet<string>, module: ModuleKey, action: Action): boolean {
   return permissions.has(`${module}:V`) && permissions.has(`${module}:${action}`);
 }

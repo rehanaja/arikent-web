@@ -3,7 +3,7 @@
  * Do not make direct changes to the file.
  */
 
-// Sumber: arikent-api feat/user-delete (6dbbffb):openapi.json. Buat ulang dengan `pnpm api:types`.
+// Sumber: arikent-api feat/role-permission-edit (b1601fb):openapi.json. Buat ulang dengan `pnpm api:types`.
 
 export interface paths {
     "/api/v1/auth/login": {
@@ -305,6 +305,38 @@ export interface paths {
         put?: never;
         post?: never;
         delete: operations["UsersController_revokeGrant_v1"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/roles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["RolesController_list_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/roles/{key}/permissions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["RolesController_updatePermissions_v1"];
+        post?: never;
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -2699,6 +2731,32 @@ export interface components {
              */
             validUntil?: string;
         };
+        RoleDto: {
+            key: string;
+            name: string;
+            description: string | null;
+            isSystem: boolean;
+            /** @description Super Admin memiliki semua hak; haknya tidak bisa diubah. */
+            isSuperAdmin: boolean;
+            isActive: boolean;
+            /** @description Hak modul "modul:tindakan" (V C E D A X). Untuk Super Admin: semua. */
+            permissions: string[];
+            /** @description Kapabilitas bisnis; hanya-baca di sini. */
+            capabilities: string[];
+        };
+        RolePermissionDto: {
+            /** @enum {string} */
+            module: "dashboard" | "crm_clients" | "crm_vendors" | "inquiry" | "booking" | "packages" | "marketing" | "scheduling" | "talent_crew" | "sound_assets" | "operators" | "vendor_usage" | "event_operations" | "invoice" | "payment_tracking" | "income_expenses" | "honor_event_cost" | "financial_reports" | "user_management" | "role_permission" | "settings" | "audit_log" | "notifications" | "my_account";
+            /**
+             * @description V = Read, C = Create, E = Update, D = Delete, A = Approve, X = Export.
+             * @enum {string}
+             */
+            action: "V" | "C" | "E" | "D" | "A" | "X";
+        };
+        UpdateRolePermissionsDto: {
+            /** @description Seluruh hak modul role ini (menggantikan yang lama). Kapabilitas tidak diubah. Tindakan selain V pada sebuah modul wajib disertai V. */
+            permissions: components["schemas"]["RolePermissionDto"][];
+        };
         ClientDto: {
             id: string;
             /** @example CL-0001 */
@@ -4923,6 +4981,50 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    RolesController_list_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RoleDto"][];
+                };
+            };
+        };
+    };
+    RolesController_updatePermissions_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateRolePermissionsDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RoleDto"];
+                };
             };
         };
     };
