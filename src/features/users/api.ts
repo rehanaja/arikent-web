@@ -26,6 +26,8 @@ export const createUser = (body: ApiSchema<'CreateUserDto'>) =>
   unwrap(api.POST('/api/v1/users', { body }));
 export const updateUser = (id: string, body: ApiSchema<'UpdateUserDto'>) =>
   unwrap(api.PATCH('/api/v1/users/{id}', { params: { path: { id } }, body }));
+export const deleteUser = (id: string) =>
+  unwrap(api.DELETE('/api/v1/users/{id}', { params: { path: { id } } }));
 export const resetPassword = (id: string) =>
   unwrap(api.POST('/api/v1/users/{id}/reset-password', { params: { path: { id } } }));
 export const createGrant = (id: string, body: ApiSchema<'CreateGrantDto'>) =>

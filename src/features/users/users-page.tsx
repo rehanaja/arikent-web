@@ -8,7 +8,15 @@ import { PageHeader } from '@/components/common/page-header';
 import { RequirePermission } from '@/components/common/require-permission';
 import { StatusBadge } from '@/components/common/status-badge';
 
-import { createUser, resetPassword, updateUser, type User, userKeys, userListQuery } from './api';
+import {
+  createUser,
+  deleteUser,
+  resetPassword,
+  updateUser,
+  type User,
+  userKeys,
+  userListQuery,
+} from './api';
 import { ROLE_KEYS, ROLE_LABELS, roleLabel } from '@/lib/auth/roles';
 
 import { Grants } from './grants';
@@ -87,6 +95,16 @@ function userColumns(
                 const result = await resetPassword(user.id);
                 onCredential({ username: user.username, password: result.temporaryPassword });
               }}
+            />
+            <FormDialog
+              trigger={<ActionButton aria-label={`Hapus ${user.fullName}`}>Hapus</ActionButton>}
+              title={`Hapus ${user.fullName}?`}
+              description="Akun tidak bisa masuk lagi dan hilang dari daftar. Riwayat dan audit tetap tersimpan."
+              submitLabel="Hapus"
+              destructive
+              successMessage="Pengguna dihapus"
+              invalidate={[userKeys.all]}
+              onSubmit={() => deleteUser(user.id)}
             />
             <ActionButton
               aria-label={`Hak ${user.fullName}`}
