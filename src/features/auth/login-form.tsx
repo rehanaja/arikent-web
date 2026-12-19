@@ -46,24 +46,28 @@ export function LoginForm({ next }: { next?: string | undefined }) {
         <FormInput
           control={form.control}
           name="username"
-          label="Username"
+          label="Identitas akun"
+          placeholder="Masukkan identitas akun"
           autoComplete="username"
           autoCapitalize="none"
         />
         <FormInput
           control={form.control}
           name="password"
-          label="Password"
+          label="Kata sandi"
+          placeholder="Masukkan kata sandi"
           type="password"
           autoComplete="current-password"
         />
         <FormRootError control={form.control} />
-        <SubmitButton control={form.control} pendingLabel="Memeriksa…">
-          Masuk
-        </SubmitButton>
-        <Button asChild variant="link">
-          <Link href="/pemulihan">Lupa password (Owner)</Link>
-        </Button>
+        <div className="flex flex-col items-center gap-3">
+          <SubmitButton control={form.control} pendingLabel="Memeriksa…" className="w-full">
+            Masuk
+          </SubmitButton>
+          <Button asChild variant="ghost">
+            <Link href="/pemulihan">Pulihkan akses</Link>
+          </Button>
+        </div>
       </FieldGroup>
     </form>
   );

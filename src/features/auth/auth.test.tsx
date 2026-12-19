@@ -13,8 +13,8 @@ vi.mock('@/lib/auth/replace-location', () => ({ replaceLocation: vi.fn() }));
 
 async function signIn(next?: string) {
   const { user } = renderWithProviders(<LoginForm next={next} />);
-  await user.type(screen.getByLabelText('Username'), 'marketing');
-  await user.type(screen.getByLabelText('Password'), 'contoh-123');
+  await user.type(screen.getByLabelText('Identitas akun'), 'marketing');
+  await user.type(screen.getByLabelText('Kata sandi'), 'contoh-123');
   await user.click(screen.getByRole('button', { name: 'Masuk' }));
 }
 
