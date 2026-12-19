@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
-import { formatDate, formatDateTime, formatRupiah, formatRupiahCompact } from '.';
+import {
+  formatClock,
+  formatDate,
+  formatDateTime,
+  formatDayMonth,
+  formatRupiah,
+  formatRupiahCompact,
+} from '.';
 
 // Intl memakai spasi tak terputus di antara "Rp" dan angka.
 const plain = (value: string) => value.replace(/\u00a0/g, ' ');
@@ -54,5 +61,13 @@ describe('formatDate dan formatDateTime', () => {
 
   it.each(['2026-02-30', '14/12/2026', '2026-12-14T03:11'])('menolak %s', (value) => {
     expect(() => formatDate(value)).toThrow(TypeError);
+  });
+});
+
+describe('formatDayMonth dan formatClock', () => {
+  it('memakai zona Asia/Jakarta', () => {
+    expect(formatDayMonth('2026-07-18T08:00:00.000Z')).toBe('18 Jul');
+    expect(formatClock('2026-07-18T08:00:00.000Z')).toBe('15.00');
+    expect(formatClock(null)).toBe('—');
   });
 });

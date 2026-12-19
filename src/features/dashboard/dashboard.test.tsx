@@ -43,10 +43,11 @@ const payload = {
       status: 'Confirmed',
     },
   ],
-  scheduleConflicts: 5,
+  scheduleConflicts: { hard: 2, potential: 3 },
   pendingValidation: 3,
   actionItems: [
     { kind: 'dp_verification', count: 2 },
+    { kind: 'potential_conflict', count: 3 },
     { kind: 'issue_reported', count: 1 },
   ],
   resourceCapacity: [
@@ -54,9 +55,8 @@ const payload = {
       kind: 'asset',
       name: 'Set sound 1',
       nextStartsAt: '2026-07-18T08:00:00.000Z',
-      timezone: 'Asia/Jakarta',
-      eventTitle: 'Gala Lentera',
     },
+    { kind: 'operator', name: 'Ojan', nextStartsAt: null },
   ],
   finance: {
     grossIncome: 32_000_000,
@@ -75,8 +75,14 @@ describe('Beranda', () => {
     renderWithProviders(<DashboardPage />, { session: testSession(OWNER) });
 
     expect(await screen.findByText('Perlu tindakan Anda')).toBeInTheDocument();
-    expect(screen.getByText('Verifikasi DP inquiry (2)')).toBeInTheDocument();
-    expect(screen.getByText('Kendala operasional dilaporkan (1)')).toBeInTheDocument();
+    expect(screen.getByText('Verifikasi DP inquiry')).toBeInTheDocument();
+    expect(screen.getByText(/Dana dan kesesuaian kebijakan DP · 2 menunggu/)).toBeInTheDocument();
+    expect(screen.getByText('Potential conflict perlu tindak lanjut')).toBeInTheDocument();
+    expect(screen.getByText('Hard & potential conflict')).toBeInTheDocument();
+    expect(screen.getByText('5')).toBeInTheDocument();
+    expect(screen.getByText('Interval berikutnya · 18 Jul · 15.00')).toBeInTheDocument();
+    expect(screen.getByText('Penugasan berikutnya · belum ada jadwal')).toBeInTheDocument();
+    expect(screen.getByText('Kendala operasional dilaporkan')).toBeInTheDocument();
     expect(screen.getByText('Konflik jadwal')).toBeInTheDocument();
     expect(screen.getByText('Set sound 1')).toBeInTheDocument();
     expect(screen.getAllByText(/Rp\s32 jt/)).toHaveLength(1);
@@ -96,7 +102,9 @@ describe('Beranda', () => {
 
     renderWithProviders(<DashboardPage />, { session: testSession(['dashboard:V']) });
 
-    expect(await screen.findByText('Notifikasi belum dibaca')).toBeInTheDocument();
+    expect(await screen.findByText('Beranda')).toBeInTheDocument();
+    expect(screen.queryByText('Ringkasan lainnya')).not.toBeInTheDocument();
+    expect(screen.queryByText('Inquiry')).not.toBeInTheDocument();
     expect(screen.queryByText('Perlu tindakan Anda')).not.toBeInTheDocument();
     expect(screen.queryByText('Konflik jadwal')).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Buat inquiry' })).not.toBeInTheDocument();

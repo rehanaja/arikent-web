@@ -4407,9 +4407,15 @@ export interface components {
             count: number;
             amount: number;
         };
+        ScheduleConflictsDto: {
+            /** @description Hard conflict: interval resource yang sama bertabrakan dan di-override Owner dengan alasan. Tetap terhitung sampai alokasinya dilepas atau event selesai. */
+            hard: number;
+            /** @description Potential conflict: alokasi aktif yang intervalnya belum lengkap sehingga bentrok belum bisa dipastikan. Hilang setelah durasinya dilengkapi. */
+            potential: number;
+        };
         DashboardActionDto: {
             /** @enum {string} */
-            kind: "dp_verification" | "transaction_validation" | "schedule_conflict" | "vendor_commitment" | "issue_reported";
+            kind: "dp_verification" | "transaction_validation" | "schedule_conflict" | "potential_conflict" | "vendor_commitment" | "issue_reported";
             /** @description Jumlah yang menunggu; hanya yang lebih dari nol dikirim. */
             count: number;
         };
@@ -4419,11 +4425,9 @@ export interface components {
             name: string;
             /**
              * Format: date-time
-             * @description Mulai event berikutnya yang memakai resource ini.
+             * @description Awal interval pemakaian berikutnya (termasuk perjalanan dan persiapan); null bila belum ada.
              */
-            nextStartsAt: string;
-            timezone: string;
-            eventTitle: string;
+            nextStartsAt: string | null;
         };
         MarketingSummaryDto: {
             activeCampaigns: number;
@@ -4445,8 +4449,7 @@ export interface components {
             outstandingInvoices?: components["schemas"]["InvoiceOutstandingDto"];
             openIssues?: number;
             activeHolds?: number;
-            /** @description Hard conflict yang di-override pada alokasi aktif event yang belum selesai. Potential conflict tidak disimpan. */
-            scheduleConflicts?: number;
+            scheduleConflicts?: components["schemas"]["ScheduleConflictsDto"];
             /** @description Transaksi berstatus Dicatat, menunggu validasi. */
             pendingValidation?: number;
             /** @description Pekerjaan yang menunggu pemakai ini, sesuai hak Approve. */

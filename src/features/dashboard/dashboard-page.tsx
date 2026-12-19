@@ -16,15 +16,12 @@ import {
 } from 'lucide-react';
 import type { ReactNode } from 'react';
 
-import { Details } from '@/components/common/details';
-import { ListTable } from '@/components/common/list-table';
 import { PageHeader } from '@/components/common/page-header';
 import { QueryState } from '@/components/common/query-state';
-import { Section } from '@/components/common/section';
 import { buttonVariants } from '@/components/ui/button';
 import { api, type ApiSchema, unwrap } from '@/lib/api';
 import { useCan } from '@/lib/auth';
-import { formatDate, formatDateTime, formatRupiah, formatRupiahCompact } from '@/lib/format';
+import { formatClock, formatDate, formatDayMonth, formatRupiahCompact } from '@/lib/format';
 import { cn } from '@/lib/utils';
 
 import { EventStatusBadge } from '../events/event-status';
@@ -65,9 +62,16 @@ const ACTION_ROWS: Record<Action['kind'], Omit<ActionRow, 'title'> & { title: st
   },
   schedule_conflict: {
     icon: <TriangleAlertIcon />,
-    title: 'Hard conflict di-override',
-    description: 'Scheduling · tinjau resource yang ditandai',
+    title: 'Hard conflict perlu keputusan',
+    description: 'Scheduling · override beralasan',
     badge: { tone: 'error', label: 'Hard conflict' },
+    action: { label: 'Tinjau', href: '/scheduling' },
+  },
+  potential_conflict: {
+    icon: <TriangleAlertIcon />,
+    title: 'Potential conflict perlu tindak lanjut',
+    description: 'Scheduling · interval belum lengkap',
+    badge: { tone: 'warning', label: 'Potential conflict' },
     action: { label: 'Tinjau', href: '/scheduling' },
   },
   vendor_commitment: {
@@ -116,7 +120,12 @@ function Kpis({ data }: { data: Dashboard }) {
   const cards: { label: string; value: number | undefined; note: string }[] = [
     { label: 'Booking mendatang', value: data.upcomingBookingCount, note: 'Status Confirmed' },
     { label: 'Event mendatang', value: data.upcomingEventCount, note: 'Scheduled hingga Ready' },
-    { label: 'Konflik jadwal', value: data.scheduleConflicts, note: 'Hard conflict di-override' },
+    {
+      label: 'Konflik jadwal',
+      value:
+        data.scheduleConflicts && data.scheduleConflicts.hard + data.scheduleConflicts.potential,
+      note: 'Hard & potential conflict',
+    },
     { label: 'Menunggu validasi', value: data.pendingValidation, note: 'DP dan transaksi Dicatat' },
   ];
   const shown = cards.filter((card) => card.value !== undefined);
@@ -133,34 +142,42 @@ function Kpis({ data }: { data: Dashboard }) {
 function ActionsCard({ items }: { items: Action[] }) {
   return (
     <ListCard title="Perlu tindakan Anda" action={{ label: 'Lihat semua', href: '/notifications' }}>
-      <ul>
-        {items.map(({ kind, count }) => {
-          const row = ACTION_ROWS[kind];
-          return (
-            <ListItem
-              key={kind}
-              icon={row.icon}
-              title={`${row.title} (${String(count)})`}
-              description={row.description}
-              badge={row.badge}
-              action={row.action}
-            />
-          );
-        })}
-      </ul>
+      {items.length === 0 ? (
+        <p className="py-3 text-sm text-muted-foreground">Tidak ada pekerjaan yang menunggu.</p>
+      ) : (
+        <ul>
+          {items.map(({ kind, count }) => {
+            const row = ACTION_ROWS[kind];
+            return (
+              <ListItem
+                key={kind}
+                icon={row.icon}
+                title={row.title}
+                description={`${row.description} · ${String(count)} menunggu`}
+                badge={row.badge}
+                action={row.action}
+              />
+            );
+          })}
+        </ul>
+      )}
     </ListCard>
   );
 }
 
 function CapacityCard({ items }: { items: ApiSchema<'DashboardResourceDto'>[] }) {
+  const assets = items.filter((item) => item.kind === 'asset').length;
+  const operators = items.length - assets;
   return (
     <ListCard
       title="Kapasitas resource"
       action={{ label: 'Scheduling', href: '/scheduling' }}
-      footer="Set sound dan operator dihitung terpisah."
+      footer={`${String(assets)} set sound dan ${String(operators)} operator dihitung terpisah.`}
     >
       {items.length === 0 ? (
-        <p className="py-3 text-sm text-muted-foreground">Belum ada penugasan mendatang.</p>
+        <p className="py-3 text-sm text-muted-foreground">
+          Belum ada set sound atau operator aktif.
+        </p>
       ) : (
         <ul>
           {items.map((item) => (
@@ -168,7 +185,11 @@ function CapacityCard({ items }: { items: ApiSchema<'DashboardResourceDto'>[] })
               key={`${item.kind}:${item.name}`}
               icon={item.kind === 'asset' ? <SpeakerIcon /> : <HeadphonesIcon />}
               title={item.kind === 'asset' ? item.name : `Operator · ${item.name}`}
-              description={`${item.kind === 'asset' ? 'Pemakaian' : 'Penugasan'} berikutnya · ${formatDateTime(item.nextStartsAt)} · ${item.eventTitle}`}
+              description={`${item.kind === 'asset' ? 'Interval' : 'Penugasan'} berikutnya · ${
+                item.nextStartsAt
+                  ? `${formatDayMonth(item.nextStartsAt)} · ${formatClock(item.nextStartsAt)}`
+                  : 'belum ada jadwal'
+              }`}
             />
           ))}
         </ul>
@@ -268,7 +289,7 @@ function EventsCard({ items }: { items: ApiSchema<'DashboardEventDto'>[] }) {
                   {item.location ? ` · ${item.location}` : ''}
                 </p>
                 <p className="truncate text-xs leading-4 text-secondary-foreground">
-                  {formatDateTime(item.startsAt)}
+                  {formatDayMonth(item.startsAt)}
                   {item.team.length > 0 ? ` · Tim ${item.team.join(', ')}` : ''}
                 </p>
               </div>
@@ -289,44 +310,6 @@ function EventsCard({ items }: { items: ApiSchema<'DashboardEventDto'>[] }) {
   );
 }
 
-/** Angka yang tidak tampil di kartu di atas; tiap peran hanya menerima yang boleh dilihatnya. */
-function otherSummary(data: Dashboard): [string, string | number][] {
-  const items: [string, string | number | undefined][] = [
-    ['Notifikasi belum dibaca', data.unreadNotifications],
-    ['Kendala terbuka', data.actionItems ? undefined : data.openIssues],
-    ['Hold aktif', data.activeHolds],
-    [
-      'Invoice belum lunas',
-      data.outstandingInvoices &&
-        `${String(data.outstandingInvoices.count)} · ${formatRupiah(data.outstandingInvoices.amount)}`,
-    ],
-    [
-      'Biaya acara bulan ini',
-      data.eventCostThisMonth === undefined ? undefined : formatRupiah(data.eventCostThisMonth),
-    ],
-    ['Campaign aktif', data.marketing?.activeCampaigns],
-    ['Konten 7 hari ke depan', data.marketing?.contentsThisWeek],
-  ];
-  return items.filter((item): item is [string, string | number] => item[1] !== undefined);
-}
-
-function Counts({ title, rows }: { title: string; rows: ApiSchema<'StatusCountDto'>[] }) {
-  return (
-    <Section title={title}>
-      <ListTable
-        label={title}
-        rows={rows}
-        rowKey={(row) => row.status}
-        empty="Tidak ada."
-        columns={[
-          { header: 'Status', cell: (row) => row.status },
-          { header: 'Jumlah', cell: (row) => row.count, align: 'right' },
-        ]}
-      />
-    </Section>
-  );
-}
-
 export function DashboardPage() {
   const dashboard = useQuery(dashboardQuery);
 
@@ -342,9 +325,9 @@ export function DashboardPage() {
           <>
             <Kpis data={data} />
             {data.actionItems || data.resourceCapacity ? (
-              <div className="grid items-start gap-6 lg:grid-cols-[2fr_1fr]">
-                {data.actionItems ? <ActionsCard items={data.actionItems} /> : <div />}
-                {data.resourceCapacity ? <CapacityCard items={data.resourceCapacity} /> : null}
+              <div className="grid items-start gap-6 lg:grid-cols-[728fr_352fr]">
+                <ActionsCard items={data.actionItems ?? []} />
+                {data.resourceCapacity ? <CapacityCard items={data.resourceCapacity} /> : <div />}
               </div>
             ) : null}
             <FinanceCard data={data} />
@@ -354,15 +337,6 @@ export function DashboardPage() {
                 {data.upcomingEvents ? <EventsCard items={data.upcomingEvents} /> : null}
               </div>
             ) : null}
-            <Section title="Ringkasan lainnya">
-              <Details items={otherSummary(data)} />
-            </Section>
-            <div className="grid items-start gap-6 lg:grid-cols-2">
-              {data.inquiries ? <Counts title="Inquiry" rows={data.inquiries} /> : null}
-              {data.paymentsNeedingAction ? (
-                <Counts title="Pembayaran perlu tindakan" rows={data.paymentsNeedingAction} />
-              ) : null}
-            </div>
           </>
         )}
       </QueryState>
