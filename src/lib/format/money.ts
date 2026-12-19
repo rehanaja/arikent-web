@@ -41,3 +41,19 @@ export function formatRupiah(value: number | string | null | undefined): string 
   // Intl.NumberFormat menerima string desimal dan memformatnya secara eksak.
   return rupiah.format(trimmed as Intl.StringNumericLiteral);
 }
+
+const rupiahCompact = new Intl.NumberFormat('id-ID', {
+  style: 'currency',
+  currency: 'IDR',
+  notation: 'compact',
+  maximumFractionDigits: 1,
+  signDisplay: 'negative',
+});
+
+/** Nominal ringkas untuk kartu angka, mis. `32000000` → `Rp 32 jt`, `1500000000` → `Rp 1,5 M`. */
+export function formatRupiahCompact(value: number): string {
+  if (!Number.isFinite(value)) {
+    throw new TypeError(`Nilai uang bukan angka yang valid: ${String(value)}`);
+  }
+  return rupiahCompact.format(value);
+}

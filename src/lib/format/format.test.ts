@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { formatDate, formatDateTime, formatRupiah } from '.';
+import { formatDate, formatDateTime, formatRupiah, formatRupiahCompact } from '.';
 
 // Intl memakai spasi tak terputus di antara "Rp" dan angka.
 const plain = (value: string) => value.replace(/\u00a0/g, ' ');
@@ -18,6 +18,22 @@ describe('formatRupiah', () => {
 
   it.each([Number.NaN, '1.000,5', 'abc'])('menolak %s', (value) => {
     expect(() => formatRupiah(value)).toThrow(TypeError);
+  });
+});
+
+describe('formatRupiahCompact', () => {
+  it.each([
+    [32_000_000, 'Rp 32 jt'],
+    [22_500_000, 'Rp 22,5 jt'],
+    [1_500_000_000, 'Rp 1,5 M'],
+    [950_000, 'Rp 950 rb'],
+    [500, 'Rp 500'],
+  ])('%s → %s', (value, expected) => {
+    expect(plain(formatRupiahCompact(value))).toBe(expected);
+  });
+
+  it('menolak angka tak hingga', () => {
+    expect(() => formatRupiahCompact(Number.POSITIVE_INFINITY)).toThrow(TypeError);
   });
 });
 

@@ -3,7 +3,7 @@
  * Do not make direct changes to the file.
  */
 
-// Sumber: arikent-api feat/role-permission-edit (b1601fb):openapi.json. Buat ulang dengan `pnpm api:types`.
+// Sumber: arikent-api working tree:openapi.json. Buat ulang dengan `pnpm api:types`.
 
 export interface paths {
     "/api/v1/auth/login": {
@@ -4381,6 +4381,22 @@ export interface components {
             timezone: string;
             location: string | null;
             status: string;
+            /** @description Nama operator yang ditugaskan; kosong bagi pemakai yang hanya melihat tugasnya. */
+            team: string[];
+        };
+        DashboardBookingDto: {
+            id: string;
+            /** @example BK-0001 */
+            code: string;
+            clientName: string;
+            /**
+             * Format: date-time
+             * @description Mulai event terdekat pada booking ini.
+             */
+            startsAt: string;
+            timezone: string;
+            location: string | null;
+            status: string;
         };
         StatusCountDto: {
             status: string;
@@ -4391,6 +4407,24 @@ export interface components {
             count: number;
             amount: number;
         };
+        DashboardActionDto: {
+            /** @enum {string} */
+            kind: "dp_verification" | "transaction_validation" | "schedule_conflict" | "vendor_commitment" | "issue_reported";
+            /** @description Jumlah yang menunggu; hanya yang lebih dari nol dikirim. */
+            count: number;
+        };
+        DashboardResourceDto: {
+            /** @enum {string} */
+            kind: "asset" | "operator";
+            name: string;
+            /**
+             * Format: date-time
+             * @description Mulai event berikutnya yang memakai resource ini.
+             */
+            nextStartsAt: string;
+            timezone: string;
+            eventTitle: string;
+        };
         MarketingSummaryDto: {
             activeCampaigns: number;
             /** @description Konten terjadwal 7 hari ke depan. */
@@ -4399,12 +4433,26 @@ export interface components {
         DashboardDto: {
             unreadNotifications: number;
             upcomingEvents?: components["schemas"]["DashboardEventDto"][];
+            /** @description Event belum selesai yang belum lewat, tidak dibatasi 10. */
+            upcomingEventCount?: number;
             confirmedBookings?: number;
+            /** @description Booking Confirmed dengan event yang belum lewat. */
+            upcomingBookingCount?: number;
+            /** @description Tiga terdekat. */
+            upcomingBookings?: components["schemas"]["DashboardBookingDto"][];
             inquiries?: components["schemas"]["StatusCountDto"][];
             paymentsNeedingAction?: components["schemas"]["StatusCountDto"][];
             outstandingInvoices?: components["schemas"]["InvoiceOutstandingDto"];
             openIssues?: number;
             activeHolds?: number;
+            /** @description Hard conflict yang di-override pada alokasi aktif event yang belum selesai. Potential conflict tidak disimpan. */
+            scheduleConflicts?: number;
+            /** @description Transaksi berstatus Dicatat, menunggu validasi. */
+            pendingValidation?: number;
+            /** @description Pekerjaan yang menunggu pemakai ini, sesuai hak Approve. */
+            actionItems?: components["schemas"]["DashboardActionDto"][];
+            /** @description Penggunaan berikutnya per set sound (maks 3) dan operator (maks 3). */
+            resourceCapacity?: components["schemas"]["DashboardResourceDto"][];
             /** @description Biaya event bulan ini yang belum dibatalkan. */
             eventCostThisMonth?: number;
             /** @description Bulan berjalan. */

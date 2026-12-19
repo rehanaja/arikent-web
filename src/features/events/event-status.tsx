@@ -8,6 +8,8 @@ export function EventStatusBadge({ status }: { status: EventStatus }) {
       ? 'success'
       : status === 'Cancelled' || status === 'Issue Reported'
         ? 'error'
-        : 'neutral';
+        : status === 'Preparing'
+          ? 'info'
+          : 'neutral';
   return <StatusBadge tone={tone} label={status} />;
 }

@@ -1,12 +1,21 @@
-import { CircleAlertIcon, CircleCheckIcon, EllipsisIcon, type LucideIcon } from 'lucide-react';
+import {
+  CircleAlertIcon,
+  CircleCheckIcon,
+  EllipsisIcon,
+  InfoIcon,
+  type LucideIcon,
+  TriangleAlertIcon,
+} from 'lucide-react';
 
 import { cn } from '@/lib/utils';
 
-export type StatusTone = 'success' | 'error' | 'neutral';
+export type StatusTone = 'success' | 'warning' | 'error' | 'info' | 'neutral';
 
 const TONES: Record<StatusTone, { Icon: LucideIcon; className: string }> = {
   success: { Icon: CircleCheckIcon, className: 'bg-success text-success-foreground' },
+  warning: { Icon: TriangleAlertIcon, className: 'bg-warning text-warning-foreground' },
   error: { Icon: CircleAlertIcon, className: 'bg-error text-error-foreground' },
+  info: { Icon: InfoIcon, className: 'bg-info text-info-foreground' },
   neutral: { Icon: EllipsisIcon, className: 'bg-neutral-status text-neutral-status-foreground' },
 };
 
