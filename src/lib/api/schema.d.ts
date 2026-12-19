@@ -4402,10 +4402,43 @@ export interface components {
             status: string;
             count: number;
         };
+        FollowUpInquiryDto: {
+            id: string;
+            code: string;
+            clientName: string;
+            /** @enum {string} */
+            status: "Baru" | "Ditindaklanjuti" | "Menunggu DP";
+            /** @description Status DP terbaru yang belum dibatalkan; null bila belum ada DP dicatat. */
+            dpStatus: string | null;
+            /** @description Tanggal kalender (YYYY-MM-DD). */
+            requestedDate: string | null;
+            requestedLocation: string | null;
+        };
+        DpCorrectionDto: {
+            /** @description Id transaksi DP. */
+            id: string;
+            inquiryCode: string | null;
+            clientName: string | null;
+            /** @description Alasan koreksi dari Owner. */
+            reason: string | null;
+        };
+        OutstandingInvoiceDto: {
+            id: string;
+            /** @example INV-2026-0001 */
+            code: string;
+            bookingCode: string;
+            versionNo: number;
+            /** @description Total versi terbit dikurangi pembayaran tervalidasi bersih. */
+            remaining: number;
+            /** @enum {string} */
+            paymentStatus: "Unpaid" | "Partially Paid";
+        };
         InvoiceOutstandingDto: {
             /** @description Invoice terbit yang belum lunas. */
             count: number;
             amount: number;
+            /** @description Tiga dengan sisa terbesar. */
+            items: components["schemas"]["OutstandingInvoiceDto"][];
         };
         ScheduleConflictsDto: {
             /** @description Hard conflict: interval resource yang sama bertabrakan dan di-override Owner dengan alasan. Tetap terhitung sampai alokasinya dilepas atau event selesai. */
@@ -4446,6 +4479,16 @@ export interface components {
             upcomingBookings?: components["schemas"]["DashboardBookingDto"][];
             inquiries?: components["schemas"]["StatusCountDto"][];
             paymentsNeedingAction?: components["schemas"]["StatusCountDto"][];
+            /** @description Inquiry berstatus Baru atau Ditindaklanjuti. */
+            followUpInquiryCount?: number;
+            /** @description Empat inquiry aktif tertua (Baru, Ditindaklanjuti, Menunggu DP). */
+            followUpInquiries?: components["schemas"]["FollowUpInquiryDto"][];
+            /** @description DP berstatus Dicatat, menunggu verifikasi Owner. */
+            dpAwaitingVerification?: number;
+            /** @description DP berstatus Perlu Koreksi. */
+            dpNeedingCorrection?: number;
+            /** @description Tiga terbaru. */
+            dpCorrections?: components["schemas"]["DpCorrectionDto"][];
             outstandingInvoices?: components["schemas"]["InvoiceOutstandingDto"];
             openIssues?: number;
             activeHolds?: number;

@@ -109,4 +109,83 @@ describe('Beranda', () => {
     expect(screen.queryByText('Konflik jadwal')).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Buat inquiry' })).not.toBeInTheDocument();
   });
+
+  it('memakai susunan Admin Client & Vendor', async () => {
+    server.use(
+      http.get('*/api/v1/dashboard', () =>
+        HttpResponse.json({
+          unreadNotifications: 1,
+          followUpInquiryCount: 2,
+          followUpInquiries: [
+            {
+              id: 'i1',
+              code: 'INQ-026',
+              clientName: 'Nara Putri',
+              status: 'Baru',
+              dpStatus: null,
+              requestedDate: '2026-07-18',
+              requestedLocation: 'Aula Nusa',
+            },
+            {
+              id: 'i2',
+              code: 'INQ-028',
+              clientName: 'Raka Wisesa',
+              status: 'Menunggu DP',
+              dpStatus: 'Tervalidasi',
+              requestedDate: null,
+              requestedLocation: null,
+            },
+          ],
+          dpAwaitingVerification: 4,
+          dpNeedingCorrection: 1,
+          dpCorrections: [
+            {
+              id: 't1',
+              inquiryCode: 'INQ-027',
+              clientName: 'Studio Rona',
+              reason: 'Nominal kurang',
+            },
+          ],
+          outstandingInvoices: {
+            count: 3,
+            amount: 14_000_000,
+            items: [
+              {
+                id: 'v1',
+                code: 'INV-026',
+                bookingCode: 'BK-026',
+                versionNo: 2,
+                remaining: 8_000_000,
+                paymentStatus: 'Unpaid',
+              },
+            ],
+          },
+          upcomingBookings: [],
+        }),
+      ),
+    );
+    const session = testSession([
+      'inquiry:V',
+      'inquiry:C',
+      'payment_tracking:V',
+      'payment_tracking:C',
+      'booking:V',
+      'booking:C',
+    ]);
+    session.user.role = 'admin_client_vendor';
+
+    renderWithProviders(<DashboardPage />, { session });
+
+    expect(await screen.findByText('Inquiry perlu tindak lanjut')).toBeInTheDocument();
+    expect(screen.getByText('INQ-026 · Nara Putri')).toBeInTheDocument();
+    expect(screen.getByText('Kebutuhan event · 18 Jul 2026 · Aula Nusa')).toBeInTheDocument();
+    expect(screen.getByText('DP terverifikasi Owner · siap konversi')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Konversi' })).toHaveAttribute('href', '/inquiries/i2');
+    expect(screen.getByText('Nominal kurang')).toBeInTheDocument();
+    expect(screen.getByText(/V2 · Sisa Rp\s8\.000\.000/)).toBeInTheDocument();
+    expect(screen.getByText('Unpaid')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Tambah inquiry' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Catat DP/pembayaran' })).toBeInTheDocument();
+    expect(screen.queryByText('Konflik jadwal')).not.toBeInTheDocument();
+  });
 });

@@ -93,8 +93,8 @@ export function ListItem({
         {icon}
       </div>
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <p className="truncate text-sm leading-5 font-medium">{title}</p>
-        <p className="truncate text-xs leading-4 text-secondary-foreground">{description}</p>
+        <p className="text-sm leading-5 font-medium break-words">{title}</p>
+        <p className="text-xs leading-4 break-words text-secondary-foreground">{description}</p>
       </div>
       {badge ? <StatusBadge tone={badge.tone} label={badge.label} /> : null}
       {action ? <GhostLink href={action.href}>{action.label}</GhostLink> : null}

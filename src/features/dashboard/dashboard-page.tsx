@@ -20,11 +20,12 @@ import { PageHeader } from '@/components/common/page-header';
 import { QueryState } from '@/components/common/query-state';
 import { buttonVariants } from '@/components/ui/button';
 import { api, type ApiSchema, unwrap } from '@/lib/api';
-import { useCan } from '@/lib/auth';
+import { useCan, useSession } from '@/lib/auth';
 import { formatClock, formatDate, formatDayMonth, formatRupiahCompact } from '@/lib/format';
 import { cn } from '@/lib/utils';
 
 import { EventStatusBadge } from '../events/event-status';
+import { DpCorrectionCard, InquiryCard, InvoiceCard } from './client-vendor-cards';
 import { ListCard, ListItem, StatCard } from './parts';
 
 type Dashboard = ApiSchema<'DashboardDto'>;
@@ -310,35 +311,151 @@ function EventsCard({ items }: { items: ApiSchema<'DashboardEventDto'>[] }) {
   );
 }
 
+/** Aksi cepat Admin Client & Vendor: catat pembayaran dan tambah inquiry. */
+function ClientVendorActions() {
+  const canInquiry = useCan('inquiry', 'C');
+  const canPayment = useCan('payment_tracking', 'C');
+  return (
+    <>
+      {canPayment ? (
+        <Link href="/payments" className={buttonVariants({ variant: 'outline' })}>
+          Catat DP/pembayaran
+        </Link>
+      ) : null}
+      {canInquiry ? (
+        <Link href="/inquiries" className={buttonVariants()}>
+          Tambah inquiry
+        </Link>
+      ) : null}
+    </>
+  );
+}
+
+function ClientVendorKpis({ data }: { data: Dashboard }) {
+  return (
+    <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+      <StatCard
+        label="Inquiry perlu follow-up"
+        value={data.followUpInquiryCount ?? 0}
+        note="Baru dan Ditindaklanjuti"
+      />
+      {data.dpAwaitingVerification === undefined ? null : (
+        <StatCard
+          label="DP menunggu verifikasi"
+          value={data.dpAwaitingVerification}
+          note="Diverifikasi Owner"
+        />
+      )}
+      {data.dpNeedingCorrection === undefined ? null : (
+        <StatCard
+          label="DP perlu koreksi"
+          value={data.dpNeedingCorrection}
+          note="Dikembalikan Owner"
+        />
+      )}
+      {data.outstandingInvoices ? (
+        <StatCard
+          label="Invoice bersisa"
+          value={data.outstandingInvoices.count}
+          note="Unpaid dan Partially Paid"
+        />
+      ) : null}
+    </div>
+  );
+}
+
+function ClientVendorView({ data }: { data: Dashboard }) {
+  return (
+    <>
+      <ClientVendorKpis data={data} />
+      <div className="grid items-start gap-6 lg:grid-cols-[728fr_352fr]">
+        <InquiryCard items={data.followUpInquiries ?? []} />
+        {data.dpCorrections ? <DpCorrectionCard items={data.dpCorrections} /> : <div />}
+      </div>
+      <div className="grid items-start gap-6 lg:grid-cols-2">
+        {data.upcomingBookings ? <BookingsCard items={data.upcomingBookings} /> : <div />}
+        {data.outstandingInvoices ? <InvoiceCard items={data.outstandingInvoices.items} /> : null}
+      </div>
+    </>
+  );
+}
+
+/** Angka tambahan untuk role tanpa desain Beranda sendiri (mis. Admin Marketing). */
+function ExtraStats({ data }: { data: Dashboard }) {
+  const cards: [string, number | undefined, string][] = [
+    ['Campaign aktif', data.marketing?.activeCampaigns, 'Belum berakhir'],
+    ['Konten 7 hari ke depan', data.marketing?.contentsThisWeek, 'Content schedule'],
+    ['Biaya acara bulan ini', data.eventCostThisMonth, 'Belum dibatalkan'],
+    ['Notifikasi belum dibaca', data.unreadNotifications, 'Lihat di Notifikasi'],
+  ];
+  return (
+    <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+      {cards
+        .filter(([, value]) => value !== undefined)
+        .map(([label, value, note]) => (
+          <StatCard
+            key={label}
+            label={label}
+            value={label === 'Biaya acara bulan ini' ? formatRupiahCompact(value ?? 0) : value}
+            note={note}
+          />
+        ))}
+    </div>
+  );
+}
+
 export function DashboardPage() {
   const dashboard = useQuery(dashboardQuery);
+  const { user } = useSession();
+  const isOwner = user.role === 'owner';
+  // Admin Client & Vendor punya susunan sendiri; Owner selalu memakai susunan Owner.
+  const clientVendor = !isOwner && dashboard.data?.followUpInquiries !== undefined;
 
   return (
     <>
       <PageHeader
         title="Beranda"
-        description="Ringkasan booking, event, kapasitas, konflik, validasi dana dan finance sesuai seluruh scope."
-        actions={<QuickActions />}
+        description={
+          clientVendor
+            ? 'Inquiry perlu tindak lanjut, DP dicatat atau perlu koreksi, booking mendatang serta invoice dan sisa pembayaran.'
+            : 'Ringkasan booking, event, kapasitas, konflik, validasi dana dan finance sesuai seluruh scope.'
+        }
+        actions={clientVendor ? <ClientVendorActions /> : <QuickActions />}
       />
       <QueryState query={dashboard}>
-        {(data) => (
-          <>
-            <Kpis data={data} />
-            {data.actionItems || data.resourceCapacity ? (
-              <div className="grid items-start gap-6 lg:grid-cols-[728fr_352fr]">
-                <ActionsCard items={data.actionItems ?? []} />
-                {data.resourceCapacity ? <CapacityCard items={data.resourceCapacity} /> : <div />}
-              </div>
-            ) : null}
-            <FinanceCard data={data} />
-            {data.upcomingBookings || data.upcomingEvents ? (
-              <div className="grid items-start gap-6 lg:grid-cols-2">
-                {data.upcomingBookings ? <BookingsCard items={data.upcomingBookings} /> : null}
-                {data.upcomingEvents ? <EventsCard items={data.upcomingEvents} /> : null}
-              </div>
-            ) : null}
-          </>
-        )}
+        {(data) => {
+          return (
+            <>
+              {clientVendor ? (
+                <ClientVendorView data={data} />
+              ) : (
+                <>
+                  <Kpis data={data} />
+                  {isOwner ? null : <ExtraStats data={data} />}
+                  {data.actionItems || data.resourceCapacity ? (
+                    <div className="grid items-start gap-6 lg:grid-cols-[728fr_352fr]">
+                      <ActionsCard items={data.actionItems ?? []} />
+                      {data.resourceCapacity ? (
+                        <CapacityCard items={data.resourceCapacity} />
+                      ) : (
+                        <div />
+                      )}
+                    </div>
+                  ) : null}
+                  <FinanceCard data={data} />
+                  {data.upcomingBookings || data.upcomingEvents ? (
+                    <div className="grid items-start gap-6 lg:grid-cols-2">
+                      {data.upcomingBookings ? (
+                        <BookingsCard items={data.upcomingBookings} />
+                      ) : null}
+                      {data.upcomingEvents ? <EventsCard items={data.upcomingEvents} /> : null}
+                    </div>
+                  ) : null}
+                </>
+              )}
+            </>
+          );
+        }}
       </QueryState>
     </>
   );
