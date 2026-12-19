@@ -1,8 +1,15 @@
 import { MusicIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 
-/** Kartu masuk (Figma "Kartu masuk"): merek, judul `h1`, formulir, dan catatan kaki. */
-export function LoginCard({ children }: { children: ReactNode }) {
+/** Kartu masuk (Figma "Kartu masuk"): merek, judul `h1`, dan isi (formulir beserta catatan kaki). */
+export function LoginCard({
+  expired = false,
+  children,
+}: {
+  /** Sesi berakhir: judul dan penjelasan berganti. */
+  expired?: boolean;
+  children: ReactNode;
+}) {
   return (
     <section className="flex flex-col gap-6 rounded-2xl glass-panel p-6 sm:p-10">
       <div className="flex items-center gap-3">
@@ -18,13 +25,14 @@ export function LoginCard({ children }: { children: ReactNode }) {
         </div>
       </div>
       <div className="flex flex-col gap-2">
-        <h1 className="text-2xl leading-8 font-semibold">Masuk ke Arikent ERP</h1>
-        <p className="text-sm text-secondary-foreground">Gunakan akun individual Anda.</p>
+        <h1 className="text-2xl leading-8 font-semibold">
+          {expired ? 'Sesi Anda berakhir' : 'Masuk ke Arikent ERP'}
+        </h1>
+        <p className="text-sm text-secondary-foreground">
+          {expired ? 'Masuk kembali untuk melanjutkan pekerjaan.' : 'Gunakan akun individual Anda.'}
+        </p>
       </div>
       {children}
-      <p className="border-t border-border pt-4 text-center text-xs leading-4 text-muted-foreground">
-        Akun dibuat dan dikelola oleh Owner. Aplikasi online-only — koneksi internet diperlukan.
-      </p>
     </section>
   );
 }

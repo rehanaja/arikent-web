@@ -21,8 +21,15 @@ export function safeNextPath(value: string | null | undefined): string {
   return unsafe ? DEFAULT_AFTER_LOGIN : path;
 }
 
-/** `/login?next=…` untuk kembali ke `from` setelah masuk. */
-export function loginPath(from: string): string {
+/** Nilai `?sesi=` yang menandai sesi berakhir; halaman masuk menampilkan layar "Sesi Anda berakhir". */
+export const SESSION_EXPIRED = 'berakhir';
+
+/** `/login?next=…` untuk kembali ke `from` setelah masuk; `expired` menandai sesi yang berakhir. */
+export function loginPath(from: string, options: { expired?: boolean } = {}): string {
   const next = safeNextPath(from);
-  return next === DEFAULT_AFTER_LOGIN ? '/login' : `/login?next=${encodeURIComponent(next)}`;
+  const params = new URLSearchParams();
+  if (next !== DEFAULT_AFTER_LOGIN) params.set('next', next);
+  if (options.expired) params.set('sesi', SESSION_EXPIRED);
+  const query = params.toString();
+  return query ? `/login?${query}` : '/login';
 }

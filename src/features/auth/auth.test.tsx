@@ -32,7 +32,7 @@ describe('form masuk', () => {
     });
   });
 
-  it('menampilkan pesan server saat gagal, tanpa mengalihkan', async () => {
+  it('menampilkan pesan login gagal dan menandai kata sandi, tanpa mengalihkan', async () => {
     vi.mocked(replaceLocation).mockClear();
     server.use(
       http.post('*/api/v1/auth/login', () =>
@@ -42,8 +42,33 @@ describe('form masuk', () => {
 
     await signIn();
 
-    expect(await screen.findByRole('alert')).toHaveTextContent('Username atau password salah');
+    expect(await screen.findByText(/Identitas akun atau kata sandi tidak sesuai/)).toBeVisible();
+    expect(screen.getByLabelText('Kata sandi')).toHaveValue('');
+    expect(screen.getByLabelText('Kata sandi')).toBeInvalid();
+    expect(screen.getByText('Periksa kembali kata sandi Anda.')).toBeInTheDocument();
+    expect(screen.getByLabelText('Identitas akun')).toHaveValue('marketing');
+    expect(screen.getByText(/Lupa kata sandi\? Hubungi Owner/)).toBeInTheDocument();
     expect(replaceLocation).not.toHaveBeenCalled();
+  });
+
+  it('menampilkan pesan akun nonaktif saat API menolak dengan 403', async () => {
+    server.use(
+      http.post('*/api/v1/auth/login', () => errorBody(403, 'FORBIDDEN', 'Akun nonaktif')),
+    );
+
+    await signIn();
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Akun ini nonaktif dan tidak dapat masuk. Hubungi Owner.',
+    );
+    expect(screen.queryByText('Periksa kembali kata sandi Anda.')).not.toBeInTheDocument();
+  });
+
+  it('menampilkan peringatan dan tombol Masuk kembali saat sesi berakhir', () => {
+    renderWithProviders(<LoginForm expired />);
+
+    expect(screen.getByRole('status')).toHaveTextContent('Sesi berakhir setelah 30 menit');
+    expect(screen.getByRole('button', { name: 'Masuk kembali' })).toBeInTheDocument();
   });
 });
 

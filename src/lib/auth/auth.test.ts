@@ -41,6 +41,8 @@ describe('safeNextPath', () => {
   it('membentuk tautan login', () => {
     expect(loginPath('/dashboard')).toBe('/login');
     expect(loginPath('/x?a=1')).toBe('/login?next=%2Fx%3Fa%3D1');
+    expect(loginPath('/dashboard', { expired: true })).toBe('/login?sesi=berakhir');
+    expect(loginPath('/x', { expired: true })).toBe('/login?next=%2Fx&sesi=berakhir');
   });
 });
 

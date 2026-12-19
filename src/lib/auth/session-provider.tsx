@@ -23,7 +23,7 @@ const defaultSource = authMode === 'api' ? apiSessionSource : devSessionSource;
 // Muat ulang penuh, bukan navigasi klien: seluruh cache data pengguna lama ikut terbuang.
 function redirectToLogin() {
   const { pathname, search, hash } = window.location;
-  replaceLocation(loginPath(`${pathname}${search}${hash}`));
+  replaceLocation(loginPath(`${pathname}${search}${hash}`, { expired: true }));
 }
 
 /**

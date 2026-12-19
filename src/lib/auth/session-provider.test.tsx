@@ -56,7 +56,9 @@ describe('SessionProvider', () => {
     renderApiSession();
 
     await waitFor(() => {
-      expect(replaceLocation).toHaveBeenCalledWith('/login?next=%2Fclients%3Fpage%3D2');
+      expect(replaceLocation).toHaveBeenCalledWith(
+        '/login?next=%2Fclients%3Fpage%3D2&sesi=berakhir',
+      );
     });
     expect(screen.getByRole('status')).toHaveTextContent('Mengalihkan');
   });
