@@ -48,7 +48,12 @@ export function UserMenu() {
     <>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="ghost" aria-label="Menu akun" className="h-11 gap-2 px-1.5 sm:px-2">
+          <Button
+            variant="ghost"
+            data-tour="user-menu"
+            aria-label="Menu akun"
+            className="h-11 gap-2 px-1.5 sm:px-2"
+          >
             <span
               aria-hidden="true"
               className="flex size-8 shrink-0 items-center justify-center rounded-full bg-secondary text-sm font-medium text-muted-foreground"

@@ -20,6 +20,7 @@ import type { ReactNode } from 'react';
 import { PageHeader } from '@/components/common/page-header';
 import { QueryState } from '@/components/common/query-state';
 import { buttonVariants } from '@/components/ui/button';
+import { OnboardingBanner } from '@/features/help';
 import { api, type ApiSchema, unwrap } from '@/lib/api';
 import { useCan, useSession } from '@/lib/auth';
 import { formatClock, formatDate, formatDayMonth, formatRupiahCompact } from '@/lib/format';
@@ -499,6 +500,7 @@ export function DashboardPage() {
           )
         }
       />
+      <OnboardingBanner />
       <QueryState query={dashboard}>
         {(data) => {
           return (

@@ -48,6 +48,7 @@ export function NotificationBell() {
           type="button"
           variant="ghost"
           size="icon"
+          data-tour="notification-bell"
           className="relative"
           aria-label={unread > 0 ? `Notifikasi, ${String(unread)} belum dibaca` : 'Notifikasi'}
         >

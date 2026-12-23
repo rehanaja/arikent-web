@@ -56,6 +56,7 @@ export function MobileBottomNav() {
   return (
     <Sheet open={moreOpen} onOpenChange={setMoreOpen}>
       <nav
+        data-tour="mobile-nav"
         aria-label="Navigasi bawah"
         className="fixed inset-x-0 bottom-0 z-40 border-x-0 border-t border-b-0 glass-bar pb-[env(safe-area-inset-bottom)] lg:hidden print:hidden"
       >

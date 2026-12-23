@@ -3201,6 +3201,8 @@ export interface components {
              */
             dataScope: "all" | "own_assignments";
             themePref: string;
+            /** @description Panduan pengguna baru (Help Me), default aktif. */
+            helpGuideEnabled: boolean;
             mustChangePassword: boolean;
             /**
              * @example [
@@ -3244,7 +3246,9 @@ export interface components {
         };
         PreferencesDto: {
             /** @enum {string} */
-            themePref: "light" | "dark" | "system";
+            themePref?: "light" | "dark" | "system";
+            /** @description Aktifkan/nonaktifkan panduan pengguna baru (Help Me). */
+            helpGuideEnabled?: boolean;
         };
         OwnGrantDto: {
             module: string;

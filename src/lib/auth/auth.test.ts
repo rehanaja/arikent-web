@@ -68,6 +68,7 @@ describe('sumber sesi', () => {
       isSuperAdmin: false,
       dataScope: 'all' as const,
       themePref: 'system',
+      helpGuideEnabled: true,
       mustChangePassword: false,
       permissions: ['booking:V'],
     };
@@ -80,6 +81,7 @@ describe('sumber sesi', () => {
         role: 'admin_talent_sound',
         isSuperAdmin: false,
         dataScope: 'all',
+        helpGuideEnabled: true,
       },
       mustChangePassword: false,
       permissions: new Set(['booking:V']),

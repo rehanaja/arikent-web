@@ -16,11 +16,13 @@ export function testSession(
     role?: string;
     isSuperAdmin?: boolean;
     dataScope?: 'all' | 'own_assignments';
+    helpGuideEnabled?: boolean;
   } = {},
 ): Session {
   const role = options.role ?? 'owner';
   const isSuperAdmin = options.isSuperAdmin ?? role === 'owner';
   const dataScope = options.dataScope ?? (role === 'operator' ? 'own_assignments' : 'all');
+  const helpGuideEnabled = options.helpGuideEnabled ?? true;
   return {
     user: {
       id: 'u1',
@@ -29,6 +31,7 @@ export function testSession(
       role,
       isSuperAdmin,
       dataScope,
+      helpGuideEnabled,
     },
     mustChangePassword: false,
     permissions: new Set(permissions),

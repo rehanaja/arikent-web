@@ -408,6 +408,7 @@ export function GlobalSearchButton() {
         type="button"
         variant="ghost"
         size="icon"
+        data-tour="global-search"
         aria-label="Pencarian cepat (Ctrl+K)"
         title="Pencarian cepat (Ctrl+K)"
         onClick={() => {

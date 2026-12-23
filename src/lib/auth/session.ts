@@ -13,6 +13,8 @@ export interface Session {
     isSuperAdmin: boolean;
     /** Cakupan data role: `all` atau `own_assignments` (mis. Operator). */
     dataScope: DataScope;
+    /** Panduan pengguna baru (Help Me); default aktif, bisa dimatikan di Akun Saya. */
+    helpGuideEnabled: boolean;
   };
   mustChangePassword: boolean;
   permissions: ReadonlySet<string>;
@@ -26,10 +28,19 @@ export interface SessionSource {
 }
 
 export function toSession(me: ApiSchema<'MeDto'>): Session {
-  const { id, username, fullName, role, isSuperAdmin, dataScope, mustChangePassword, permissions } =
-    me;
+  const {
+    id,
+    username,
+    fullName,
+    role,
+    isSuperAdmin,
+    dataScope,
+    helpGuideEnabled,
+    mustChangePassword,
+    permissions,
+  } = me;
   return {
-    user: { id, username, fullName, role, isSuperAdmin, dataScope },
+    user: { id, username, fullName, role, isSuperAdmin, dataScope, helpGuideEnabled },
     mustChangePassword,
     permissions: new Set(permissions),
   };
@@ -47,6 +58,7 @@ const DEV_SESSION: Session = {
     role: 'owner',
     isSuperAdmin: true,
     dataScope: 'all',
+    helpGuideEnabled: true,
   },
   mustChangePassword: false,
   permissions: new Set([
