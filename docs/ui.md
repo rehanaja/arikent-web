@@ -38,7 +38,7 @@ pnpm format
 
   Perubahan manual yang diizinkan saat ini:
 
-  - `dialog.tsx`: teks tombol tutup `Close` → `Tutup` (UI berbahasa Indonesia).
+  - `dialog.tsx`: teks tombol tutup `Close` → `Tutup` (UI berbahasa Indonesia), dan pola bottom sheet pada layar mobile (`< sm`) sesuai Figma M02.
   - Penyesuaian desain sistem Figma: `button`, `input`, `textarea`, `select`, `checkbox`,
     `radio-group`, `switch`, `calendar` (ukuran, warna, state), `label` dan `field` (tipografi),
     `card`, `dialog`, `dropdown-menu`, `popover`, `table`, `sheet`, `alert-dialog`

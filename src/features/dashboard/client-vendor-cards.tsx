@@ -3,7 +3,7 @@ import { FileTextIcon, InboxIcon, WalletIcon } from 'lucide-react';
 
 import type { StatusTone } from '@/components/common/status-badge';
 import type { ApiSchema } from '@/lib/api';
-import { useCan } from '@/lib/auth';
+import { useCan, useCapability } from '@/lib/auth';
 import { formatDate, formatRupiah } from '@/lib/format';
 
 import { ListCard, ListItem } from './parts';
@@ -54,7 +54,10 @@ function inquiryRow(item: FollowUp, canConvert: boolean): InquiryRow {
 }
 
 export function InquiryCard({ items }: { items: FollowUp[] }) {
-  const canConvert = useCan('booking', 'C');
+  const canCreateBooking = useCan('booking', 'C');
+  const canEditInquiry = useCan('inquiry', 'E');
+  const hasConvertCap = useCapability('booking:convert');
+  const canConvert = canCreateBooking && canEditInquiry && hasConvertCap;
   return (
     <ListCard
       title="Inquiry perlu tindak lanjut"

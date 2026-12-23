@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useId } from 'react';
 
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
-import { isActivePath, NAVIGATION, type NavItem } from '@/config/navigation';
+import { isActivePath, navigationForRole, type NavItem } from '@/config/navigation';
 import { can } from '@/lib/auth/permissions';
 import { useSession } from '@/lib/auth/session-provider';
 import { cn } from '@/lib/utils';
@@ -23,11 +23,13 @@ interface SidebarNavProps {
 export function SidebarNav({ collapsed = false, onNavigate }: SidebarNavProps) {
   const pathname = usePathname();
   const id = useId();
-  const { permissions } = useSession();
-  const groups = NAVIGATION.map((group) => ({
-    ...group,
-    items: group.items.filter((item) => can(permissions, item.module, 'V')),
-  })).filter((group) => group.items.length > 0);
+  const { user, permissions } = useSession();
+  const groups = navigationForRole(user.role, user.dataScope)
+    .map((group) => ({
+      ...group,
+      items: group.items.filter((item) => can(permissions, item.module, 'V')),
+    }))
+    .filter((group) => group.items.length > 0);
 
   const renderItem = ({ label, href, icon: Icon }: NavItem) => {
     const content = (

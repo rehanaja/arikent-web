@@ -3,6 +3,11 @@
 import { useQuery } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 
+import {
+  activityHistoryKeys,
+  ActivityHistorySection,
+} from '@/components/common/activity-history-section';
+import { AttributionBar } from '@/components/common/attribution-bar';
 import { Details } from '@/components/common/details';
 import { ActionButton, FormDialog } from '@/components/common/form/form-dialog';
 import { ListTable } from '@/components/common/list-table';
@@ -30,7 +35,7 @@ import {
 import { DRAFT_FIELDS, draftBody, draftInitial } from './invoice-fields';
 import { InvoiceStatusBadge } from './invoice-parts';
 
-const invalidate = [invoiceKeys.all];
+const invalidate = [invoiceKeys.all, activityHistoryKeys.all];
 
 function Actions({ data }: { data: Invoice }) {
   const canEdit = useCan('invoice', 'E');
@@ -153,6 +158,7 @@ function Summary({ id }: { id: string }) {
 /** `related`: daftar pembayaran, dipasang oleh halaman. */
 export function InvoiceDetail({ id, related }: { id: string; related?: ReactNode }) {
   const invoice = useQuery(invoiceQuery(id));
+  const canSeeBooking = useCan('booking', 'V');
 
   return (
     <RequirePermission module="invoice">
@@ -164,10 +170,20 @@ export function InvoiceDetail({ id, related }: { id: string; related?: ReactNode
               description={
                 <>
                   {data.clientName} ·{' '}
-                  <TextLink href={`/bookings/${data.bookingId}`}>{data.bookingCode}</TextLink>
+                  {canSeeBooking ? (
+                    <TextLink href={`/bookings/${data.bookingId}`}>{data.bookingCode}</TextLink>
+                  ) : (
+                    data.bookingCode
+                  )}
                 </>
               }
               actions={<Actions data={data} />}
+            />
+            <AttributionBar
+              createdBy={data.createdBy}
+              createdAt={data.createdAt}
+              updatedBy={data.updatedBy}
+              updatedAt={data.updatedAt}
             />
             {data.draftVersion ? <Version title="Draf" version={data.draftVersion} /> : null}
             {data.activeVersion.status === 'Void' ? (
@@ -180,6 +196,7 @@ export function InvoiceDetail({ id, related }: { id: string; related?: ReactNode
                 {related}
               </>
             )}
+            <ActivityHistorySection objectType="invoice" objectId={data.id} />
           </>
         )}
       </QueryState>

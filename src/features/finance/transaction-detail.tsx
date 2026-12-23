@@ -2,6 +2,11 @@
 
 import { useQuery } from '@tanstack/react-query';
 
+import {
+  activityHistoryKeys,
+  ActivityHistorySection,
+} from '@/components/common/activity-history-section';
+import { AttributionBar } from '@/components/common/attribution-bar';
 import { Details } from '@/components/common/details';
 import { ActionButton, FormDialog } from '@/components/common/form/form-dialog';
 import { PageHeader } from '@/components/common/page-header';
@@ -38,7 +43,7 @@ const REASON = {
   required: true,
   max: 300,
 } as const;
-const invalidate = [transactionKeys.all, ['honor-recap']];
+const invalidate = [transactionKeys.all, ['honor-recap'], activityHistoryKeys.all];
 
 function Edit({ data, kind }: { data: Detail; kind: ExpenseKind }) {
   const fields = useTransactionFields(kind, data.direction);
@@ -78,6 +83,7 @@ function Actions({ data }: { data: Detail }) {
   const canCreate = useCan('income_expenses', 'C') && canCreateModule;
   const canApprove = useCan('income_expenses', 'A');
   const canCancel = useCan('income_expenses', 'D');
+  const canSeePayments = useCan('payment_tracking', 'V');
   // Uang dari klien dikelola di menu DP dan pembayaran.
   const kind =
     data.kind === 'honor' || data.kind === 'vendor' || data.kind === 'operasional'
@@ -88,7 +94,7 @@ function Actions({ data }: { data: Detail }) {
   return (
     <>
       <TransactionStatusBadge status={data.status} />
-      {kind ? null : (
+      {kind || !canSeePayments ? null : (
         // Uang dari klien divalidasi dan diubah di halamannya sendiri.
         <TextLink href={data.kind === 'DP' ? `/down-payments/${data.id}` : `/payments/${data.id}`}>
           Kelola {data.kind === 'DP' ? 'DP' : 'pembayaran'}
@@ -151,6 +157,7 @@ function Actions({ data }: { data: Detail }) {
 
 export function TransactionDetail({ id }: { id: string }) {
   const detail = useQuery(transactionQuery(id));
+  const canSeeBooking = useCan('booking', 'V');
 
   return (
     <RequirePermission module="income_expenses">
@@ -162,6 +169,12 @@ export function TransactionDetail({ id }: { id: string }) {
               description={data.direction === 'masuk' ? 'Uang masuk' : 'Uang keluar'}
               actions={<Actions data={data} />}
             />
+            <AttributionBar
+              createdBy={data.createdBy}
+              createdAt={data.createdAt}
+              updatedBy={data.updatedBy}
+              updatedAt={data.updatedAt}
+            />
             <Section title="Rincian">
               <Details
                 items={[
@@ -172,9 +185,13 @@ export function TransactionDetail({ id }: { id: string }) {
                   [
                     'Booking',
                     data.booking ? (
-                      <TextLink key="booking" href={`/bookings/${data.booking.id}`}>
-                        {data.booking.code}
-                      </TextLink>
+                      canSeeBooking ? (
+                        <TextLink key="booking" href={`/bookings/${data.booking.id}`}>
+                          {data.booking.code}
+                        </TextLink>
+                      ) : (
+                        data.booking.code
+                      )
                     ) : null,
                   ],
                   ['Penerima', data.payee?.name],
@@ -212,6 +229,7 @@ export function TransactionDetail({ id }: { id: string }) {
                 ))}
               </ol>
             </Section>
+            <ActivityHistorySection objectType="transaction" objectId={data.id} />
           </>
         )}
       </QueryState>

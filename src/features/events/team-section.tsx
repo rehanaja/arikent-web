@@ -13,7 +13,7 @@ import {
   createAllocation,
   RESOURCE_LABELS,
 } from '@/features/scheduling';
-import { useCan, useSession } from '@/lib/auth';
+import { useCan, useCapability, useIsOwnScope } from '@/lib/auth';
 import { isForbiddenError } from '@/lib/query/retry';
 import { formatDateTime } from '@/lib/format';
 
@@ -35,7 +35,7 @@ const SEGMENTS = [
   ['buffer', 'Buffer'],
 ] as const;
 
-function allocationFields(type: ResourceType, isOwner: boolean): FieldSpec[] {
+function allocationFields(type: ResourceType, canOverrideConflict: boolean): FieldSpec[] {
   return [
     {
       name: 'resourceId',
@@ -50,7 +50,8 @@ function allocationFields(type: ResourceType, isOwner: boolean): FieldSpec[] {
       kind: 'integer',
       description: 'Kosong: durasi bawaan. 0: tidak ada.',
     })),
-    ...(isOwner
+    // Aturan Q05 / UX-06: bentrok jadwal operator tidak boleh di-override, termasuk oleh Owner.
+    ...(canOverrideConflict && type !== 'operator'
       ? ([
           {
             name: 'overrideReason',
@@ -71,7 +72,7 @@ function allocationBody(type: ResourceType, values: FormValues) {
       return minutes === undefined ? [] : [[name, minutes]];
     }),
   );
-  const reason = values.maybe('overrideReason');
+  const reason = type === 'operator' ? undefined : values.maybe('overrideReason');
   return {
     resourceType: type,
     resourceId: values.text('resourceId'),
@@ -91,9 +92,8 @@ function Assignment({
 }) {
   // Operator hanya boleh membaca riwayat miliknya; 403 untuk rekan jangan menutup halaman.
   const history = useQuery({ ...assignmentHistoryQuery(allocationId), throwOnError: false });
-  const { user } = useSession();
   const canEdit = useCan('event_operations', 'E');
-  const isOperator = user.role === 'operator';
+  const isOwnScope = useIsOwnScope();
   const invalidate = [eventKeys.all];
 
   if (isForbiddenError(history.error)) {
@@ -116,7 +116,7 @@ function Assignment({
                 {name}: {current}
               </span>
               <span className="flex flex-wrap gap-2">
-                {canEdit && isOperator && next ? (
+                {canEdit && isOwnScope && next ? (
                   <FormDialog
                     trigger={<ActionButton variant="default">Tandai {next}</ActionButton>}
                     title={`Ubah status menjadi ${next}`}
@@ -142,7 +142,7 @@ function Assignment({
                     }}
                   />
                 ) : null}
-                {canEdit && !isOperator ? (
+                {canEdit && !isOwnScope ? (
                   <FormDialog
                     trigger={
                       <ActionButton aria-label={`Koreksi status ${name}`}>Koreksi</ActionButton>
@@ -219,23 +219,36 @@ function Allocations({ event }: { event: EventDetail }) {
 }
 
 export function TeamSection({ event }: { event: EventDetail }) {
-  const { user } = useSession();
   const canSeeSchedule = useCan('scheduling', 'V');
   const canAllocate = useCan('scheduling', 'C');
+  const canOverrideConflict = useCapability('scheduling:override_conflict');
+  const canSeeTalentCrew = useCan('talent_crew', 'V');
+  const canSeeAssets = useCan('sound_assets', 'V');
+  const canSeeOperators = useCan('operators', 'V');
   const open = event.status !== 'Cancelled' && event.status !== 'Completed';
   const operators = event.team.filter((item) => item.resourceType === 'operator');
+  const allowedResourceTypes = (Object.keys(RESOURCE_LABELS) as ResourceType[]).filter((type) => {
+    if (type === 'talent' || type === 'crew') return canSeeTalentCrew;
+    if (type === 'asset') return canSeeAssets;
+    return canSeeOperators;
+  });
 
   return (
     <Section
       title="Tim dan aset"
       actions={
         canAllocate && open
-          ? (Object.keys(RESOURCE_LABELS) as ResourceType[]).map((type) => (
+          ? allowedResourceTypes.map((type) => (
               <FormDialog
                 key={type}
                 trigger={<ActionButton>Tambah {RESOURCE_LABELS[type]}</ActionButton>}
                 title={`Alokasikan ${RESOURCE_LABELS[type]}`}
-                fields={allocationFields(type, user.role === 'owner')}
+                description={
+                  type === 'operator'
+                    ? 'Bentrok jadwal operator tidak dapat di-override.'
+                    : undefined
+                }
+                fields={allocationFields(type, canOverrideConflict)}
                 submitLabel="Alokasikan"
                 invalidate={[eventKeys.all, ['allocations']]}
                 onSubmit={(values) =>

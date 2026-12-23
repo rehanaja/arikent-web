@@ -3,6 +3,11 @@
 import { useQuery } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 
+import {
+  activityHistoryKeys,
+  ActivityHistorySection,
+} from '@/components/common/activity-history-section';
+import { AttributionBar } from '@/components/common/attribution-bar';
 import { Details } from '@/components/common/details';
 import { ActionButton, FormDialog } from '@/components/common/form/form-dialog';
 import { PageHeader } from '@/components/common/page-header';
@@ -20,7 +25,7 @@ import { CLIENT_FIELDS, clientBody } from './client-fields';
 /** `related`: daftar milik fitur lain (mis. inquiry klien), dipasang oleh halaman. */
 export function ClientDetail({ id, related }: { id: string; related?: ReactNode }) {
   const client = useQuery(clientQuery(id));
-  const invalidate = [clientKeys.all];
+  const invalidate = [clientKeys.all, activityHistoryKeys.all];
 
   return (
     <RequirePermission module="crm_clients">
@@ -42,6 +47,7 @@ export function ClientDetail({ id, related }: { id: string; related?: ReactNode 
                         fields={CLIENT_FIELDS}
                         initial={{
                           name: data.name,
+                          clientType: data.clientType ?? '',
                           waNumber: data.waNumber,
                           email: data.email ?? '',
                           address: data.address ?? '',
@@ -68,6 +74,12 @@ export function ClientDetail({ id, related }: { id: string; related?: ReactNode 
                 )
               }
             />
+            <AttributionBar
+              createdBy={data.createdBy}
+              createdAt={data.createdAt}
+              updatedBy={data.updatedBy}
+              updatedAt={data.updatedAt}
+            />
             {data.possibleDuplicates.length > 0 ? (
               <Section title="Mungkin duplikat" description="Periksa sebelum melanjutkan.">
                 <ul className="flex flex-col gap-1 text-sm">
@@ -85,6 +97,7 @@ export function ClientDetail({ id, related }: { id: string; related?: ReactNode 
             <Section title="Kontak">
               <Details
                 items={[
+                  ['Tipe klien', data.clientType],
                   ['WhatsApp', data.waNumber],
                   ['Email', data.email],
                   ['Alamat', data.address],
@@ -94,6 +107,7 @@ export function ClientDetail({ id, related }: { id: string; related?: ReactNode 
               />
             </Section>
             {related}
+            <ActivityHistorySection objectType="client" objectId={data.id} />
           </>
         )}
       </QueryState>

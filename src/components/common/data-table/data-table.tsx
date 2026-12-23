@@ -105,50 +105,120 @@ export function DataTable<TRow extends RowData, TKey extends QueryKey>({
   const alignment = (align: 'right' | undefined) => (align === 'right' ? 'text-right' : undefined);
 
   return (
-    <div
-      aria-busy={isFetching}
-      className="overflow-hidden rounded-xl border bg-card [&>[data-slot=table-container]]:rounded-none [&>[data-slot=table-container]]:border-0"
-    >
-      <Table aria-label={label} className={cn(isPlaceholderData && 'opacity-60')}>
-        <TableHeader>
-          {table.getHeaderGroups().map((group) => (
-            <TableRow key={group.id}>
-              {group.headers.map((header) => (
-                <TableHead
-                  key={header.id}
-                  className={alignment(header.column.columnDef.meta?.align)}
-                >
-                  {header.isPlaceholder ? null : <table.FlexRender header={header} />}
-                </TableHead>
+    <div aria-busy={isFetching} className="flex flex-col gap-3">
+      {/* Desktop (≥ md): tabel solid (Figma "Data/Table"). */}
+      <div
+        className={cn(
+          'hidden overflow-hidden rounded-xl border bg-card md:block [&>[data-slot=table-container]]:rounded-none [&>[data-slot=table-container]]:border-0',
+          Boolean(data?.items.length) && 'md:rounded-b-none',
+        )}
+      >
+        <Table aria-label={label} className={cn(isPlaceholderData && 'opacity-60')}>
+          <TableHeader>
+            {table.getHeaderGroups().map((group) => (
+              <TableRow key={group.id}>
+                {group.headers.map((header) => (
+                  <TableHead
+                    key={header.id}
+                    className={alignment(header.column.columnDef.meta?.align)}
+                  >
+                    {header.isPlaceholder ? null : <table.FlexRender header={header} />}
+                  </TableHead>
+                ))}
+              </TableRow>
+            ))}
+          </TableHeader>
+          <TableBody>
+            {isPending
+              ? Array.from({ length: SKELETON_ROWS }, (_, index) => (
+                  <TableRow key={index}>
+                    {table.getAllLeafColumns().map((column) => (
+                      <TableCell key={column.id}>
+                        <Skeleton className="h-3 w-full min-w-16" />
+                      </TableCell>
+                    ))}
+                  </TableRow>
+                ))
+              : rows.map((row) => (
+                  <TableRow key={row.id}>
+                    {row.getAllCells().map((cell) => (
+                      <TableCell
+                        key={cell.id}
+                        className={alignment(cell.column.columnDef.meta?.align)}
+                      >
+                        <table.FlexRender cell={cell} />
+                      </TableCell>
+                    ))}
+                  </TableRow>
+                ))}
+          </TableBody>
+        </Table>
+      </div>
+
+      {/* Mobile (< md): daftar kartu kaca (Figma "Mobile/List item" 125:321). */}
+      {isPending || rows.length > 0 ? (
+        <div
+          className={cn(
+            'overflow-hidden rounded-2xl glass-panel px-4 md:hidden',
+            isPlaceholderData && 'opacity-60',
+          )}
+        >
+          {isPending ? (
+            <div className="divide-y divide-border">
+              {Array.from({ length: SKELETON_ROWS }, (_, index) => (
+                <div key={index} className="flex flex-col gap-2 py-3">
+                  <Skeleton className="h-4 w-2/3" />
+                  <Skeleton className="h-3 w-1/2" />
+                </div>
               ))}
-            </TableRow>
-          ))}
-        </TableHeader>
-        <TableBody>
-          {isPending
-            ? Array.from({ length: SKELETON_ROWS }, (_, index) => (
-                <TableRow key={index}>
-                  {table.getAllLeafColumns().map((column) => (
-                    <TableCell key={column.id}>
-                      <Skeleton className="h-3 w-full min-w-16" />
-                    </TableCell>
-                  ))}
-                </TableRow>
-              ))
-            : rows.map((row) => (
-                <TableRow key={row.id}>
-                  {row.getAllCells().map((cell) => (
-                    <TableCell
-                      key={cell.id}
-                      className={alignment(cell.column.columnDef.meta?.align)}
-                    >
-                      <table.FlexRender cell={cell} />
-                    </TableCell>
-                  ))}
-                </TableRow>
-              ))}
-        </TableBody>
-      </Table>
+            </div>
+          ) : (
+            <ul aria-label={label} className="divide-y divide-border">
+              {rows.map((row) => {
+                const cells = row.getAllCells();
+                const actionCell = cells.find((cell) => cell.column.id === 'actions');
+                const dataCells = cells.filter((cell) => cell.column.id !== 'actions');
+                const primary = dataCells[0];
+                const secondary = dataCells.slice(1);
+                return (
+                  <li key={row.id} className="flex flex-col gap-1.5 py-3">
+                    {primary ? (
+                      <div className="text-sm leading-5 font-medium text-foreground">
+                        <table.FlexRender cell={primary} />
+                      </div>
+                    ) : null}
+                    {secondary.length > 0 ? (
+                      <dl className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs leading-4 text-muted-foreground">
+                        {secondary.map((cell) => {
+                          const header =
+                            typeof cell.column.columnDef.header === 'string'
+                              ? cell.column.columnDef.header
+                              : null;
+                          return (
+                            <div key={cell.id} className="inline-flex items-center gap-1">
+                              {header ? (
+                                <dt className="text-muted-foreground/80">{header}:</dt>
+                              ) : null}
+                              <dd className="text-foreground/90">
+                                <table.FlexRender cell={cell} />
+                              </dd>
+                            </div>
+                          );
+                        })}
+                      </dl>
+                    ) : null}
+                    {actionCell ? (
+                      <div className="pt-1">
+                        <table.FlexRender cell={actionCell} />
+                      </div>
+                    ) : null}
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </div>
+      ) : null}
 
       {isPending ? (
         <p role="status" className="sr-only">
@@ -157,50 +227,58 @@ export function DataTable<TRow extends RowData, TKey extends QueryKey>({
       ) : null}
 
       {isError ? (
-        <TableNotice
-          icon={CircleAlertIcon}
-          tone="error"
-          title="Data tidak bisa dimuat"
-          description={
-            <>
-              {isApiError(error) ? error.message : 'Terjadi kesalahan yang tidak terduga.'}
-              {isApiError(error) && error.requestId ? (
-                <span className="block">ID permintaan: {error.requestId}</span>
-              ) : null}
-            </>
-          }
-          action={
-            <Button variant="outline" disabled={isFetching} onClick={() => void refetch()}>
-              Coba lagi
-            </Button>
-          }
-        />
+        <div className="overflow-hidden rounded-xl border bg-card">
+          <TableNotice
+            icon={CircleAlertIcon}
+            tone="error"
+            title="Data tidak bisa dimuat"
+            description={
+              <>
+                {isApiError(error) ? error.message : 'Terjadi kesalahan yang tidak terduga.'}
+                {isApiError(error) && error.requestId ? (
+                  <span className="block">ID permintaan: {error.requestId}</span>
+                ) : null}
+              </>
+            }
+            action={
+              <Button variant="outline" disabled={isFetching} onClick={() => void refetch()}>
+                Coba lagi
+              </Button>
+            }
+          />
+        </div>
       ) : null}
 
       {data?.meta.total === 0 ? (
-        <TableNotice icon={SearchIcon} title={emptyTitle} description={emptyDescription} />
+        <div className="overflow-hidden rounded-xl border bg-card">
+          <TableNotice icon={SearchIcon} title={emptyTitle} description={emptyDescription} />
+        </div>
       ) : null}
 
       {outOfRange && !isPlaceholderData ? (
-        <TableNotice
-          icon={SearchIcon}
-          title="Halaman ini kosong"
-          description={`Hanya ada ${String(data.meta.totalPages)} halaman.`}
-          action={
-            <Button
-              variant="outline"
-              onClick={() => {
-                setParams({ page: PAGINATION.defaultPage, limit });
-              }}
-            >
-              Ke halaman pertama
-            </Button>
-          }
-        />
+        <div className="overflow-hidden rounded-xl border bg-card">
+          <TableNotice
+            icon={SearchIcon}
+            title="Halaman ini kosong"
+            description={`Hanya ada ${String(data.meta.totalPages)} halaman.`}
+            action={
+              <Button
+                variant="outline"
+                onClick={() => {
+                  setParams({ page: PAGINATION.defaultPage, limit });
+                }}
+              >
+                Ke halaman pertama
+              </Button>
+            }
+          />
+        </div>
       ) : null}
 
       {data?.items.length ? (
-        <DataTablePagination meta={data.meta} page={page} onChange={setParams} />
+        <div className="overflow-hidden rounded-xl border bg-card md:-mt-3 md:rounded-t-none md:border-t-0">
+          <DataTablePagination meta={data.meta} page={page} onChange={setParams} />
+        </div>
       ) : null}
     </div>
   );

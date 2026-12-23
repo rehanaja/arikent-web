@@ -1,9 +1,14 @@
-export { Can, useCan } from './can';
+export { Can, useCan, useCapability, useIsOwnScope } from './can';
 export { authMode, SESSION_COOKIE } from './mode';
 export {
   type Action,
   ACTIONS,
   can,
+  CAPABILITIES,
+  type Capability,
+  DATA_SCOPES,
+  type DataScope,
+  hasCapability,
   MODULE_KEYS,
   type ModuleKey,
   type Permission,

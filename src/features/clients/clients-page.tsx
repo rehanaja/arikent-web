@@ -4,16 +4,17 @@ import { Suspense } from 'react';
 import { useRouter } from 'next/navigation';
 
 import { createDataColumns, DataTable } from '@/components/common/data-table';
-import { FilterBar, SearchFilter, SelectFilter } from '@/components/common/filters';
+import { FilterBar, SearchFilter, SelectFilter, toOptions } from '@/components/common/filters';
 import { FormDialog } from '@/components/common/form/form-dialog';
 import { PageHeader } from '@/components/common/page-header';
 import { RequirePermission } from '@/components/common/require-permission';
+import { StatusBadge } from '@/components/common/status-badge';
 import { TextLink } from '@/components/common/text-link';
 import { Button } from '@/components/ui/button';
 import { Can } from '@/lib/auth';
 import { useFilterParams } from '@/lib/url/use-filter-params';
 
-import { type Client, clientKeys, clientListQuery, createClient } from './api';
+import { type Client, CLIENT_TYPES, clientKeys, clientListQuery, createClient } from './api';
 import { CLIENT_FIELDS, clientBody } from './client-fields';
 
 const column = createDataColumns<Client>();
@@ -25,6 +26,13 @@ const columns = column.columns([
       <TextLink href={`/clients/${info.row.original.id}`}>{info.getValue()}</TextLink>
     ),
   }),
+  column.accessor('clientType', {
+    header: 'Tipe',
+    cell: (info) => {
+      const type = info.getValue();
+      return type ? <StatusBadge tone="neutral" label={type} /> : '—';
+    },
+  }),
   column.accessor('waNumber', { header: 'WhatsApp' }),
   column.accessor('email', { header: 'Email', cell: (info) => info.getValue() ?? '—' }),
 ]);
@@ -32,11 +40,13 @@ const columns = column.columns([
 function ClientTable() {
   const { get } = useFilterParams();
   const search = get('search').trim();
+  const clientType = CLIENT_TYPES.find((item) => item === get('tipe'));
   const archived = get('arsip') === 'ya';
   return (
     <>
       <FilterBar>
         <SearchFilter label="Cari nama, kode, atau nomor" />
+        <SelectFilter label="Tipe klien" name="tipe" options={toOptions(CLIENT_TYPES)} />
         <SelectFilter
           label="Arsip"
           name="arsip"
@@ -52,6 +62,7 @@ function ClientTable() {
           clientListQuery({
             ...params,
             ...(search ? { search } : {}),
+            ...(clientType ? { clientType } : {}),
             ...(archived ? { archived } : {}),
           })
         }

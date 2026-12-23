@@ -10,9 +10,26 @@ import { SessionProvider } from '@/lib/auth';
 import type { Session } from '@/lib/auth/session';
 import { makeQueryClient } from '@/lib/query';
 
-export function testSession(permissions: string[] = []): Session {
+export function testSession(
+  permissions: string[] = [],
+  options: {
+    role?: string;
+    isSuperAdmin?: boolean;
+    dataScope?: 'all' | 'own_assignments';
+  } = {},
+): Session {
+  const role = options.role ?? 'owner';
+  const isSuperAdmin = options.isSuperAdmin ?? role === 'owner';
+  const dataScope = options.dataScope ?? (role === 'operator' ? 'own_assignments' : 'all');
   return {
-    user: { id: 'u1', username: 'uji', fullName: 'Pengguna Uji', role: 'owner' },
+    user: {
+      id: 'u1',
+      username: 'uji',
+      fullName: 'Pengguna Uji',
+      role,
+      isSuperAdmin,
+      dataScope,
+    },
     mustChangePassword: false,
     permissions: new Set(permissions),
   };

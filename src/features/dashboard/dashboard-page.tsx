@@ -6,9 +6,10 @@ import Link from 'next/link';
 import {
   ArrowLeftRightIcon,
   CalendarCheckIcon,
+  ChevronRightIcon,
+  CircleAlertIcon,
   ClipboardListIcon,
   HeadphonesIcon,
-  CircleAlertIcon,
   SpeakerIcon,
   TriangleAlertIcon,
   TruckIcon,
@@ -26,7 +27,10 @@ import { cn } from '@/lib/utils';
 
 import { EventStatusBadge } from '../events/event-status';
 import { DpCorrectionCard, InquiryCard, InvoiceCard } from './client-vendor-cards';
+import { MarketingActions, MarketingDashboardView } from './marketing-view';
+import { OperatorDashboardView } from './operator-view';
 import { ListCard, ListItem, StatCard } from './parts';
+import { TalentSoundActions, TalentSoundDashboardView } from './talent-sound-view';
 
 type Dashboard = ApiSchema<'DashboardDto'>;
 type Action = ApiSchema<'DashboardActionDto'>;
@@ -132,7 +136,7 @@ function Kpis({ data }: { data: Dashboard }) {
   const shown = cards.filter((card) => card.value !== undefined);
   if (shown.length === 0) return null;
   return (
-    <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+    <div className="grid grid-cols-2 gap-3 sm:gap-6 xl:grid-cols-4">
       {shown.map((card) => (
         <StatCard key={card.label} label={card.label} value={card.value} note={card.note} />
       ))}
@@ -212,7 +216,7 @@ function FinanceCard({ data }: { data: Dashboard }) {
       action={canReports ? { label: 'Financial Reports', href: '/reports' } : undefined}
       footer={`Transaksi belum tervalidasi ditampilkan terpisah dan tidak digabung ke angka realisasi · Belum tervalidasi: ${String(unvalidated)} transaksi`}
     >
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard
           subtle
           label="Pemasukan bruto tervalidasi"
@@ -277,30 +281,43 @@ function EventsCard({ items }: { items: ApiSchema<'DashboardEventDto'>[] }) {
       ) : (
         <ul>
           {items.slice(0, 3).map((item) => (
-            <li key={item.id} className="flex items-center gap-3 border-b border-border py-3">
+            <li
+              key={item.id}
+              className="flex items-center gap-3 border-b border-border py-3 last:border-b-0"
+            >
               <div
                 aria-hidden="true"
-                className="flex size-9 shrink-0 items-center justify-center rounded-lg glass-subtle [&_svg]:size-5"
+                className="hidden size-9 shrink-0 items-center justify-center rounded-lg glass-subtle sm:flex [&_svg]:size-5"
               >
                 <ClipboardListIcon />
               </div>
-              <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                <p className="truncate text-sm leading-5 font-medium">
-                  {item.title}
-                  {item.location ? ` · ${item.location}` : ''}
-                </p>
-                <p className="truncate text-xs leading-4 text-secondary-foreground">
-                  {formatDayMonth(item.startsAt)}
-                  {item.team.length > 0 ? ` · Tim ${item.team.join(', ')}` : ''}
-                </p>
+              <div className="flex min-w-0 flex-1 flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-3">
+                <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                  <p className="truncate text-sm leading-5 font-medium">
+                    {item.title}
+                    {item.location ? ` · ${item.location}` : ''}
+                  </p>
+                  <p className="truncate text-xs leading-4 text-secondary-foreground">
+                    {formatDayMonth(item.startsAt)}
+                    {item.team.length > 0 ? ` · Tim ${item.team.join(', ')}` : ''}
+                  </p>
+                </div>
+                <div className="shrink-0">
+                  <EventStatusBadge
+                    status={item.status as ApiSchema<'EventSummaryDto'>['status']}
+                  />
+                </div>
               </div>
-              <EventStatusBadge status={item.status as ApiSchema<'EventSummaryDto'>['status']} />
               {canSeeEvents ? (
                 <Link
                   href={`/events/${item.id}` as Route}
-                  className={cn(buttonVariants({ variant: 'ghost', size: 'sm' }), 'text-xs')}
+                  className={cn(
+                    buttonVariants({ variant: 'ghost', size: 'sm' }),
+                    'shrink-0 px-2 text-xs text-muted-foreground sm:px-3 sm:text-foreground',
+                  )}
                 >
-                  Buka
+                  <span className="sr-only sm:not-sr-only">Buka</span>
+                  <ChevronRightIcon className="size-5 sm:hidden" aria-hidden="true" />
                 </Link>
               ) : null}
             </li>
@@ -332,28 +349,40 @@ function ClientVendorActions() {
 }
 
 function ClientVendorKpis({ data }: { data: Dashboard }) {
+  const canInquiry = useCan('inquiry', 'V');
+  const canPayment = useCan('payment_tracking', 'V');
+  const canInvoice = useCan('invoice', 'V');
+  const hasAny =
+    (canInquiry && data.followUpInquiryCount !== undefined) ||
+    (canPayment &&
+      (data.dpAwaitingVerification !== undefined || data.dpNeedingCorrection !== undefined)) ||
+    (canInvoice && Boolean(data.outstandingInvoices));
+  if (!hasAny) return null;
+
   return (
-    <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
-      <StatCard
-        label="Inquiry perlu follow-up"
-        value={data.followUpInquiryCount ?? 0}
-        note="Baru dan Ditindaklanjuti"
-      />
-      {data.dpAwaitingVerification === undefined ? null : (
+    <div className="grid grid-cols-2 gap-3 sm:gap-6 xl:grid-cols-4">
+      {canInquiry && data.followUpInquiryCount !== undefined ? (
+        <StatCard
+          label="Inquiry perlu follow-up"
+          value={data.followUpInquiryCount}
+          note="Baru dan Ditindaklanjuti"
+        />
+      ) : null}
+      {canPayment && data.dpAwaitingVerification !== undefined ? (
         <StatCard
           label="DP menunggu verifikasi"
           value={data.dpAwaitingVerification}
           note="Diverifikasi Owner"
         />
-      )}
-      {data.dpNeedingCorrection === undefined ? null : (
+      ) : null}
+      {canPayment && data.dpNeedingCorrection !== undefined ? (
         <StatCard
           label="DP perlu koreksi"
           value={data.dpNeedingCorrection}
           note="Dikembalikan Owner"
         />
-      )}
-      {data.outstandingInvoices ? (
+      ) : null}
+      {canInvoice && data.outstandingInvoices ? (
         <StatCard
           label="Invoice bersisa"
           value={data.outstandingInvoices.count}
@@ -365,17 +394,40 @@ function ClientVendorKpis({ data }: { data: Dashboard }) {
 }
 
 function ClientVendorView({ data }: { data: Dashboard }) {
+  const canInquiry = useCan('inquiry', 'V');
+  const canPayment = useCan('payment_tracking', 'V');
+  const canBooking = useCan('booking', 'V');
+  const canInvoice = useCan('invoice', 'V');
+
+  const showInquiry = canInquiry && data.followUpInquiries !== undefined;
+  const showDp = canPayment && data.dpCorrections !== undefined;
+  const showBookings = canBooking && data.upcomingBookings !== undefined;
+  const showInvoices = canInvoice && Boolean(data.outstandingInvoices);
+
   return (
     <>
       <ClientVendorKpis data={data} />
-      <div className="grid items-start gap-6 lg:grid-cols-[728fr_352fr]">
-        <InquiryCard items={data.followUpInquiries ?? []} />
-        {data.dpCorrections ? <DpCorrectionCard items={data.dpCorrections} /> : <div />}
-      </div>
-      <div className="grid items-start gap-6 lg:grid-cols-2">
-        {data.upcomingBookings ? <BookingsCard items={data.upcomingBookings} /> : <div />}
-        {data.outstandingInvoices ? <InvoiceCard items={data.outstandingInvoices.items} /> : null}
-      </div>
+      {showInquiry || showDp ? (
+        <div
+          className={cn(
+            'grid items-start gap-6',
+            showInquiry && showDp && 'lg:grid-cols-[728fr_352fr]',
+          )}
+        >
+          {showInquiry ? <InquiryCard items={data.followUpInquiries ?? []} /> : null}
+          {showDp ? <DpCorrectionCard items={data.dpCorrections ?? []} /> : null}
+        </div>
+      ) : null}
+      {showBookings || showInvoices ? (
+        <div
+          className={cn('grid items-start gap-6', showBookings && showInvoices && 'lg:grid-cols-2')}
+        >
+          {showBookings ? <BookingsCard items={data.upcomingBookings ?? []} /> : null}
+          {showInvoices && data.outstandingInvoices ? (
+            <InvoiceCard items={data.outstandingInvoices.items} />
+          ) : null}
+        </div>
+      ) : null}
     </>
   );
 }
@@ -389,7 +441,7 @@ function ExtraStats({ data }: { data: Dashboard }) {
     ['Notifikasi belum dibaca', data.unreadNotifications, 'Lihat di Notifikasi'],
   ];
   return (
-    <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+    <div className="grid grid-cols-2 gap-3 sm:gap-6 xl:grid-cols-4">
       {cards
         .filter(([, value]) => value !== undefined)
         .map(([label, value, note]) => (
@@ -407,27 +459,67 @@ function ExtraStats({ data }: { data: Dashboard }) {
 export function DashboardPage() {
   const dashboard = useQuery(dashboardQuery);
   const { user } = useSession();
-  const isOwner = user.role === 'owner';
-  // Admin Client & Vendor punya susunan sendiri; Owner selalu memakai susunan Owner.
-  const clientVendor = !isOwner && dashboard.data?.followUpInquiries !== undefined;
+  const isOwner = user.isSuperAdmin || user.role === 'owner';
+  const isOperator = user.dataScope === 'own_assignments' || user.role === 'operator';
+  const isTalentSound = user.role === 'admin_talent_sound';
+  const isMarketing = user.role === 'admin_marketing';
+  // Setiap role memakai susunan Beranda masing-masing sesuai desain Figma dan hak aktifnya.
+  const clientVendor =
+    user.role === 'admin_client_vendor' ||
+    (!isOwner &&
+      !isOperator &&
+      !isTalentSound &&
+      !isMarketing &&
+      dashboard.data?.followUpInquiries !== undefined);
 
   return (
     <>
       <PageHeader
         title="Beranda"
         description={
-          clientVendor
-            ? 'Inquiry perlu tindak lanjut, DP dicatat atau perlu koreksi, booking mendatang serta invoice dan sisa pembayaran.'
-            : 'Ringkasan booking, event, kapasitas, konflik, validasi dana dan finance sesuai seluruh scope.'
+          isOperator
+            ? 'Ringkasan tugas Anda sendiri.'
+            : isMarketing
+              ? 'Aktivitas campaign, ide dan kalender konten serta paket/promo yang relevan.'
+              : isTalentSound
+                ? 'Event mendatang, resource belum lengkap, konflik, kendala lapangan dan rekap honor/biaya operasional dalam scope.'
+                : clientVendor
+                  ? 'Inquiry perlu tindak lanjut, DP dicatat atau perlu koreksi, booking mendatang serta invoice dan sisa pembayaran.'
+                  : 'Ringkasan booking, event, kapasitas, konflik, validasi dana dan finance sesuai seluruh scope.'
         }
-        actions={clientVendor ? <ClientVendorActions /> : <QuickActions />}
+        actions={
+          isOperator ? null : isMarketing ? (
+            <MarketingActions />
+          ) : isTalentSound ? (
+            <TalentSoundActions />
+          ) : clientVendor ? (
+            <ClientVendorActions />
+          ) : (
+            <QuickActions />
+          )
+        }
       />
       <QueryState query={dashboard}>
         {(data) => {
           return (
             <>
-              {clientVendor ? (
-                <ClientVendorView data={data} />
+              {isOperator ? (
+                <OperatorDashboardView data={data} />
+              ) : isMarketing ? (
+                <>
+                  <MarketingDashboardView data={data} />
+                  <FinanceCard data={data} />
+                </>
+              ) : isTalentSound ? (
+                <>
+                  <TalentSoundDashboardView data={data} />
+                  <FinanceCard data={data} />
+                </>
+              ) : clientVendor ? (
+                <>
+                  <ClientVendorView data={data} />
+                  <FinanceCard data={data} />
+                </>
               ) : (
                 <>
                   <Kpis data={data} />

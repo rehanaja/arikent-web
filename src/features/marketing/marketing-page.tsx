@@ -1,30 +1,30 @@
 'use client';
 
 import { useQuery } from '@tanstack/react-query';
+import type { Route } from 'next';
 import { Suspense } from 'react';
 
 import { createDataColumns, DataTable } from '@/components/common/data-table';
 import { FilterBar, SearchFilter, SelectFilter } from '@/components/common/filters';
 import { ActionButton, FormDialog } from '@/components/common/form/form-dialog';
-import { ListTable } from '@/components/common/list-table';
 import { PageHeader } from '@/components/common/page-header';
 import { QueryState } from '@/components/common/query-state';
 import { RequirePermission } from '@/components/common/require-permission';
-import { Section } from '@/components/common/section';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
+import { StatusBadge, type StatusTone } from '@/components/common/status-badge';
+import { TextLink } from '@/components/common/text-link';
+import { Button } from '@/components/ui/button';
 import { useCan } from '@/lib/auth';
 import { formatDate } from '@/lib/format';
 import { useFilterParams } from '@/lib/url/use-filter-params';
+import { cn } from '@/lib/utils';
 
+import { CreateActivitySheet } from './activity-sheet';
 import {
   type Activity,
   activityListQuery,
-  calendarQuery,
   type Campaign,
   campaignListQuery,
   type Content,
-  createActivity,
   createCampaign,
   createContent,
   createIdea,
@@ -35,11 +35,13 @@ import {
   type Idea,
   ideaListQuery,
   marketingKeys,
+  type PlanStatus,
   updateActivity,
   updateCampaign,
   updateContent,
   updateIdea,
 } from './api';
+import { CalendarSection } from './calendar-section';
 import { DetailDialog } from './detail-dialog';
 import {
   activityBody,
@@ -56,12 +58,31 @@ import { RowActions } from './row-actions';
 
 type View = 'campaign' | 'aktivitas' | 'ide' | 'kalender';
 
+const TABS: { key: View; label: string }[] = [
+  { key: 'campaign', label: 'Campaign' },
+  { key: 'aktivitas', label: 'Aktivitas Promosi' },
+  { key: 'ide', label: 'Ide Konten' },
+  { key: 'kalender', label: 'Kalender Konten' },
+];
+
+function PlanStatusBadge({ status }: { status: PlanStatus }) {
+  const tone: StatusTone =
+    status === 'Active' || status === 'Completed'
+      ? 'success'
+      : status === 'Scheduled'
+        ? 'info'
+        : status === 'Paused'
+          ? 'warning'
+          : 'neutral';
+  return <StatusBadge tone={tone} label={status} />;
+}
+
 function CampaignActions({ row }: { row: Campaign }) {
   const options = usePlanOptions();
   return (
     <RowActions
       name={row.name}
-      detail={<DetailDialog kind="campaign" id={row.id} name={row.name} />}
+      detail={<TextLink href={`/marketing/campaigns/${row.id}` as Route}>Buka</TextLink>}
       fields={campaignFields(options)}
       initial={{
         name: row.name,
@@ -105,45 +126,85 @@ function ActivityActions({ row }: { row: Activity }) {
   );
 }
 
-function IdeaActions({ row }: { row: Idea }) {
+function IdeaCard({ row }: { row: Idea }) {
   const options = usePlanOptions();
   const canSchedule = useCan('marketing', 'C');
+  const safeUrl = row.materialUrl && /^https?:\/\//i.test(row.materialUrl);
+
   return (
-    <div className="flex flex-wrap justify-end gap-2">
-      {canSchedule ? (
-        <FormDialog
-          trigger={<ActionButton aria-label={`Jadwalkan ${row.title}`}>Jadwalkan</ActionButton>}
-          title="Jadwalkan ide"
-          fields={[
-            { name: 'plannedDate', label: 'Tanggal', kind: 'date', required: true },
-            {
-              name: 'platformId',
-              label: 'Platform',
-              kind: 'select',
-              options: options.platforms,
-            },
-          ]}
-          submitLabel="Jadwalkan"
-          successMessage="Konten dijadwalkan"
-          invalidate={[marketingKeys.all]}
-          onSubmit={(values) =>
-            createContent({
-              ideaId: row.id,
-              plannedDate: values.text('plannedDate'),
-              platformId: values.optional('platformId'),
-              status: 'Scheduled',
-            })
-          }
-        />
+    <article className="flex flex-col gap-3 rounded-2xl glass-panel p-5">
+      <div className="flex items-start justify-between gap-2">
+        <h3 className="text-base leading-6 font-semibold">{row.title}</h3>
+        {canSchedule ? (
+          <FormDialog
+            trigger={
+              <Button variant="ghost" size="sm" className="shrink-0 text-xs font-medium">
+                Jadwalkan
+              </Button>
+            }
+            title="Jadwalkan ide"
+            fields={[
+              { name: 'plannedDate', label: 'Tanggal', kind: 'date', required: true },
+              {
+                name: 'platformId',
+                label: 'Platform',
+                kind: 'select',
+                options: options.platforms,
+              },
+            ]}
+            submitLabel="Jadwalkan"
+            successMessage="Konten dijadwalkan"
+            invalidate={[marketingKeys.all]}
+            onSubmit={(values) =>
+              createContent({
+                ideaId: row.id,
+                plannedDate: values.text('plannedDate'),
+                platformId: values.optional('platformId'),
+                status: 'Scheduled',
+              })
+            }
+          />
+        ) : null}
+      </div>
+
+      {row.notes ? (
+        <p className="text-sm leading-5 text-secondary-foreground">{row.notes}</p>
       ) : null}
-      <RowActions
-        name={row.title}
-        fields={ideaFields(options)}
-        initial={{ ...linkInitial(row), title: row.title }}
-        update={(values) => updateIdea(row.id, ideaBody(values))}
-        remove={() => deleteIdea(row.id)}
-      />
-    </div>
+
+      <dl className="grid grid-cols-[96px_1fr] gap-y-1.5 text-xs">
+        <dt className="text-muted-foreground">Campaign</dt>
+        <dd className="truncate font-medium text-foreground">{row.campaign?.name ?? '—'}</dd>
+
+        <dt className="text-muted-foreground">Paket</dt>
+        <dd className="truncate font-medium text-foreground">{row.package?.name ?? '—'}</dd>
+
+        <dt className="text-muted-foreground">Tautan materi</dt>
+        <dd className="truncate">
+          {safeUrl ? (
+            <a
+              href={row.materialUrl ?? '#'}
+              target="_blank"
+              rel="noreferrer"
+              className="font-medium text-primary underline underline-offset-4"
+            >
+              Tautan
+            </a>
+          ) : (
+            <span className="text-muted-foreground">{row.materialUrl ?? '—'}</span>
+          )}
+        </dd>
+      </dl>
+
+      <div className="mt-auto border-t border-border pt-2.5">
+        <RowActions
+          name={row.title}
+          fields={ideaFields(options)}
+          initial={{ ...linkInitial(row), title: row.title }}
+          update={(values) => updateIdea(row.id, ideaBody(values))}
+          remove={() => deleteIdea(row.id)}
+        />
+      </div>
+    </article>
   );
 }
 
@@ -169,13 +230,34 @@ function ContentActions({ row }: { row: Content }) {
 
 const campaigns = createDataColumns<Campaign>();
 const campaignColumns = campaigns.columns([
-  campaigns.accessor('name', { header: 'Nama' }),
-  campaigns.accessor('startDate', {
-    header: 'Mulai',
-    cell: (info) => formatDate(info.getValue()),
+  campaigns.accessor('name', {
+    header: 'Campaign',
+    cell: (info) => (
+      <TextLink href={`/marketing/campaigns/${info.row.original.id}` as Route}>
+        {info.getValue()}
+      </TextLink>
+    ),
   }),
-  campaigns.accessor('endDate', {
-    header: 'Selesai',
+  campaigns.display({
+    id: 'period',
+    header: 'Periode',
+    cell: (info) =>
+      info.row.original.startDate || info.row.original.endDate
+        ? `${formatDate(info.row.original.startDate)} – ${formatDate(info.row.original.endDate)}`
+        : '—',
+  }),
+  campaigns.display({
+    id: 'packages',
+    header: 'Paket tertaut',
+    cell: (info) => info.row.original.packages.map((item) => item.name).join(', ') || '—',
+  }),
+  campaigns.display({
+    id: 'materials',
+    header: 'Materi',
+    cell: (info) => `${String(info.row.original.materials.length)} materi`,
+  }),
+  campaigns.accessor('updatedAt', {
+    header: 'Diperbarui',
     cell: (info) => formatDate(info.getValue()),
   }),
   campaigns.display({
@@ -188,12 +270,30 @@ const campaignColumns = campaigns.columns([
 
 const activities = createDataColumns<Activity>();
 const activityColumns = activities.columns([
-  activities.accessor('name', { header: 'Nama' }),
+  activities.accessor('name', { header: 'Aktivitas' }),
+  activities.display({
+    id: 'campaign',
+    header: 'Campaign',
+    cell: (info) => info.row.original.campaign?.name ?? '—',
+  }),
+  activities.display({
+    id: 'package',
+    header: 'Paket',
+    cell: (info) => info.row.original.package?.name ?? '—',
+  }),
+  activities.display({
+    id: 'platform',
+    header: 'Platform',
+    cell: (info) => info.row.original.platform?.name ?? '—',
+  }),
   activities.accessor('plannedDate', {
     header: 'Rencana',
     cell: (info) => formatDate(info.getValue()),
   }),
-  activities.accessor('status', { header: 'Status' }),
+  activities.accessor('status', {
+    header: 'Status',
+    cell: (info) => <PlanStatusBadge status={info.getValue()} />,
+  }),
   activities.display({
     id: 'actions',
     header: 'Aksi',
@@ -202,90 +302,60 @@ const activityColumns = activities.columns([
   }),
 ]);
 
-const ideas = createDataColumns<Idea>();
-const ideaColumns = ideas.columns([
-  ideas.accessor('title', { header: 'Judul' }),
-  ideas.display({
-    id: 'campaign',
-    header: 'Campaign',
-    cell: (info) => info.row.original.campaign?.name ?? '—',
-  }),
-  ideas.display({
-    id: 'actions',
-    header: 'Aksi',
-    cell: (info) => <IdeaActions row={info.row.original} />,
-    meta: { align: 'right' },
-  }),
-]);
-
-function Calendar() {
-  const { get, set } = useFilterParams();
-  const month = get('bulan') || new Date().toLocaleDateString('sv-SE').slice(0, 7);
-  const [year = 0, index = 1] = month.split('-').map(Number);
-  const lastDay = new Date(Date.UTC(year, index, 0)).getUTCDate();
-  const data = useQuery(calendarQuery(`${month}-01`, `${month}-${String(lastDay)}`));
+/** Tab 3 (Figma 118:6743): Ide Konten dalam grid 3 kartu kaca. */
+function IdeaGrid() {
+  const { get } = useFilterParams();
+  const options = usePlanOptions();
+  const search = get('search').trim();
+  const campaignId = get('campaign');
+  const packageId = get('paket');
+  const list = useQuery(ideaListQuery({ page: 1, limit: 100, ...(search ? { search } : {}) }));
 
   return (
-    <Section title="Kalender konten">
-      <div className="flex flex-col gap-1 sm:w-48">
-        <Label htmlFor="calendar-month">Bulan</Label>
-        <Input
-          id="calendar-month"
-          type="month"
-          value={month}
-          onChange={(event) => {
-            set('bulan', event.target.value);
-          }}
-        />
-      </div>
-      <QueryState query={data}>
-        {(calendar) => (
-          <ListTable
-            label="Konten dan aktivitas bulan ini"
-            rows={[
-              ...calendar.contents.map((item) => ({
-                key: item.id,
-                date: item.plannedDate,
-                name: item.title,
-                type: 'Konten',
-                status: item.status,
-                content: item,
-              })),
-              ...calendar.activities.map((item) => ({
-                key: item.id,
-                date: item.plannedDate ?? '',
-                name: item.name,
-                type: 'Promo',
-                status: item.status,
-                content: null,
-              })),
-            ].sort((a, b) => a.date.localeCompare(b.date))}
-            rowKey={(row) => row.key}
-            empty="Tidak ada jadwal bulan ini."
-            columns={[
-              { header: 'Tanggal', cell: (row) => formatDate(row.date) },
-              { header: 'Jenis', cell: (row) => row.type },
-              { header: 'Judul', cell: (row) => row.name },
-              { header: 'Status', cell: (row) => row.status },
-              {
-                header: 'Aksi',
-                cell: (row) => (row.content ? <ContentActions row={row.content} /> : null),
-              },
-            ]}
-          />
-        )}
+    <>
+      <FilterBar>
+        <SearchFilter label="Cari ide" />
+        <SelectFilter label="Campaign" name="campaign" options={options.campaigns} />
+        <SelectFilter label="Paket" name="paket" options={options.packages} />
+      </FilterBar>
+      <QueryState query={list}>
+        {(page) => {
+          const filtered = page.items.filter((item) => {
+            if (campaignId && item.campaign?.id !== campaignId) return false;
+            if (packageId && item.package?.id !== packageId) return false;
+            return true;
+          });
+          return (
+            <div className="flex flex-col gap-3">
+              <p className="text-right text-xs text-muted-foreground">
+                {String(filtered.length)} ide
+              </p>
+              {filtered.length === 0 ? (
+                <div className="rounded-2xl glass-panel p-6 text-sm text-muted-foreground">
+                  Belum ada ide konten yang sesuai filter.
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+                  {filtered.map((row) => (
+                    <IdeaCard key={row.id} row={row} />
+                  ))}
+                </div>
+              )}
+            </div>
+          );
+        }}
       </QueryState>
-    </Section>
+    </>
   );
 }
 
-function PlanList({ view }: { view: Exclude<View, 'kalender'> }) {
+function PlanList({ view }: { view: 'campaign' | 'aktivitas' }) {
   const search = useFilterParams().get('search').trim();
   const filter = search ? { search } : {};
   return (
     <>
       <FilterBar>
-        <SearchFilter label="Cari" />
+        <SearchFilter label={view === 'campaign' ? 'Cari campaign' : 'Cari aktivitas'} />
       </FilterBar>
       {view === 'campaign' ? (
         <DataTable
@@ -294,53 +364,50 @@ function PlanList({ view }: { view: Exclude<View, 'kalender'> }) {
           getRowId={(row) => row.id}
           query={(params) => campaignListQuery({ ...params, ...filter })}
         />
-      ) : null}
-      {view === 'aktivitas' ? (
+      ) : (
         <DataTable
           label="Daftar aktivitas promo"
           columns={activityColumns}
           getRowId={(row) => row.id}
           query={(params) => activityListQuery({ ...params, ...filter })}
         />
-      ) : null}
-      {view === 'ide' ? (
-        <DataTable
-          label="Daftar ide konten"
-          columns={ideaColumns}
-          getRowId={(row) => row.id}
-          query={(params) => ideaListQuery({ ...params, ...filter })}
-        />
-      ) : null}
+      )}
     </>
   );
 }
 
 const CREATE_LABELS: Record<View, string> = {
-  campaign: 'Tambah campaign',
-  aktivitas: 'Tambah aktivitas',
+  campaign: 'Buat campaign',
+  aktivitas: 'Buat aktivitas',
   ide: 'Tambah ide',
-  kalender: 'Tambah konten',
+  kalender: 'Jadwalkan konten',
 };
 
 function Create({ view }: { view: View }) {
   const options = usePlanOptions();
+  if (view === 'aktivitas') {
+    return (
+      <CreateActivitySheet
+        trigger={<ActionButton variant="default">{CREATE_LABELS[view]}</ActionButton>}
+      />
+    );
+  }
   const fields = {
     campaign: campaignFields,
-    aktivitas: activityFields,
     ide: ideaFields,
     kalender: contentFields,
   }[view](options);
+
   return (
     <FormDialog
       trigger={<ActionButton variant="default">{CREATE_LABELS[view]}</ActionButton>}
       title={CREATE_LABELS[view]}
       fields={fields}
-      initial={{ status: 'Draft' }}
+      initial={{ status: view === 'kalender' ? 'Scheduled' : 'Draft' }}
       submitLabel="Simpan"
       invalidate={[marketingKeys.all]}
       onSubmit={(values) => {
         if (view === 'campaign') return createCampaign(campaignBody(values));
-        if (view === 'aktivitas') return createActivity(activityBody(values));
         if (view === 'ide') return createIdea(ideaBody(values));
         return createContent(contentBody(values));
       }}
@@ -349,29 +416,54 @@ function Create({ view }: { view: View }) {
 }
 
 function Marketing() {
-  const value = useFilterParams().get('bagian');
+  const { get, set } = useFilterParams();
+  const value = get('bagian');
   const view: View =
     (['aktivitas', 'ide', 'kalender'] as const).find((item) => item === value) ?? 'campaign';
   const canCreate = useCan('marketing', 'C');
+
   return (
     <>
       <PageHeader
         title="Marketing"
+        description="Rencana campaign, aktivitas promosi, ide dan kalender konten media sosial."
         actions={canCreate ? <Create key={view} view={view} /> : null}
       />
-      <FilterBar>
-        <SelectFilter
-          label="Bagian"
-          name="bagian"
-          allLabel="Campaign"
-          options={[
-            { value: 'aktivitas', label: 'Aktivitas promo' },
-            { value: 'ide', label: 'Ide konten' },
-            { value: 'kalender', label: 'Kalender' },
-          ]}
-        />
-      </FilterBar>
-      {view === 'kalender' ? <Calendar /> : <PlanList view={view} />}
+      <div
+        role="tablist"
+        aria-label="Bagian marketing"
+        className="flex gap-1 overflow-x-auto border-b border-border pb-2"
+      >
+        {TABS.map((item) => {
+          const active = view === item.key;
+          return (
+            <button
+              key={item.key}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => {
+                set('bagian', item.key === 'campaign' ? '' : item.key);
+              }}
+              className={cn(
+                'shrink-0 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                active
+                  ? 'bg-selected text-primary'
+                  : 'text-muted-foreground hover:bg-secondary hover:text-foreground',
+              )}
+            >
+              {item.label}
+            </button>
+          );
+        })}
+      </div>
+      {view === 'kalender' ? (
+        <CalendarSection renderActions={(row) => <ContentActions row={row} />} />
+      ) : view === 'ide' ? (
+        <IdeaGrid />
+      ) : (
+        <PlanList view={view} />
+      )}
     </>
   );
 }

@@ -4,8 +4,10 @@ import {
   ArrowLeftRightIcon,
   BriefcaseIcon,
   CalendarCheckIcon,
+  CalendarClockIcon,
   CalendarDaysIcon,
   ChartColumnIcon,
+  ClipboardCheckIcon,
   ClipboardListIcon,
   ContactIcon,
   FileTextIcon,
@@ -26,7 +28,7 @@ import {
   WalletIcon,
 } from 'lucide-react';
 
-import type { ModuleKey } from '@/lib/auth/permissions';
+import type { DataScope, ModuleKey } from '@/lib/auth/permissions';
 
 export interface NavItem {
   label: string;
@@ -137,10 +139,83 @@ export const NAVIGATION: NavGroup[] = [
   },
 ];
 
-/** Nama menu untuk kunci modul; kuncinya sendiri bila modul tidak punya menu. */
-export function moduleLabel(module: string): string {
-  const item = NAVIGATION.flatMap((group) => group.items).find((entry) => entry.module === module);
-  return item?.label ?? module;
+/**
+ * Menu khusus role Operator (Figma Desktop 108:8927 & 112:6478):
+ * tanpa grup Resource/Scheduling, hanya Beranda serta Operasional (Jadwal Saya & Event Saya).
+ */
+export const OPERATOR_NAVIGATION: NavGroup[] = [
+  {
+    label: null,
+    items: [{ label: 'Beranda', module: 'dashboard', icon: HouseIcon, href: '/dashboard' }],
+  },
+  {
+    label: 'Operasional',
+    items: [
+      {
+        label: 'Jadwal Saya',
+        module: 'scheduling',
+        icon: CalendarClockIcon,
+        href: '/scheduling',
+      },
+      {
+        label: 'Event Saya',
+        module: 'event_operations',
+        icon: ClipboardCheckIcon,
+        href: '/events',
+      },
+    ],
+  },
+];
+
+/** Susunan navigasi sesuai role/scope; Operator & role `own_assignments` memakai Jadwal Saya & Event Saya. */
+export function navigationForRole(role?: string, dataScope?: DataScope): NavGroup[] {
+  if (role !== 'operator' && dataScope !== 'own_assignments') return NAVIGATION;
+  const operatorModules = new Set(['dashboard', 'scheduling', 'event_operations']);
+  const extras = NAVIGATION.map((group) => ({
+    ...group,
+    items: group.items.filter((item) => !operatorModules.has(item.module)),
+  })).filter((group) => group.items.length > 0);
+  return [...OPERATOR_NAVIGATION, ...extras];
+}
+
+const EXTRA_MODULE_LABELS: Partial<Record<ModuleKey, string>> = {
+  notifications: 'Notifikasi',
+  my_account: 'Akun Saya',
+};
+
+/** Nama menu untuk kunci modul; menyesuaikan role/scope (mis. Operator: Jadwal Saya & Event Saya). */
+export function moduleLabel(
+  module: string,
+  context?: { role?: string; dataScope?: DataScope },
+): string {
+  const groups = context ? navigationForRole(context.role, context.dataScope) : NAVIGATION;
+  const item = groups.flatMap((group) => group.items).find((entry) => entry.module === module);
+  if (item) return item.label;
+  return EXTRA_MODULE_LABELS[module as ModuleKey] ?? module;
+}
+
+/** Penjelasan cakupan modul untuk role ber-scope khusus (mis. Operator). */
+export function moduleScopeHint(module: ModuleKey, dataScope?: DataScope): string | null {
+  if (dataScope !== 'own_assignments') return null;
+  if (module === 'scheduling') {
+    return 'Modul Scheduling · hanya jadwal yang ditugaskan ke akun ini (bukan kalender resource keseluruhan)';
+  }
+  if (module === 'event_operations') {
+    return 'Modul Event Operations · hanya event yang ditugaskan (progres tugas, checklist, catatan, kendala)';
+  }
+  return null;
+}
+
+/** Daftar label menu sidebar yang tampil untuk kombinasi hak akses, role, dan cakupan data. */
+export function sidebarMenuLabelsForPermissions(
+  permissions: ReadonlySet<string>,
+  role?: string,
+  dataScope?: DataScope,
+): string[] {
+  return navigationForRole(role, dataScope)
+    .flatMap((group) => group.items)
+    .filter((item) => permissions.has(`${item.module}:V`))
+    .map((item) => item.label);
 }
 
 export function isActivePath(pathname: string, href: string): boolean {
@@ -148,10 +223,93 @@ export function isActivePath(pathname: string, href: string): boolean {
 }
 
 /** Menu (beserta kelompoknya) yang memuat `pathname`. */
-export function findNavEntry(pathname: string): { group: NavGroup; item: NavItem } | null {
-  for (const group of NAVIGATION) {
+export function findNavEntry(
+  pathname: string,
+  role?: string,
+  dataScope?: DataScope,
+): { group: NavGroup; item: NavItem } | null {
+  for (const group of navigationForRole(role, dataScope)) {
     const item = group.items.find((entry) => entry.href && isActivePath(pathname, entry.href));
     if (item) return { group, item };
   }
   return null;
+}
+
+export interface MobileTabSpec {
+  label: string;
+  module: ModuleKey;
+  href: Route;
+  icon: LucideIcon;
+}
+
+const MOBILE_ROLE_TABS: Record<string, MobileTabSpec[]> = {
+  owner: [
+    { label: 'Beranda', module: 'dashboard', href: '/dashboard', icon: HouseIcon },
+    { label: 'Booking', module: 'booking', href: '/bookings', icon: CalendarCheckIcon },
+    { label: 'Scheduling', module: 'scheduling', href: '/scheduling', icon: CalendarDaysIcon },
+    { label: 'Payment', module: 'payment_tracking', href: '/payments', icon: WalletIcon },
+  ],
+  admin_client_vendor: [
+    { label: 'Beranda', module: 'dashboard', href: '/dashboard', icon: HouseIcon },
+    { label: 'Inquiry', module: 'inquiry', href: '/inquiries', icon: InboxIcon },
+    { label: 'Booking', module: 'booking', href: '/bookings', icon: CalendarCheckIcon },
+    { label: 'Invoice', module: 'invoice', href: '/invoices', icon: FileTextIcon },
+  ],
+  admin_talent_sound: [
+    { label: 'Beranda', module: 'dashboard', href: '/dashboard', icon: HouseIcon },
+    { label: 'Scheduling', module: 'scheduling', href: '/scheduling', icon: CalendarDaysIcon },
+    { label: 'Event', module: 'event_operations', href: '/events', icon: ClipboardListIcon },
+    { label: 'Booking', module: 'booking', href: '/bookings', icon: CalendarCheckIcon },
+  ],
+  admin_marketing: [
+    { label: 'Beranda', module: 'dashboard', href: '/dashboard', icon: HouseIcon },
+    { label: 'Packages', module: 'packages', href: '/packages', icon: PackageIcon },
+    { label: 'Marketing', module: 'marketing', href: '/marketing', icon: MegaphoneIcon },
+  ],
+  operator: [
+    { label: 'Beranda', module: 'dashboard', href: '/dashboard', icon: HouseIcon },
+    { label: 'Jadwal Saya', module: 'scheduling', href: '/scheduling', icon: CalendarClockIcon },
+    { label: 'Event Saya', module: 'event_operations', href: '/events', icon: ClipboardCheckIcon },
+  ],
+};
+
+/** Tab utama bottom navigation mobile per role/scope (Figma "Mobile/Bottom nav"). */
+export function mobileTabsForRole(role: string, dataScope?: DataScope): MobileTabSpec[] {
+  if (dataScope === 'own_assignments') return MOBILE_ROLE_TABS.operator ?? [];
+  return MOBILE_ROLE_TABS[role] ?? MOBILE_ROLE_TABS.owner ?? [];
+}
+
+const EXTRA_ROUTES: { prefix: Route; label: string }[] = [
+  { prefix: '/notifications', label: 'Notifikasi' },
+  { prefix: '/akun', label: 'Akun Saya' },
+  { prefix: '/down-payments', label: 'Verifikasi DP' },
+  { prefix: '/issues', label: 'Kendala Operasional' },
+];
+
+/** Judul app bar dan informasi rute induk untuk tombol kembali di mobile detail. */
+export function findRouteMeta(
+  pathname: string,
+  role?: string,
+  dataScope?: DataScope,
+): {
+  title: string;
+  parentHref: Route | null;
+} {
+  const nav = findNavEntry(pathname, role, dataScope);
+  if (nav?.item.href) {
+    const isDetail = pathname !== nav.item.href && pathname.startsWith(`${nav.item.href}/`);
+    return {
+      title: nav.item.label,
+      parentHref: isDetail ? nav.item.href : null,
+    };
+  }
+  const extra = EXTRA_ROUTES.find((entry) => isActivePath(pathname, entry.prefix));
+  if (extra) {
+    const isDetail = pathname !== extra.prefix && pathname.startsWith(`${extra.prefix}/`);
+    return {
+      title: extra.label,
+      parentHref: isDetail ? extra.prefix : null,
+    };
+  }
+  return { title: 'Arikent ERP', parentHref: null };
 }

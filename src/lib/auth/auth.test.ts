@@ -1,17 +1,29 @@
 import { describe, expect, it } from 'vitest';
 
 import { authMode } from './mode';
-import { can } from './permissions';
+import { can, hasCapability } from './permissions';
 import { loginPath, safeNextPath } from './redirect';
 import { apiSessionSource, devSessionSource, toSession } from './session';
 
-describe('can', () => {
-  const permissions = new Set(['booking:V', 'booking:C', 'invoice:A']);
+describe('can dan hasCapability', () => {
+  const permissions = new Set([
+    'booking:V',
+    'booking:C',
+    'booking:convert',
+    'invoice:A',
+    'packages:view_price',
+  ]);
 
   it('mensyaratkan hak tindakan dan View pada modulnya', () => {
     expect(can(permissions, 'booking', 'C')).toBe(true);
     expect(can(permissions, 'booking', 'D')).toBe(false);
     expect(can(permissions, 'invoice', 'A')).toBe(false);
+  });
+
+  it('mensyaratkan kapabilitas dan View pada modulnya', () => {
+    expect(hasCapability(permissions, 'booking:convert')).toBe(true);
+    expect(hasCapability(permissions, 'booking:view_price')).toBe(false);
+    expect(hasCapability(permissions, 'packages:view_price')).toBe(false);
   });
 });
 
@@ -61,7 +73,14 @@ describe('sumber sesi', () => {
     };
 
     expect(toSession(me)).toEqual({
-      user: { id: '1', username: 'u', fullName: 'U', role: 'admin_talent_sound' },
+      user: {
+        id: '1',
+        username: 'u',
+        fullName: 'U',
+        role: 'admin_talent_sound',
+        isSuperAdmin: false,
+        dataScope: 'all',
+      },
       mustChangePassword: false,
       permissions: new Set(['booking:V']),
     });

@@ -12,8 +12,10 @@ export interface Resource {
   isActive: boolean;
   category?: string | null;
   roleLabel?: string | null;
+  phone?: string | null;
   code?: string;
   condition?: AssetCondition;
+  notes?: string | null;
 }
 
 export interface ResourceFilter {
@@ -44,6 +46,13 @@ export interface ResourceConfig {
 const name: FieldSpec = { name: 'name', label: 'Nama', kind: 'text', required: true, max: 120 };
 const category: FieldSpec = { name: 'category', label: 'Kategori', kind: 'text', max: 80 };
 const roleLabel: FieldSpec = { name: 'roleLabel', label: 'Peran', kind: 'text', max: 80 };
+const phone: FieldSpec = { name: 'phone', label: 'Nomor kontak / WA', kind: 'tel', max: 32 };
+const notes: FieldSpec = {
+  name: 'notes',
+  label: 'Komposisi & catatan teknis',
+  kind: 'textarea',
+  max: 1000,
+};
 const condition: FieldSpec = {
   name: 'condition',
   label: 'Kondisi',
@@ -83,20 +92,28 @@ export const RESOURCES: Record<ResourceType, ResourceConfig> = {
     type: 'talent',
     label: 'Talent',
     module: 'talent_crew',
-    createFields: [name, category],
-    editFields: [name, category],
+    createFields: [name, category, phone],
+    editFields: [name, category, phone],
     list: (query, signal) => unwrap(api.GET('/api/v1/talents', { params: { query }, signal })),
     create: (values) =>
       unwrap(
         api.POST('/api/v1/talents', {
-          body: { name: values.text('name'), category: values.optional('category') },
+          body: {
+            name: values.text('name'),
+            category: values.optional('category'),
+            phone: values.optional('phone'),
+          },
         }),
       ),
     update: (value, values) =>
       unwrap(
         api.PATCH('/api/v1/talents/{id}', {
           ...id(value),
-          body: { name: values.text('name'), category: values.optional('category') },
+          body: {
+            name: values.text('name'),
+            category: values.optional('category'),
+            phone: values.optional('phone'),
+          },
         }),
       ),
     setActive: (value, active) =>
@@ -111,20 +128,28 @@ export const RESOURCES: Record<ResourceType, ResourceConfig> = {
     type: 'crew',
     label: 'Crew',
     module: 'talent_crew',
-    createFields: [name, roleLabel],
-    editFields: [name, roleLabel],
+    createFields: [name, roleLabel, phone],
+    editFields: [name, roleLabel, phone],
     list: (query, signal) => unwrap(api.GET('/api/v1/crews', { params: { query }, signal })),
     create: (values) =>
       unwrap(
         api.POST('/api/v1/crews', {
-          body: { name: values.text('name'), roleLabel: values.optional('roleLabel') },
+          body: {
+            name: values.text('name'),
+            roleLabel: values.optional('roleLabel'),
+            phone: values.optional('phone'),
+          },
         }),
       ),
     update: (value, values) =>
       unwrap(
         api.PATCH('/api/v1/crews/{id}', {
           ...id(value),
-          body: { name: values.text('name'), roleLabel: values.optional('roleLabel') },
+          body: {
+            name: values.text('name'),
+            roleLabel: values.optional('roleLabel'),
+            phone: values.optional('phone'),
+          },
         }),
       ),
     setActive: (value, active) =>
@@ -151,8 +176,9 @@ export const RESOURCES: Record<ResourceType, ResourceConfig> = {
       name,
       category,
       condition,
+      notes,
     ],
-    editFields: [name, category, condition],
+    editFields: [name, category, condition, notes],
     list: (query, signal) => unwrap(api.GET('/api/v1/assets', { params: { query }, signal })),
     create: (values) =>
       unwrap(
@@ -162,6 +188,7 @@ export const RESOURCES: Record<ResourceType, ResourceConfig> = {
             name: values.text('name'),
             category: values.optional('category'),
             condition: values.text('condition') as AssetCondition,
+            notes: values.optional('notes'),
           },
         }),
       ),
@@ -173,6 +200,7 @@ export const RESOURCES: Record<ResourceType, ResourceConfig> = {
             name: values.text('name'),
             category: values.optional('category'),
             condition: values.text('condition') as AssetCondition,
+            notes: values.optional('notes'),
           },
         }),
       ),

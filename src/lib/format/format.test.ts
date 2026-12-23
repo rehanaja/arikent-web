@@ -67,7 +67,13 @@ describe('formatDate dan formatDateTime', () => {
 describe('formatDayMonth dan formatClock', () => {
   it('memakai zona Asia/Jakarta', () => {
     expect(formatDayMonth('2026-07-18T08:00:00.000Z')).toBe('18 Jul');
+    expect(formatDayMonth('2026-12-21')).toBe('21 Des');
+    expect(formatDayMonth(null)).toBe('—');
     expect(formatClock('2026-07-18T08:00:00.000Z')).toBe('15.00');
     expect(formatClock(null)).toBe('—');
+  });
+
+  it.each(['2026-02-30', '21/12/2026', '2026-12-21T08:00'])('menolak %s', (value) => {
+    expect(() => formatDayMonth(value)).toThrow(TypeError);
   });
 });

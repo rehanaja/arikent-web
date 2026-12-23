@@ -49,6 +49,8 @@ export const convertInquiry = (inquiryId: string, body: ApiSchema<'ConvertInquir
   );
 export const cancelBooking = (id: string, body: ApiSchema<'CancelBookingDto'>) =>
   unwrap(api.POST('/api/v1/bookings/{id}/cancel', { params: { path: { id } }, body }));
+export const reassignBooking = (id: string, body: ApiSchema<'ReassignBookingPicDto'>) =>
+  unwrap(api.POST('/api/v1/bookings/{id}/reassign', { params: { path: { id } }, body }));
 export const rescheduleEvent = (
   id: string,
   eventId: string,

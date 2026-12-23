@@ -1,6 +1,6 @@
 'use client';
 
-import { CircleUserRoundIcon } from 'lucide-react';
+import { ChevronDownIcon } from 'lucide-react';
 import Link from 'next/link';
 
 import { Button } from '@/components/ui/button';
@@ -13,19 +13,47 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { useLogout } from '@/features/auth';
+import { can } from '@/lib/auth/permissions';
 import { roleLabel } from '@/lib/auth/roles';
 import { useSession } from '@/lib/auth/session-provider';
 
-/** Menu akun: Akun Saya dan keluar. */
+/** Inisial 2 huruf dari nama lengkap (Figma "Data/Avatar" 3:162). */
+function initialsOf(fullName: string): string {
+  const [first, second] = fullName.trim().split(/\s+/).filter(Boolean);
+  if (!first) return 'AK';
+  if (!second) return first.slice(0, 2).toUpperCase();
+  return `${first.charAt(0)}${second.charAt(0)}`.toUpperCase();
+}
+
+/** Menu akun: avatar inisial, Akun Saya, dan keluar. */
 export function UserMenu() {
-  const { user } = useSession();
+  const { user, permissions } = useSession();
   const logout = useLogout();
+  const initials = initialsOf(user.fullName);
+  const canAccount = can(permissions, 'my_account', 'V');
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon" aria-label="Menu akun">
-          <CircleUserRoundIcon aria-hidden="true" />
+        <Button variant="ghost" aria-label="Menu akun" className="h-11 gap-2 px-1.5 sm:px-2">
+          <span
+            aria-hidden="true"
+            className="flex size-8 shrink-0 items-center justify-center rounded-full bg-secondary text-sm font-medium text-muted-foreground"
+          >
+            {initials}
+          </span>
+          <span className="hidden text-left leading-tight sm:block">
+            <span className="block max-w-32 truncate text-xs font-medium text-foreground">
+              {user.fullName}
+            </span>
+            <span className="block max-w-32 truncate text-[11px] text-muted-foreground">
+              {roleLabel(user.role)}
+            </span>
+          </span>
+          <ChevronDownIcon
+            className="hidden size-4 text-muted-foreground sm:block"
+            aria-hidden="true"
+          />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-48">
@@ -34,9 +62,11 @@ export function UserMenu() {
           <span className="block">{roleLabel(user.role)}</span>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
-        <DropdownMenuItem asChild>
-          <Link href="/akun">Akun Saya</Link>
-        </DropdownMenuItem>
+        {canAccount ? (
+          <DropdownMenuItem asChild>
+            <Link href="/akun">Akun Saya</Link>
+          </DropdownMenuItem>
+        ) : null}
         <DropdownMenuItem
           disabled={logout.isPending}
           onSelect={() => {

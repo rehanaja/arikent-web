@@ -2,6 +2,11 @@
 
 import { useQuery } from '@tanstack/react-query';
 
+import {
+  activityHistoryKeys,
+  ActivityHistorySection,
+} from '@/components/common/activity-history-section';
+import { AttributionBar } from '@/components/common/attribution-bar';
 import { Details } from '@/components/common/details';
 import { ActionButton, FormDialog } from '@/components/common/form/form-dialog';
 import { PageHeader } from '@/components/common/page-header';
@@ -34,7 +39,8 @@ export function DownPaymentDetail({ id }: { id: string }) {
   const canEdit = useCan('payment_tracking', 'E');
   const canApprove = useCan('payment_tracking', 'A');
   const canCancel = useCan('payment_tracking', 'D');
-  const invalidate = [downPaymentKeys.all];
+  const canSeeInquiry = useCan('inquiry', 'V');
+  const invalidate = [downPaymentKeys.all, activityHistoryKeys.all];
 
   return (
     <RequirePermission module="payment_tracking">
@@ -122,14 +128,24 @@ export function DownPaymentDetail({ id }: { id: string }) {
                   </>
                 }
               />
+              <AttributionBar
+                createdBy={data.createdBy}
+                createdAt={data.createdAt}
+                updatedBy={data.updatedBy}
+                updatedAt={data.updatedAt}
+              />
               <Section title="Rincian">
                 <Details
                   items={[
                     [
                       'Inquiry',
-                      <TextLink key="inquiry" href={`/inquiries/${data.inquiry.id}`}>
-                        {data.inquiry.code}
-                      </TextLink>,
+                      canSeeInquiry ? (
+                        <TextLink key="inquiry" href={`/inquiries/${data.inquiry.id}`}>
+                          {data.inquiry.code}
+                        </TextLink>
+                      ) : (
+                        data.inquiry.code
+                      ),
                     ],
                     ['Diterima', formatDate(data.paidOn)],
                     ['Metode', data.paymentMethod?.name],
@@ -152,6 +168,7 @@ export function DownPaymentDetail({ id }: { id: string }) {
                   ))}
                 </ol>
               </Section>
+              <ActivityHistorySection objectType="transaction" objectId={data.id} />
             </>
           );
         }}

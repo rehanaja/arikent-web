@@ -81,8 +81,18 @@ function AddHold({ type }: { type: ResourceType }) {
 }
 
 export function HoldSection() {
-  const canCreate = useCan('scheduling', 'C');
+  const canCreateSchedule = useCan('scheduling', 'C');
+  const canSeeInquiries = useCan('inquiry', 'V');
+  const canCreate = canCreateSchedule && canSeeInquiries;
   const canRelease = useCan('scheduling', 'D');
+  const canSeeTalentCrew = useCan('talent_crew', 'V');
+  const canSeeAssets = useCan('sound_assets', 'V');
+  const canSeeOperators = useCan('operators', 'V');
+  const allowedResourceTypes = (Object.keys(RESOURCE_LABELS) as ResourceType[]).filter((type) => {
+    if (type === 'talent' || type === 'crew') return canSeeTalentCrew;
+    if (type === 'asset') return canSeeAssets;
+    return canSeeOperators;
+  });
   const value = useFilterParams().get('hold');
   const status = STATUSES.find((item) => item === value);
   const list = useQuery(holdListQuery({ page: 1, limit: 100, ...(status ? { status } : {}) }));
@@ -92,11 +102,7 @@ export function HoldSection() {
       title="Hold jadwal"
       description="Penanda sementara untuk inquiry. Bertumpuk hanya menjadi peringatan."
       actions={
-        canCreate
-          ? (Object.keys(RESOURCE_LABELS) as ResourceType[]).map((type) => (
-              <AddHold key={type} type={type} />
-            ))
-          : null
+        canCreate ? allowedResourceTypes.map((type) => <AddHold key={type} type={type} />) : null
       }
     >
       <FilterBar>

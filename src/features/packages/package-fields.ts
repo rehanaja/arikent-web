@@ -3,21 +3,22 @@
 import { useQuery } from '@tanstack/react-query';
 
 import type { FieldSpec, FormValues } from '@/components/common/form/fields';
-import { dpPoliciesQuery, settlementPoliciesQuery } from '@/features/policies';
 import { useCan } from '@/lib/auth';
 
+import { packagePoliciesQuery } from './api';
 import { parseComposition } from './composition';
 
-const active = (items: { id: string; name: string; archivedAt: string | null }[] | undefined) =>
+const toOptions = (items: { id: string; name: string; archivedAt: string | null }[] | undefined) =>
   (items ?? [])
     .filter((item) => !item.archivedAt)
     .map((item) => ({ value: item.id, label: item.name }));
 
-/** Field satu versi paket. Kosong bila pemakai tidak boleh melihat kebijakan. */
+/** Field satu versi paket (terbuka untuk Owner & Admin Marketing yang berhak menyusun draft/usulan). */
 export function useVersionFields(): FieldSpec[] | null {
-  const allowed = useCan('settings', 'V');
-  const dp = useQuery({ ...dpPoliciesQuery, enabled: allowed });
-  const settlement = useQuery({ ...settlementPoliciesQuery, enabled: allowed });
+  const canCreate = useCan('packages', 'C');
+  const canEdit = useCan('packages', 'E');
+  const allowed = canCreate || canEdit;
+  const policies = useQuery({ ...packagePoliciesQuery, enabled: allowed });
   if (!allowed) return null;
   return [
     { name: 'publicPrice', label: 'Harga jual (rupiah)', kind: 'money', required: true },
@@ -33,14 +34,14 @@ export function useVersionFields(): FieldSpec[] | null {
       label: 'Kebijakan DP',
       kind: 'select',
       required: true,
-      options: active(dp.data),
+      options: toOptions(policies.data?.dpPolicies),
     },
     {
       name: 'settlementPolicyId',
       label: 'Kebijakan pelunasan',
       kind: 'select',
       required: true,
-      options: active(settlement.data),
+      options: toOptions(policies.data?.settlementPolicies),
     },
   ];
 }
@@ -52,3 +53,12 @@ export const versionBody = (values: FormValues, previous?: object) => ({
   dpPolicyId: values.text('dpPolicyId'),
   settlementPolicyId: values.text('settlementPolicyId'),
 });
+
+export const formatHighlights = (items: readonly string[] | undefined): string =>
+  (items ?? []).join('\n');
+
+export const parseHighlights = (raw: string): string[] =>
+  raw
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean);

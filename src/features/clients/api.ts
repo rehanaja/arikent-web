@@ -5,12 +5,15 @@ import { api, type ApiSchema, PAGINATION, unwrap } from '@/lib/api';
 import { createQueryKeys } from '@/lib/query';
 
 export type Client = ApiSchema<'ClientDto'>;
+export const CLIENT_TYPES = ['Perorangan', 'Organisasi'] as const;
+export type ClientType = (typeof CLIENT_TYPES)[number];
 export const clientKeys = createQueryKeys('clients');
 
 export interface ClientFilter {
   page: number;
   limit: number;
   search?: string;
+  clientType?: ClientType;
   archived?: boolean;
 }
 

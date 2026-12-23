@@ -35,6 +35,8 @@ describe('matcher proxy', () => {
     '/ui-demo',
     '/api/v1/auth/me',
     '/_next/static/a.js',
+    '/arikent-logo.jpg',
+    '/favicon.ico',
   ])('melewatkan %s', (path) => {
     expect(matcher.test(path)).toBe(false);
   });

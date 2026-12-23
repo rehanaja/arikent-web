@@ -17,6 +17,10 @@ export const metadata: Metadata = {
     template: '%s | Arikent ERP',
   },
   description: 'Sistem ERP Arikent',
+  icons: {
+    icon: '/arikent-logo.jpg',
+    apple: '/arikent-logo.jpg',
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {

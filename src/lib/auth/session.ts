@@ -1,6 +1,6 @@
 import { api, type ApiSchema, unwrap } from '@/lib/api';
 
-import { ACTIONS, MODULE_KEYS, type Permission } from './permissions';
+import { ACTIONS, CAPABILITIES, type DataScope, MODULE_KEYS, type Permission } from './permissions';
 
 export interface Session {
   user: {
@@ -9,6 +9,10 @@ export interface Session {
     fullName: string;
     /** Kunci role, mis. `owner`. Untuk ditampilkan; hak diperiksa lewat `can()`. */
     role: string;
+    /** Role Super Admin (Owner): memiliki semua hak secara otomatis. */
+    isSuperAdmin: boolean;
+    /** Cakupan data role: `all` atau `own_assignments` (mis. Operator). */
+    dataScope: DataScope;
   };
   mustChangePassword: boolean;
   permissions: ReadonlySet<string>;
@@ -22,9 +26,10 @@ export interface SessionSource {
 }
 
 export function toSession(me: ApiSchema<'MeDto'>): Session {
-  const { id, username, fullName, role, mustChangePassword, permissions } = me;
+  const { id, username, fullName, role, isSuperAdmin, dataScope, mustChangePassword, permissions } =
+    me;
   return {
-    user: { id, username, fullName, role },
+    user: { id, username, fullName, role, isSuperAdmin, dataScope },
     mustChangePassword,
     permissions: new Set(permissions),
   };
@@ -35,11 +40,19 @@ export const apiSessionSource: SessionSource = {
 };
 
 const DEV_SESSION: Session = {
-  user: { id: 'dev', username: 'dev', fullName: 'Pengembang (mode dev)', role: 'owner' },
+  user: {
+    id: 'dev',
+    username: 'dev',
+    fullName: 'Pengembang (mode dev)',
+    role: 'owner',
+    isSuperAdmin: true,
+    dataScope: 'all',
+  },
   mustChangePassword: false,
-  permissions: new Set(
-    MODULE_KEYS.flatMap((module) => ACTIONS.map((action): Permission => `${module}:${action}`)),
-  ),
+  permissions: new Set([
+    ...MODULE_KEYS.flatMap((module) => ACTIONS.map((action): Permission => `${module}:${action}`)),
+    ...CAPABILITIES,
+  ]),
 };
 
 export const devSessionSource: SessionSource = {

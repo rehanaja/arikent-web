@@ -67,6 +67,11 @@ const dayMonth = new Intl.DateTimeFormat('id-ID', {
   month: 'short',
   timeZone: DISPLAY_TIME_ZONE,
 });
+const calendarDayMonth = new Intl.DateTimeFormat('id-ID', {
+  day: 'numeric',
+  month: 'short',
+  timeZone: 'UTC',
+});
 const clock = new Intl.DateTimeFormat('id-ID', {
   hour: '2-digit',
   minute: '2-digit',
@@ -74,9 +79,16 @@ const clock = new Intl.DateTimeFormat('id-ID', {
   timeZone: DISPLAY_TIME_ZONE,
 });
 
-/** Tanggal tanpa tahun untuk daftar ringkas, mis. `'2026-07-18T08:00:00.000Z'` → `18 Jul`. */
+/** Tanggal tanpa tahun untuk daftar ringkas, mis. `'2026-07-18T08:00:00.000Z'` atau `'2026-07-18'` → `18 Jul`. */
 export function formatDayMonth(value: string | null | undefined): string {
   if (value === null || value === undefined || value === '') return EMPTY_VALUE;
+  if (DATE_ONLY.test(value)) {
+    const date = parse(value, DATE_ONLY);
+    if (date.toISOString().slice(0, 10) !== value) {
+      throw new TypeError(`Tanggal bukan ISO 8601 yang valid: "${value}"`);
+    }
+    return calendarDayMonth.format(date);
+  }
   return dayMonth.format(parse(value, DATE_TIME));
 }
 

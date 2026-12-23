@@ -10,10 +10,12 @@ import {
   BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
 import { findNavEntry } from '@/config/navigation';
+import { useSession } from '@/lib/auth/session-provider';
 
 /** Kelompok › Modul, sesuai Figma. Halaman detail menambah segmennya sendiri nanti. */
 export function AppBreadcrumbs() {
-  const entry = findNavEntry(usePathname());
+  const { user } = useSession();
+  const entry = findNavEntry(usePathname(), user.role, user.dataScope);
   if (!entry) return null;
 
   return (

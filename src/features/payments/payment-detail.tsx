@@ -2,6 +2,11 @@
 
 import { useQuery } from '@tanstack/react-query';
 
+import {
+  activityHistoryKeys,
+  ActivityHistorySection,
+} from '@/components/common/activity-history-section';
+import { AttributionBar } from '@/components/common/attribution-bar';
 import { Details } from '@/components/common/details';
 import { ActionButton, FormDialog } from '@/components/common/form/form-dialog';
 import { PageHeader } from '@/components/common/page-header';
@@ -31,7 +36,7 @@ const REASON = {
   required: true,
   max: 300,
 } as const;
-const invalidate = [paymentKeys.all, ['invoices']];
+const invalidate = [paymentKeys.all, ['invoices'], activityHistoryKeys.all];
 
 export function PaymentDetail({ id }: { id: string }) {
   const detail = useQuery(paymentQuery(id));
@@ -39,6 +44,8 @@ export function PaymentDetail({ id }: { id: string }) {
   const canEdit = useCan('payment_tracking', 'E');
   const canApprove = useCan('payment_tracking', 'A');
   const canCancel = useCan('payment_tracking', 'D');
+  const canSeeInvoice = useCan('invoice', 'V');
+  const canSeeBooking = useCan('booking', 'V');
 
   return (
     <RequirePermission module="payment_tracking">
@@ -135,6 +142,12 @@ export function PaymentDetail({ id }: { id: string }) {
                   </>
                 }
               />
+              <AttributionBar
+                createdBy={data.createdBy}
+                createdAt={data.createdAt}
+                updatedBy={data.updatedBy}
+                updatedAt={data.updatedAt}
+              />
               <Section title="Rincian">
                 <Details
                   items={[
@@ -144,17 +157,25 @@ export function PaymentDetail({ id }: { id: string }) {
                     [
                       'Invoice',
                       data.invoice ? (
-                        <TextLink key="invoice" href={`/invoices/${data.invoice.id}`}>
-                          {data.invoice.code}
-                        </TextLink>
+                        canSeeInvoice ? (
+                          <TextLink key="invoice" href={`/invoices/${data.invoice.id}`}>
+                            {data.invoice.code}
+                          </TextLink>
+                        ) : (
+                          data.invoice.code
+                        )
                       ) : null,
                     ],
                     [
                       'Booking',
                       data.booking ? (
-                        <TextLink key="booking" href={`/bookings/${data.booking.id}`}>
-                          {data.booking.code}
-                        </TextLink>
+                        canSeeBooking ? (
+                          <TextLink key="booking" href={`/bookings/${data.booking.id}`}>
+                            {data.booking.code}
+                          </TextLink>
+                        ) : (
+                          data.booking.code
+                        )
                       ) : null,
                     ],
                     ['Catatan', data.note],
@@ -176,6 +197,7 @@ export function PaymentDetail({ id }: { id: string }) {
                   ))}
                 </ol>
               </Section>
+              <ActivityHistorySection objectType="transaction" objectId={data.id} />
             </>
           );
         }}

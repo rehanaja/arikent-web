@@ -20,7 +20,10 @@ export function Section({
   return (
     <section
       aria-labelledby={id}
-      className={cn('flex min-w-0 flex-col gap-3 rounded-xl glass-panel p-4 md:p-6', className)}
+      className={cn(
+        'flex min-w-0 flex-col gap-3 rounded-2xl glass-panel p-4 lg:rounded-xl lg:p-6',
+        className,
+      )}
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="flex flex-col gap-1">

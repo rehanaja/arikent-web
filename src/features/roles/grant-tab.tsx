@@ -5,8 +5,8 @@ import { InfoIcon } from 'lucide-react';
 import { useId, useState } from 'react';
 import { toast } from 'sonner';
 
-import { zonedIso } from '@/components/common/form/fields';
 import { ChoiceRow } from '@/components/common/choice-row';
+import { zonedIso } from '@/components/common/form/fields';
 import { QueryState } from '@/components/common/query-state';
 import { Section } from '@/components/common/section';
 import { Button } from '@/components/ui/button';
@@ -14,7 +14,13 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { moduleLabel } from '@/config/navigation';
 import { useCan } from '@/lib/auth';
 import { ACTION_LABELS, ACTION_ORDER, actionCodes } from '@/lib/auth/labels';
-import { type Action, ADMIN_MODULES, MODULE_KEYS, type ModuleKey } from '@/lib/auth/permissions';
+import {
+  type Action,
+  ADMIN_MODULES,
+  MODULE_KEYS,
+  MODULE_SUPPORTED_ACTIONS,
+  type ModuleKey,
+} from '@/lib/auth/permissions';
 import { roleLabel } from '@/lib/auth/roles';
 
 import { createGrant, type GrantModule, userKeys, userListQuery } from '../users/api';
@@ -40,8 +46,8 @@ export function GrantTab() {
   const [until, setUntil] = useState('');
 
   const save = useMutation({
-    mutationFn: async () => {
-      for (const action of chosen) {
+    mutationFn: async (actionsToGrant: readonly Action[]) => {
+      for (const action of actionsToGrant) {
         await createGrant(userId, {
           module: module as GrantModule,
           action,
@@ -71,12 +77,20 @@ export function GrantTab() {
         const candidates = data.items.filter((user) => user.role !== 'owner');
         const selected = candidates.find((user) => user.id === userId);
         const role = roles.data?.find((item) => item.key === selected?.role);
-        const base = role ? roleActions(role, module) : [];
-        const after = ACTION_ORDER.filter(
-          (action) =>
-            base.includes(action) || (chosen.size > 0 && (action === 'V' || chosen.has(action))),
+        const roleCtx = role ? { role: role.key, dataScope: role.dataScope } : undefined;
+        const supportedActions = ACTION_ORDER.filter((action) =>
+          MODULE_SUPPORTED_ACTIONS[module].includes(action),
         );
-        const blocked = ACTION_ORDER.filter((action) => !after.includes(action));
+        const base = role ? roleActions(role, module) : [];
+        const hasNonReadChosen = [...chosen].some((action) => action !== 'V');
+        const actionsToGrant = supportedActions.filter(
+          (action) =>
+            !base.includes(action) && (chosen.has(action) || (action === 'V' && hasNonReadChosen)),
+        );
+        const after = supportedActions.filter(
+          (action) => base.includes(action) || actionsToGrant.includes(action),
+        );
+        const blocked = supportedActions.filter((action) => !after.includes(action));
 
         return (
           <div className="flex flex-col gap-4">
@@ -90,7 +104,7 @@ export function GrantTab() {
                   className="flex flex-col gap-4"
                   onSubmit={(event) => {
                     event.preventDefault();
-                    save.mutate();
+                    if (actionsToGrant.length > 0) save.mutate(actionsToGrant);
                   }}
                 >
                   <div className="flex flex-col gap-1.5">
@@ -102,6 +116,7 @@ export function GrantTab() {
                       value={userId}
                       onChange={(event) => {
                         setUserId(event.target.value);
+                        setChosen(new Set());
                       }}
                       className={FIELD}
                     >
@@ -128,22 +143,22 @@ export function GrantTab() {
                     >
                       {MODULES.map((key) => (
                         <option key={key} value={key}>
-                          {moduleLabel(key)}
+                          {moduleLabel(key, roleCtx)}
                         </option>
                       ))}
                     </select>
                   </div>
                   <fieldset className="flex flex-col gap-1">
                     <legend className="text-sm text-muted-foreground">Tindakan</legend>
-                    {ACTION_ORDER.map((action) => {
+                    {supportedActions.map((action) => {
                       const owned = base.includes(action);
-                      const forced = action === 'V';
-                      const checked = owned || chosen.has(action) || (forced && chosen.size > 0);
+                      const impliedRead = action === 'V' && hasNonReadChosen;
+                      const checked = owned || chosen.has(action) || impliedRead;
                       return (
                         <ChoiceRow key={action}>
                           <Checkbox
                             checked={checked}
-                            disabled={owned || forced}
+                            disabled={owned || impliedRead}
                             onCheckedChange={(value) => {
                               const next = new Set(chosen);
                               if (value === true) next.add(action);
@@ -156,7 +171,8 @@ export function GrantTab() {
                       );
                     })}
                     <p className="text-xs text-muted-foreground">
-                      Read menjadi prasyarat tindakan lain dan ikut diberikan otomatis.
+                      Read dapat diberikan sendiri, atau otomatis ikut disertakan bila memilih
+                      tindakan lain pada modul yang belum dimiliki.
                     </p>
                   </fieldset>
                   <div className="flex flex-col gap-1.5">
@@ -187,11 +203,7 @@ export function GrantTab() {
                     </Button>
                     <Button
                       type="submit"
-                      disabled={
-                        !selected ||
-                        [...chosen].filter((a) => a !== 'V' && !base.includes(a)).length === 0 ||
-                        save.isPending
-                      }
+                      disabled={!selected || actionsToGrant.length === 0 || save.isPending}
                     >
                       Simpan grant
                     </Button>
@@ -204,13 +216,13 @@ export function GrantTab() {
                     <div>
                       <dt className="text-muted-foreground">Sebelum</dt>
                       <dd>
-                        {moduleLabel(module)}: {joinActions(base)}
+                        {moduleLabel(module, roleCtx)}: {joinActions(base)}
                       </dd>
                     </div>
                     <div>
                       <dt className="text-muted-foreground">Sesudah</dt>
                       <dd>
-                        {moduleLabel(module)}: {joinActions(after)}
+                        {moduleLabel(module, roleCtx)}: {joinActions(after)}
                       </dd>
                     </div>
                     <div>
@@ -229,7 +241,8 @@ export function GrantTab() {
                 )}
                 <p className="flex items-start gap-2 rounded-lg bg-info p-3 text-sm text-info-foreground">
                   <InfoIcon aria-hidden className="mt-0.5 size-4 shrink-0" />
-                  Menu tidak bertambah; berlaku pada permintaan berikutnya.
+                  Berlaku pada permintaan berikutnya; pemberian hak Read pada modul baru juga
+                  menampilkan menunya sesuai cakupan role.
                 </p>
               </Section>
             </div>

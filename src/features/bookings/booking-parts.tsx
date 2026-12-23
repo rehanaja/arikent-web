@@ -25,4 +25,11 @@ export const SCHEDULE_FIELDS: FieldSpec[] = [
   { name: 'endsAt', label: 'Selesai', kind: 'datetime', required: true },
   TIMEZONE_FIELD,
   { name: 'location', label: 'Lokasi', kind: 'text', max: 200 },
+  {
+    name: 'locationMapUrl',
+    label: 'Tautan Google Maps (opsional)',
+    description: 'Tempel tautan Share Location dari Google Maps (https://maps.app.goo.gl/...)',
+    kind: 'text',
+    max: 500,
+  },
 ];

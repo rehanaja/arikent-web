@@ -31,6 +31,12 @@ export const campaignListQuery = (params: Page) =>
     queryFn: ({ signal }) =>
       unwrap(api.GET('/api/v1/campaigns', { params: { query: params }, signal })),
   });
+export const campaignQuery = (id: string) =>
+  queryOptions({
+    queryKey: [...marketingKeys.detail(id), 'campaign'],
+    queryFn: ({ signal }) =>
+      unwrap(api.GET('/api/v1/campaigns/{id}', { params: { path: { id } }, signal })),
+  });
 export const activityListQuery = (params: Page) =>
   queryOptions({
     queryKey: marketingKeys.list({ kind: 'activities', ...params }),

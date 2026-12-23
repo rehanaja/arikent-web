@@ -2,6 +2,11 @@
 
 import { useQuery } from '@tanstack/react-query';
 
+import {
+  activityHistoryKeys,
+  ActivityHistorySection,
+} from '@/components/common/activity-history-section';
+import { AttributionBar } from '@/components/common/attribution-bar';
 import { Details } from '@/components/common/details';
 import { zonedLocal } from '@/components/common/form/fields';
 import { ActionButton, FormDialog } from '@/components/common/form/form-dialog';
@@ -25,7 +30,7 @@ import {
 } from './api';
 import { UsageStatusBadge } from './usage-parts';
 
-const invalidate = [usageKeys.all];
+const invalidate = [usageKeys.all, activityHistoryKeys.all];
 
 function Step({ label, run }: { label: string; run: () => Promise<unknown> }) {
   return (
@@ -105,6 +110,12 @@ export function VendorUsageDetail({ id }: { id: string }) {
               description={data.eventTitle}
               actions={<Actions data={data} />}
             />
+            <AttributionBar
+              createdBy={data.createdBy}
+              createdAt={data.createdAt}
+              updatedBy={data.updatedBy}
+              updatedAt={data.updatedAt}
+            />
             <Section title="Rincian">
               <Details
                 items={[
@@ -128,6 +139,7 @@ export function VendorUsageDetail({ id }: { id: string }) {
                 ]}
               />
             </Section>
+            <ActivityHistorySection objectType="vendor_usage" objectId={data.id} />
           </>
         )}
       </QueryState>

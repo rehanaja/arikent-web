@@ -36,7 +36,9 @@ function RowActions({ config, row }: { config: ResourceConfig; row: Resource }) 
             name: row.name,
             category: row.category ?? '',
             roleLabel: row.roleLabel ?? '',
+            phone: row.phone ?? '',
             condition: row.condition ?? '',
+            notes: row.notes ?? '',
           }}
           submitLabel="Simpan"
           invalidate={invalidate}
@@ -59,11 +61,47 @@ function RowActions({ config, row }: { config: ResourceConfig; row: Resource }) 
 
 const column = createDataColumns<Resource>();
 
-function detail(config: ResourceConfig, row: Resource): string {
+function middleColumns(config: ResourceConfig) {
   if (config.type === 'asset') {
-    return [row.code, row.category, row.condition].filter(Boolean).join(' · ');
+    return [
+      column.accessor('code', { header: 'Kode', cell: (info) => info.getValue() ?? '—' }),
+      column.accessor('name', { header: 'Nama' }),
+      column.display({
+        id: 'detail',
+        header: 'Keterangan',
+        cell: (info) =>
+          [info.row.original.category, info.row.original.condition].filter(Boolean).join(' · ') ||
+          '—',
+      }),
+      column.accessor('notes', {
+        header: 'Catatan teknis',
+        cell: (info) => info.getValue() ?? '—',
+      }),
+    ];
   }
-  return row.category ?? row.roleLabel ?? '—';
+  if (config.type === 'operator') {
+    return [
+      column.accessor('name', { header: 'Nama' }),
+      column.accessor('phone', {
+        header: 'Kontak',
+        cell: (info) => info.getValue() ?? '—',
+      }),
+    ];
+  }
+  return [
+    column.accessor('name', { header: 'Nama' }),
+    column.display({
+      id: 'detail',
+      header: config.type === 'talent' ? 'Kategori' : 'Peran',
+      cell: (info) =>
+        (config.type === 'talent' ? info.row.original.category : info.row.original.roleLabel) ??
+        '—',
+    }),
+    column.accessor('phone', {
+      header: 'Kontak',
+      cell: (info) => info.getValue() ?? '—',
+    }),
+  ];
 }
 
 function ResourceTable({ config }: { config: ResourceConfig }) {
@@ -73,12 +111,7 @@ function ResourceTable({ config }: { config: ResourceConfig }) {
   const columns = useMemo(
     () =>
       column.columns([
-        column.accessor('name', { header: 'Nama' }),
-        column.display({
-          id: 'detail',
-          header: 'Keterangan',
-          cell: (info) => detail(config, info.row.original),
-        }),
+        ...middleColumns(config),
         column.accessor('isActive', {
           header: 'Status',
           cell: (info) => (
@@ -172,7 +205,15 @@ export function ResourcePage({ type, title }: { type: 'asset' | 'operator'; titl
   const config = RESOURCES[type];
   return (
     <RequirePermission module={config.module}>
-      <PageHeader title={title} actions={<CreateButton config={config} />} />
+      <PageHeader
+        title={title}
+        description={
+          type === 'operator'
+            ? 'Kontak operator mengikuti nomor telepon pada akun pengguna.'
+            : undefined
+        }
+        actions={<CreateButton config={config} />}
+      />
       <Suspense>
         <ResourceTable config={config} />
       </Suspense>

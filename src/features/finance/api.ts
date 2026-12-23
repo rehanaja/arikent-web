@@ -38,6 +38,8 @@ export const transactionListQuery = (params: {
   direction?: 'masuk' | 'keluar';
   kind?: TransactionKind;
   status?: TransactionStatus;
+  categoryId?: string;
+  eventId?: string;
   search?: string;
 }) =>
   queryOptions({
@@ -79,12 +81,30 @@ export const recapQuery = (eventId: string) =>
     queryFn: ({ signal }) =>
       unwrap(api.GET('/api/v1/honor-recap/{eventId}', { params: { path: { eventId } }, signal })),
   });
-export const reportQuery = (params: { from?: string; to?: string }) =>
+export interface ReportFilterParams {
+  from?: string;
+  to?: string;
+  categoryId?: string;
+  bookingId?: string;
+  eventId?: string;
+}
+
+export type FinancialReport = ApiSchema<'FinancialReportDto'>;
+
+export const reportQuery = (params: ReportFilterParams) =>
   queryOptions({
     queryKey: reportKeys.list({ ...params }),
     queryFn: ({ signal }) =>
       unwrap(api.GET('/api/v1/reports/financial', { params: { query: params }, signal })),
   });
+
+export const reportEventsQuery = queryOptions({
+  queryKey: ['events', 'list', 'financial-report-filter'],
+  queryFn: ({ signal }) =>
+    unwrap(
+      api.GET('/api/v1/events', { params: { query: { limit: PAGINATION.maxLimit } }, signal }),
+    ),
+});
 
 export const eventLookup: LookupSource = {
   key: ['events', 'list', 'finance'],
@@ -133,7 +153,10 @@ export const updateCategory = (id: string, body: ApiSchema<'UpdateCategoryDto'>)
   unwrap(api.PATCH('/api/v1/transaction-categories/{id}', { ...path(id), body }));
 
 export const proofUrl = (id: string) => `/api/v1/transactions/${encodeURIComponent(id)}/proof`;
-export const reportExportUrl = (params: { from?: string; to?: string }) => {
-  const query = new URLSearchParams(params).toString();
+export const reportExportUrl = (params: ReportFilterParams) => {
+  const entries = Object.entries(params).filter(
+    (entry): entry is [string, string] => typeof entry[1] === 'string' && entry[1].length > 0,
+  );
+  const query = new URLSearchParams(entries).toString();
   return `/api/v1/reports/financial/export${query ? `?${query}` : ''}`;
 };

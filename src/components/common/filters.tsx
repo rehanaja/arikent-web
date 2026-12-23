@@ -27,7 +27,9 @@ export const toOptions = (values: readonly string[]): Option[] =>
 
 export function FilterBar({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-end">{children}</div>
+    <div className="grid grid-cols-2 items-end gap-2 sm:flex sm:flex-row sm:flex-wrap sm:items-end">
+      {children}
+    </div>
   );
 }
 
@@ -35,7 +37,7 @@ export function SearchFilter({ label, name = 'search' }: { label: string; name?:
   const { get, set } = useFilterParams();
   const id = useId();
   return (
-    <div className="flex min-w-0 flex-col gap-1 sm:w-64">
+    <div className="col-span-2 flex min-w-0 flex-col gap-1 sm:w-64">
       <Label htmlFor={id}>{label}</Label>
       <SearchInput
         id={id}

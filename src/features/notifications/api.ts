@@ -1,12 +1,16 @@
 import { queryOptions } from '@tanstack/react-query';
 
 import { api, type ApiSchema, unwrap } from '@/lib/api';
+import type { paths } from '@/lib/api/schema';
 import { createQueryKeys } from '@/lib/query';
 
 export type Notification = ApiSchema<'NotificationDto'>;
+export type NotificationListParams = NonNullable<
+  paths['/api/v1/notifications']['get']['parameters']['query']
+>;
 export const notificationKeys = createQueryKeys('notifications');
 
-export const notificationListQuery = (params: { page: number; limit: number; unread?: boolean }) =>
+export const notificationListQuery = (params: NotificationListParams) =>
   queryOptions({
     queryKey: notificationKeys.list({ ...params }),
     queryFn: ({ signal }) =>

@@ -3,8 +3,9 @@
 import { Details } from '@/components/common/details';
 import { type FieldSpec, zonedLocal } from '@/components/common/form/fields';
 import { ActionButton, FormDialog } from '@/components/common/form/form-dialog';
+import { NavigateMapsButton } from '@/components/common/navigate-maps-button';
 import { Section } from '@/components/common/section';
-import { useCan, useSession } from '@/lib/auth';
+import { useCan, useIsOwnScope } from '@/lib/auth';
 import { formatDateTime } from '@/lib/format';
 
 import { type EventDetail, eventKeys, updateOperations } from './api';
@@ -16,14 +17,22 @@ const FIELDS: FieldSpec[] = [
   { name: 'technicalNeeds', label: 'Kebutuhan teknis', kind: 'textarea', max: 2000 },
   { name: 'contactName', label: 'Nama kontak di lokasi', kind: 'text', max: 120 },
   { name: 'contactPhone', label: 'Telepon kontak', kind: 'tel', max: 30 },
+  {
+    name: 'locationMapUrl',
+    label: 'Tautan Google Maps (opsional)',
+    description:
+      'Tempel tautan Share Location Google Maps agar Operator langsung diarahkan ke titik lokasi.',
+    kind: 'text',
+    max: 500,
+  },
   { name: 'operatorsNeeded', label: 'Operator dibutuhkan', kind: 'integer' },
   { name: 'talentCrewNeeded', label: 'Talent dan crew dibutuhkan', kind: 'integer' },
   { name: 'teardownDoneAt', label: 'Bongkar dan pulang selesai', kind: 'datetime' },
 ];
 
 export function OperationsSection({ event }: { event: EventDetail }) {
-  const { user } = useSession();
-  const canEdit = useCan('event_operations', 'E') && user.role !== 'operator';
+  const isOwnScope = useIsOwnScope();
+  const canEdit = useCan('event_operations', 'E') && !isOwnScope;
   const ops = event.operations;
   const zone = event.timezone;
 
@@ -46,6 +55,7 @@ export function OperationsSection({ event }: { event: EventDetail }) {
               technicalNeeds: ops.technicalNeeds ?? '',
               contactName: ops.contactName ?? '',
               contactPhone: ops.contactPhone ?? '',
+              locationMapUrl: event.locationMapUrl ?? '',
               operatorsNeeded: ops.operatorsNeeded ?? '',
               talentCrewNeeded: ops.talentCrewNeeded ?? '',
               teardownDoneAt: zonedLocal(ops.teardownDoneAt, zone),
@@ -60,6 +70,7 @@ export function OperationsSection({ event }: { event: EventDetail }) {
                 technicalNeeds: values.optional('technicalNeeds'),
                 contactName: values.optional('contactName'),
                 contactPhone: values.optional('contactPhone'),
+                locationMapUrl: values.optional('locationMapUrl'),
                 operatorsNeeded: values.optionalNumber('operatorsNeeded'),
                 talentCrewNeeded: values.optionalNumber('talentCrewNeeded'),
                 teardownDoneAt: values.dateTime('teardownDoneAt', zone) ?? null,
@@ -77,6 +88,20 @@ export function OperationsSection({ event }: { event: EventDetail }) {
           ['Kebutuhan teknis', ops.technicalNeeds],
           ['Kontak lokasi', ops.contactName],
           ['Telepon', ops.contactPhone],
+          [
+            'Navigasi lokasi',
+            event.locationMapUrl || event.location ? (
+              <NavigateMapsButton
+                key="nav"
+                locationMapUrl={event.locationMapUrl}
+                location={event.location}
+                size="xs"
+                showSourceHint
+              />
+            ) : (
+              'Lokasi belum diisi'
+            ),
+          ],
           ['Operator dibutuhkan', ops.operatorsNeeded],
           ['Talent/crew dibutuhkan', ops.talentCrewNeeded],
           ['Mulai aktual', formatDateTime(ops.actualStartAt)],

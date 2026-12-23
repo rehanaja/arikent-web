@@ -406,6 +406,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/inquiries/handlers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["InquiriesController_handlers_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/inquiries/{id}": {
         parameters: {
             query?: never;
@@ -432,6 +448,22 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["InquiriesController_changeStatus_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inquiries/{id}/reassign": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["InquiriesController_reassign_v1"];
         delete?: never;
         options?: never;
         head?: never;
@@ -582,6 +614,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/packages/policies": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["PackagesController_policies_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/packages/{id}": {
         parameters: {
             query?: never;
@@ -596,6 +644,54 @@ export interface paths {
         options?: never;
         head?: never;
         patch: operations["PackagesController_update_v1"];
+        trace?: never;
+    };
+    "/api/v1/packages/{id}/draft": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["PackagesController_updateDraft_v1"];
+        trace?: never;
+    };
+    "/api/v1/packages/{id}/publish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["PackagesController_publish_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/packages/{id}/deactivate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["PackagesController_deactivate_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/packages/{id}/versions": {
@@ -624,6 +720,214 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["PackagesController_archive_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/package-addons": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AddonsController_list_v1"];
+        put?: never;
+        post: operations["AddonsController_create_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/package-addons/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AddonsController_get_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["AddonsController_update_v1"];
+        trace?: never;
+    };
+    "/api/v1/package-addons/{id}/publish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AddonsController_publish_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/package-addons/{id}/deactivate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AddonsController_deactivate_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/package-addons/{id}/archive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AddonsController_archive_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/package-approvals/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["ApprovalsController_summary_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/package-approvals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["ApprovalsController_list_v1"];
+        put?: never;
+        post: operations["ApprovalsController_submit_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/package-approvals/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["ApprovalsController_get_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/package-approvals/{id}/resubmit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["ApprovalsController_resubmit_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/package-approvals/{id}/withdraw": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["ApprovalsController_withdraw_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/package-approvals/{id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["ApprovalsController_approve_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/package-approvals/{id}/request-revision": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["ApprovalsController_requestRevision_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/package-approvals/{id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["ApprovalsController_reject_v1"];
         delete?: never;
         options?: never;
         head?: never;
@@ -694,6 +998,214 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/promotions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["PromotionsController_list_v1"];
+        put?: never;
+        post: operations["PromotionsController_create_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/promotions/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["PromotionsController_get_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["PromotionsController_update_v1"];
+        trace?: never;
+    };
+    "/api/v1/promotions/{id}/activate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["PromotionsController_activate_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/promotions/{id}/pause": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["PromotionsController_pause_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/promotions/{id}/archive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["PromotionsController_archive_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/quotations/discount-policy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["QuotationsController_getDiscountPolicy_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inquiries/{inquiryId}/quotations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["QuotationsController_listForInquiry_v1"];
+        put?: never;
+        post: operations["QuotationsController_create_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/quotations/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["QuotationsController_get_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/quotations/{id}/versions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["QuotationsController_createVersion_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/quotations/{id}/approve-discount": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["QuotationsController_approveDiscount_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/quotations/{id}/send": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["QuotationsController_send_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/quotations/{id}/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["QuotationsController_accept_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/quotations/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["QuotationsController_cancel_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/bookings": {
         parameters: {
             query?: never;
@@ -720,6 +1232,22 @@ export interface paths {
         get: operations["BookingsController_get_v1"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/bookings/{id}/reassign": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["BookingsController_reassign_v1"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2406,6 +2934,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/settings/discount-policy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["SettingsController_setDiscountPolicy_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/settings/payment-methods": {
         parameters: {
             query?: never;
@@ -2436,6 +2980,22 @@ export interface paths {
         options?: never;
         head?: never;
         patch: operations["SettingsController_updateMethod_v1"];
+        trace?: never;
+    };
+    "/api/v1/activity-history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["ActivityHistoryController_list_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/whatsapp-templates": {
@@ -2739,6 +3299,13 @@ export interface components {
             /** @description Super Admin memiliki semua hak; haknya tidak bisa diubah. */
             isSuperAdmin: boolean;
             isActive: boolean;
+            /**
+             * @description Cakupan data role: seluruh organisasi (`all`) atau tugas sendiri (`own_assignments`).
+             * @enum {string}
+             */
+            dataScope: "all" | "own_assignments";
+            /** @description Akun ber-role ini dapat ditautkan ke profil operator lapangan. */
+            canBeFieldOperator: boolean;
             /** @description Hak modul "modul:tindakan" (V C E D A X). Untuk Super Admin: semua. */
             permissions: string[];
             /** @description Kapabilitas bisnis; hanya-baca di sini. */
@@ -2757,11 +3324,17 @@ export interface components {
             /** @description Seluruh hak modul role ini (menggantikan yang lama). Kapabilitas tidak diubah. Tindakan selain V pada sebuah modul wajib disertai V. */
             permissions: components["schemas"]["RolePermissionDto"][];
         };
+        UserRefDto: {
+            id: string;
+            fullName: string;
+        };
         ClientDto: {
             id: string;
             /** @example CL-0001 */
             code: string;
             name: string;
+            /** @enum {string|null} */
+            clientType: "Perorangan" | "Organisasi" | null;
             waNumber: string;
             /** @example 6281234567890 */
             waNumberNorm: string;
@@ -2770,6 +3343,8 @@ export interface components {
             notes: string | null;
             /** Format: date-time */
             archivedAt: string | null;
+            createdBy: components["schemas"]["UserRefDto"] | null;
+            updatedBy: components["schemas"]["UserRefDto"] | null;
             /** Format: date-time */
             createdAt: string;
             /** Format: date-time */
@@ -2795,6 +3370,8 @@ export interface components {
             /** @example CL-0001 */
             code: string;
             name: string;
+            /** @enum {string|null} */
+            clientType: "Perorangan" | "Organisasi" | null;
             waNumber: string;
             /** @example 6281234567890 */
             waNumberNorm: string;
@@ -2803,6 +3380,8 @@ export interface components {
             notes: string | null;
             /** Format: date-time */
             archivedAt: string | null;
+            createdBy: components["schemas"]["UserRefDto"] | null;
+            updatedBy: components["schemas"]["UserRefDto"] | null;
             /** Format: date-time */
             createdAt: string;
             /** Format: date-time */
@@ -2812,6 +3391,8 @@ export interface components {
         };
         CreateClientDto: {
             name: string;
+            /** @enum {string|null} */
+            clientType?: "Perorangan" | "Organisasi" | null;
             /**
              * @description Disimpan seperti diketik.
              * @example 0812-3456-7890
@@ -2822,6 +3403,8 @@ export interface components {
             notes?: string | null;
         };
         UpdateClientDto: {
+            /** @enum {string|null} */
+            clientType?: "Perorangan" | "Organisasi" | null;
             email?: string | null;
             address?: string | null;
             notes?: string | null;
@@ -2851,10 +3434,13 @@ export interface components {
             closeReason: string | null;
             client: components["schemas"]["InquiryClientDto"];
             handledBy: components["schemas"]["InquiryHandlerDto"] | null;
+            createdBy: components["schemas"]["UserRefDto"] | null;
+            updatedBy: components["schemas"]["UserRefDto"] | null;
             package: components["schemas"]["InquiryPackageDto"] | null;
             /** @example 2026-12-31 */
             requestedDate: string | null;
             requestedLocation: string | null;
+            requestedLocationMapUrl: string | null;
             notes: string | null;
             /** Format: date-time */
             archivedAt: string | null;
@@ -2868,6 +3454,11 @@ export interface components {
             items: components["schemas"]["InquiryDto"][];
             meta: components["schemas"]["PaginationMetaDto"];
         };
+        HandlerOptionDto: {
+            id: string;
+            fullName: string;
+            roleName: string;
+        };
         CreateInquiryDto: {
             /** Format: uuid */
             handledById?: string | null;
@@ -2876,6 +3467,11 @@ export interface components {
             /** @example 2026-12-31 */
             requestedDate?: string | null;
             requestedLocation?: string | null;
+            /**
+             * @description Tautan HTTPS Google Maps (opsional).
+             * @example https://maps.app.goo.gl/example
+             */
+            requestedLocationMapUrl?: string | null;
             notes?: string | null;
             /** Format: uuid */
             clientId: string;
@@ -2888,6 +3484,11 @@ export interface components {
             /** @example 2026-12-31 */
             requestedDate?: string | null;
             requestedLocation?: string | null;
+            /**
+             * @description Tautan HTTPS Google Maps (opsional).
+             * @example https://maps.app.goo.gl/example
+             */
+            requestedLocationMapUrl?: string | null;
             notes?: string | null;
         };
         ChangeInquiryStatusDto: {
@@ -2895,6 +3496,15 @@ export interface components {
             status: "Ditindaklanjuti" | "Menunggu DP" | "Ditutup";
             /** @description Wajib bila status Ditutup. */
             closeReason?: string;
+        };
+        ReassignPicDto: {
+            /**
+             * Format: uuid
+             * @description ID pengguna yang ditunjuk sebagai PIC baru.
+             */
+            handledById: string;
+            /** @description Alasan pengalihan PIC (opsional). */
+            reason?: string;
         };
         PaymentMethodDto: {
             id: string;
@@ -2921,6 +3531,7 @@ export interface components {
             paymentMethod: components["schemas"]["PaymentMethodDto"] | null;
             note: string | null;
             createdBy: components["schemas"]["ActorDto"] | null;
+            updatedBy: components["schemas"]["ActorDto"] | null;
             /** Format: date-time */
             createdAt: string;
             /**
@@ -2956,6 +3567,7 @@ export interface components {
             paymentMethod: components["schemas"]["PaymentMethodDto"] | null;
             note: string | null;
             createdBy: components["schemas"]["ActorDto"] | null;
+            updatedBy: components["schemas"]["ActorDto"] | null;
             /** Format: date-time */
             createdAt: string;
             /**
@@ -3029,9 +3641,21 @@ export interface components {
             id: string;
             code: string;
             name: string;
+            /** @enum {string} */
+            status: "Draft" | "Pending Approval" | "Published" | "Inactive" | "Archived";
+            description: string | null;
+            marketingHighlights: string[];
+            promoNotes: string | null;
+            draftPayload: Record<string, never> | null;
             isPublic: boolean;
             /** Format: date-time */
             archivedAt: string | null;
+            createdBy: components["schemas"]["UserRefDto"] | null;
+            updatedBy: components["schemas"]["UserRefDto"] | null;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
             currentVersion: components["schemas"]["PackageVersionDto"] | null;
         };
         PaginatedPackageDtoResponse: {
@@ -3039,16 +3663,44 @@ export interface components {
             items: components["schemas"]["PackageDto"][];
             meta: components["schemas"]["PaginationMetaDto"];
         };
+        PackagePoliciesDto: {
+            dpPolicies: components["schemas"]["DpPolicyDto"][];
+            settlementPolicies: components["schemas"]["SettlementPolicyDto"][];
+        };
+        PackagePendingApprovalDto: {
+            id: string;
+            targetType: string;
+            status: string;
+            roundNo: number;
+            requestedByName: string;
+            /** Format: date-time */
+            requestedAt: string;
+            decisionNotes: string | null;
+        };
         PackageDetailDto: {
             id: string;
             code: string;
             name: string;
+            /** @enum {string} */
+            status: "Draft" | "Pending Approval" | "Published" | "Inactive" | "Archived";
+            description: string | null;
+            marketingHighlights: string[];
+            promoNotes: string | null;
+            draftPayload: Record<string, never> | null;
             isPublic: boolean;
             /** Format: date-time */
             archivedAt: string | null;
+            createdBy: components["schemas"]["UserRefDto"] | null;
+            updatedBy: components["schemas"]["UserRefDto"] | null;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
             currentVersion: components["schemas"]["PackageVersionDto"] | null;
             /** @description Riwayat versi; kosong selain untuk Owner dan Admin Client & Vendor. */
             versions: components["schemas"]["PackageVersionDto"][];
+            /** @description Pengajuan persetujuan aktif (Pending atau Revision Required) jika ada. */
+            pendingApproval: components["schemas"]["PackagePendingApprovalDto"] | null;
         };
         PackageVersionInputDto: {
             /** @description Harga jual publik, rupiah utuh. */
@@ -3069,12 +3721,169 @@ export interface components {
              * @default false
              */
             isPublic: boolean;
+            /**
+             * @description Owner dapat menyimpan sebagai Draft sebelum dipublikasikan; Admin Marketing selalu Draft.
+             * @default false
+             */
+            saveAsDraft: boolean;
+            description?: string | null;
+            /** @description Poin keunggulan pemasaran paket. */
+            marketingHighlights?: string[];
+            promoNotes?: string | null;
             version: components["schemas"]["PackageVersionInputDto"];
         };
         UpdatePackageDto: {
             name?: string;
+            description?: string | null;
+            marketingHighlights?: string[];
+            promoNotes?: string | null;
             /** @description Hanya Owner. */
             isPublic?: boolean;
+        };
+        DeactivatePackageDto: {
+            /** @description Alasan penonaktifan paket (opsional). */
+            reason?: string;
+        };
+        AddonLinkedPackageDto: {
+            id: string;
+            code: string;
+            name: string;
+        };
+        PackageAddonDto: {
+            id: string;
+            code: string;
+            name: string;
+            category: string;
+            description: string | null;
+            /** @enum {string} */
+            pricingUnit: "flat" | "per_hour" | "per_person" | "per_unit";
+            /** @description null bila tanpa hak lihat harga. */
+            unitPrice: number | null;
+            /** @enum {string} */
+            scope: "global" | "package_specific";
+            resourceRequirements: Record<string, never> | null;
+            /** @enum {string} */
+            status: "Draft" | "Pending Approval" | "Published" | "Inactive" | "Archived";
+            linkedPackages: components["schemas"]["AddonLinkedPackageDto"][];
+            /** Format: date-time */
+            archivedAt: string | null;
+            createdBy: components["schemas"]["UserRefDto"] | null;
+            updatedBy: components["schemas"]["UserRefDto"] | null;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        PaginatedPackageAddonDtoResponse: {
+            /** @description Item pada halaman ini */
+            items: components["schemas"]["PackageAddonDto"][];
+            meta: components["schemas"]["PaginationMetaDto"];
+        };
+        CreateAddonDto: {
+            /** @example ADD-SAX-KIRAB */
+            code: string;
+            /** @example Saxophone Kirab */
+            name: string;
+            /** @example Talent */
+            category: string;
+            description?: string | null;
+            /**
+             * @default flat
+             * @enum {string}
+             */
+            pricingUnit: "flat" | "per_hour" | "per_person" | "per_unit";
+            /**
+             * @description Harga satuan add-on (rupiah utuh).
+             * @example 1500000
+             */
+            unitPrice: number;
+            /**
+             * @default global
+             * @enum {string}
+             */
+            scope: "global" | "package_specific";
+            /** @description Daftar packageId tertaut bila scope = package_specific. */
+            packageIds?: string[];
+            /** @description Acuan kebutuhan resource operasional (mis. talentCount, operatorCount, notes). */
+            resourceRequirements?: Record<string, never> | null;
+            /**
+             * @description Owner dapat menyimpan sebagai Draft; Admin Marketing selalu Draft.
+             * @default false
+             */
+            saveAsDraft: boolean;
+        };
+        UpdateAddonDto: {
+            name?: string;
+            category?: string;
+            description?: string | null;
+            /** @enum {string} */
+            pricingUnit?: "flat" | "per_hour" | "per_person" | "per_unit";
+            /** @description Perubahan harga add-on aktif wajib melalui Owner / Approval. */
+            unitPrice?: number;
+            /** @enum {string} */
+            scope?: "global" | "package_specific";
+            packageIds?: string[];
+            resourceRequirements?: Record<string, never> | null;
+        };
+        ApprovalSummaryDto: {
+            pending: number;
+            revisionRequired: number;
+        };
+        PackageApprovalDto: {
+            id: string;
+            /** @enum {string} */
+            targetType: "package_publish" | "package_version" | "package_status" | "addon_publish" | "addon_price" | "promotion";
+            targetId: string;
+            targetCode: string;
+            targetName: string;
+            baseVersionId: string | null;
+            isStaleBaseVersion: boolean;
+            currentSnapshot: Record<string, never> | null;
+            proposedPayload: Record<string, never>;
+            /** @enum {string} */
+            status: "Pending" | "Approved" | "Rejected" | "Revision Required" | "Withdrawn";
+            roundNo: number;
+            requestNotes: string | null;
+            requestedBy: components["schemas"]["UserRefDto"];
+            /** Format: date-time */
+            requestedAt: string;
+            reviewedBy: components["schemas"]["UserRefDto"] | null;
+            /** Format: date-time */
+            reviewedAt: string | null;
+            decisionNotes: string | null;
+            appliedVersionId: string | null;
+        };
+        PaginatedPackageApprovalDtoResponse: {
+            /** @description Item pada halaman ini */
+            items: components["schemas"]["PackageApprovalDto"][];
+            meta: components["schemas"]["PaginationMetaDto"];
+        };
+        SubmitApprovalDto: {
+            /** @enum {string} */
+            targetType: "package_publish" | "package_version" | "package_status" | "addon_publish" | "addon_price" | "promotion";
+            /** Format: uuid */
+            targetId: string;
+            /** @description Usulan perubahan. Opsional untuk package_publish / addon_publish (mengambil data draft saat ini). */
+            proposedPayload?: Record<string, never>;
+            /** @description Catatan pengaju untuk Owner. */
+            requestNotes?: string;
+        };
+        ResubmitApprovalDto: {
+            proposedPayload?: Record<string, never>;
+            requestNotes?: string;
+        };
+        ApproveRequestDto: {
+            /** @description Catatan persetujuan Owner (opsional). */
+            decisionNotes?: string;
+            /**
+             * @description Konfirmasi eksplisit jika versi dasar paket sudah berubah selama pengajuan.
+             * @default false
+             */
+            forceStale: boolean;
+        };
+        RejectOrReviseDto: {
+            /** @description Alasan penolakan atau catatan revisi, wajib diisi. */
+            reason: string;
         };
         CreateDpPolicyDto: {
             name: string;
@@ -3088,6 +3897,210 @@ export interface components {
             /** @description Tenggat pelunasan, hari sebelum acara. */
             daysBeforeEvent: number;
             notes?: string | null;
+        };
+        PromotionPackageRefDto: {
+            id: string;
+            code: string;
+            name: string;
+        };
+        PromotionCampaignRefDto: {
+            id: string;
+            name: string;
+        };
+        PromotionDto: {
+            id: string;
+            code: string;
+            name: string;
+            description: string | null;
+            terms: string | null;
+            /** @enum {string} */
+            discountType: "percentage" | "nominal";
+            /** @description null jika tanpa hak lihat harga. */
+            discountValue: number | null;
+            maxDiscountCap: number | null;
+            /** @example 2026-12-01 */
+            startDate: string;
+            /** @example 2026-12-31 */
+            endDate: string;
+            appliesToAllPackages: boolean;
+            packages: components["schemas"]["PromotionPackageRefDto"][];
+            campaign: components["schemas"]["PromotionCampaignRefDto"] | null;
+            /** @enum {string} */
+            status: "Draft" | "Pending Approval" | "Scheduled" | "Active" | "Paused" | "Expired" | "Archived";
+            /**
+             * @description Status efektif memperhitungkan tanggal hari ini (WIB).
+             * @enum {string}
+             */
+            effectiveStatus: "Draft" | "Pending Approval" | "Scheduled" | "Active" | "Paused" | "Expired" | "Archived";
+            approvedBy: components["schemas"]["UserRefDto"] | null;
+            /** Format: date-time */
+            approvedAt: string | null;
+            /** Format: date-time */
+            archivedAt: string | null;
+            createdBy: components["schemas"]["UserRefDto"] | null;
+            updatedBy: components["schemas"]["UserRefDto"] | null;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        PaginatedPromotionDtoResponse: {
+            /** @description Item pada halaman ini */
+            items: components["schemas"]["PromotionDto"][];
+            meta: components["schemas"]["PaginationMetaDto"];
+        };
+        CreatePromotionDto: {
+            /** @example PROMO-RAMADAN-2026 */
+            code: string;
+            /** @example Promo Early Bird Wedding 2026 */
+            name: string;
+            description?: string | null;
+            terms?: string | null;
+            /** @enum {string} */
+            discountType: "percentage" | "nominal";
+            /**
+             * @description Persentase (0.01–100) atau nominal rupiah bulat.
+             * @example 10
+             */
+            discountValue: number;
+            /** @description Batas maksimum potongan rupiah (opsional, berguna untuk tipe percentage). */
+            maxDiscountCap?: number | null;
+            /** @example 2026-12-01 */
+            startDate: string;
+            /** @example 2026-12-31 */
+            endDate: string;
+            /** @default true */
+            appliesToAllPackages: boolean;
+            /** @description Daftar UUID paket jika appliesToAllPackages = false. */
+            packageIds?: string[];
+            /** Format: uuid */
+            campaignId?: string | null;
+            /**
+             * @description Khusus Owner: true untuk langsung mengaktifkan/menjadwalkan, false untuk Draft.
+             * @default false
+             */
+            activateNow: boolean;
+        };
+        UpdatePromotionDto: {
+            name?: string;
+            description?: string | null;
+            terms?: string | null;
+            /** @enum {string} */
+            discountType?: "percentage" | "nominal";
+            discountValue?: number;
+            maxDiscountCap?: number | null;
+            /** @example 2026-12-01 */
+            startDate?: string;
+            /** @example 2026-12-31 */
+            endDate?: string;
+            appliesToAllPackages?: boolean;
+            packageIds?: string[];
+            /** Format: uuid */
+            campaignId?: string | null;
+        };
+        DiscountPolicyDto: {
+            adminMaxDiscountPercent: number | null;
+            adminMaxDiscountNominal: number | null;
+            allowStackingPromoAndManual: boolean;
+            minSubtotalForDiscount: number | null;
+        };
+        QuotationItemDto: {
+            id: string;
+            /** @enum {string} */
+            itemType: "package" | "addon" | "additional_service";
+            refId: string | null;
+            description: string;
+            qty: number;
+            unitPrice: number | null;
+            lineTotal: number | null;
+            snapshot: Record<string, never> | null;
+            sortOrder: number;
+        };
+        QuotationVersionDto: {
+            id: string;
+            versionNo: number;
+            isActive: boolean;
+            packageVersionId: string;
+            packageSnapshot: Record<string, never>;
+            promotionId: string | null;
+            promotionSnapshot: Record<string, never> | null;
+            subtotal: number | null;
+            promoDiscount: number | null;
+            manualDiscountType: string | null;
+            manualDiscountValue: number | null;
+            manualDiscountAmount: number | null;
+            grandTotal: number | null;
+            /** @enum {string} */
+            discountApprovalStatus: "Not Required" | "Pending" | "Approved" | "Rejected";
+            discountApprovedBy: components["schemas"]["UserRefDto"] | null;
+            discountDecisionNotes: string | null;
+            /** Format: date-time */
+            sentAt: string | null;
+            createdBy: components["schemas"]["UserRefDto"] | null;
+            /** Format: date-time */
+            createdAt: string;
+            items: components["schemas"]["QuotationItemDto"][];
+        };
+        QuotationDto: {
+            id: string;
+            code: string;
+            inquiryId: string;
+            clientId: string;
+            /** @enum {string} */
+            status: "Draft" | "Pending Discount Approval" | "Sent" | "Accepted" | "Rejected" | "Expired" | "Cancelled";
+            /** @example 2027-01-15 */
+            validUntil: string | null;
+            acceptedVersionId: string | null;
+            notes: string | null;
+            /** @description True bila katalog paket sudah memiliki versi lebih baru daripada snapshot aktif. */
+            hasNewerPackageVersion: boolean;
+            createdBy: components["schemas"]["UserRefDto"] | null;
+            updatedBy: components["schemas"]["UserRefDto"] | null;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+            versions: components["schemas"]["QuotationVersionDto"][];
+        };
+        QuotationAddonInputDto: {
+            /** Format: uuid */
+            addonId: string;
+            /** @example 1 */
+            qty: number;
+        };
+        QuotationAdditionalServiceInputDto: {
+            /** @example Transport luar kota Bandung */
+            description: string;
+            /** @example 1 */
+            qty: number;
+            /** @example 500000 */
+            unitPrice: number;
+        };
+        QuotationInputDto: {
+            /**
+             * Format: uuid
+             * @description ID PackageVersion dari paket berstatus Published.
+             */
+            packageVersionId: string;
+            addons?: components["schemas"]["QuotationAddonInputDto"][];
+            additionalServices?: components["schemas"]["QuotationAdditionalServiceInputDto"][];
+            /** Format: uuid */
+            promotionId?: string | null;
+            /** @enum {string|null} */
+            manualDiscountType?: "percentage" | "nominal" | null;
+            manualDiscountValue?: number | null;
+            /** @example 2027-01-15 */
+            validUntil?: string | null;
+            notes?: string | null;
+        };
+        ApproveQuotationDiscountDto: {
+            approved: boolean;
+            /** @description Wajib diisi jika menolak diskon. */
+            reason?: string;
+        };
+        CancelQuotationDto: {
+            /** @description Alasan pembatalan quotation. */
+            reason: string;
         };
         BookingRefDto: {
             id: string;
@@ -3117,6 +4130,7 @@ export interface components {
             endsAt: string;
             timezone: string;
             location: string | null;
+            locationMapUrl: string | null;
             status: string;
         };
         BookingDto: {
@@ -3126,11 +4140,18 @@ export interface components {
             status: "Confirmed" | "Completed" | "Cancelled";
             inquiry: components["schemas"]["BookingRefDto"];
             client: components["schemas"]["BookingClientDto"];
+            quotationVersionId: string | null;
+            quotationCode: string | null;
             /** @description null bila tidak boleh dilihat. */
             totalPrice: number | null;
             /** Format: date-time */
             convertedAt: string;
             convertedBy: components["schemas"]["BookingActorDto"];
+            handledBy: components["schemas"]["UserRefDto"] | null;
+            createdBy: components["schemas"]["UserRefDto"] | null;
+            updatedBy: components["schemas"]["UserRefDto"] | null;
+            /** Format: date-time */
+            updatedAt: string;
             cancelReason: string | null;
             cancelImpact: string | null;
             events: components["schemas"]["BookingEventDto"][];
@@ -3139,6 +4160,15 @@ export interface components {
             /** @description Item pada halaman ini */
             items: components["schemas"]["BookingDto"][];
             meta: components["schemas"]["PaginationMetaDto"];
+        };
+        ReassignBookingPicDto: {
+            /**
+             * Format: uuid
+             * @description ID pengguna yang ditunjuk sebagai PIC baru.
+             */
+            handledById: string;
+            /** @description Alasan pengalihan PIC (opsional). */
+            reason?: string;
         };
         CancelBookingDto: {
             /** @description Alasan pembatalan, wajib. */
@@ -3158,6 +4188,8 @@ export interface components {
             timezone?: "Asia/Jakarta" | "Asia/Makassar" | "Asia/Jayapura";
             /** @description Tidak dikirim: tetap. */
             location?: string | null;
+            /** @description Tidak dikirim: tetap. */
+            locationMapUrl?: string | null;
             /** @description Alasan perubahan, dicatat di riwayat. */
             reason: string;
         };
@@ -3177,8 +4209,15 @@ export interface components {
             timezone: "Asia/Jakarta" | "Asia/Makassar" | "Asia/Jayapura";
             /** @description Kosong: lokasi dari inquiry. */
             location?: string;
+            /** @description Kosong: mewarisi tautan Google Maps dari inquiry. */
+            locationMapUrl?: string | null;
         };
         ConvertInquiryDto: {
+            /**
+             * Format: uuid
+             * @description Opsional: ID versi Quotation yang sudah disetujui klien untuk menautkan snapshot komersial.
+             */
+            quotationVersionId?: string;
             events: components["schemas"]["ConvertEventDto"][];
         };
         InvoiceItemDto: {
@@ -3208,6 +4247,8 @@ export interface components {
             activeVersion: components["schemas"]["InvoiceVersionDto"];
             /** @description Draf revisi atau draf awal yang belum terbit. */
             draftVersion: components["schemas"]["InvoiceVersionDto"] | null;
+            createdBy: components["schemas"]["UserRefDto"] | null;
+            updatedBy: components["schemas"]["UserRefDto"] | null;
             /** Format: date-time */
             createdAt: string;
             /** Format: date-time */
@@ -3267,6 +4308,7 @@ export interface components {
             inquiry: components["schemas"]["PaymentRefDto"] | null;
             refundOfId: string | null;
             createdBy: components["schemas"]["ActorDto"] | null;
+            updatedBy: components["schemas"]["ActorDto"] | null;
             /** Format: date-time */
             createdAt: string;
             /**
@@ -3301,6 +4343,7 @@ export interface components {
             inquiry: components["schemas"]["PaymentRefDto"] | null;
             refundOfId: string | null;
             createdBy: components["schemas"]["ActorDto"] | null;
+            updatedBy: components["schemas"]["ActorDto"] | null;
             /** Format: date-time */
             createdAt: string;
             /**
@@ -3375,6 +4418,7 @@ export interface components {
             /** Format: date-time */
             updatedAt: string;
             category: string | null;
+            phone: string | null;
         };
         PaginatedTalentDtoResponse: {
             /** @description Item pada halaman ini */
@@ -3384,10 +4428,12 @@ export interface components {
         CreateTalentDto: {
             name: string;
             category?: string | null;
+            phone?: string | null;
         };
         UpdateTalentDto: {
             name?: string;
             category?: string | null;
+            phone?: string | null;
         };
         CrewDto: {
             id: string;
@@ -3398,6 +4444,7 @@ export interface components {
             /** Format: date-time */
             updatedAt: string;
             roleLabel: string | null;
+            phone: string | null;
         };
         PaginatedCrewDtoResponse: {
             /** @description Item pada halaman ini */
@@ -3407,10 +4454,12 @@ export interface components {
         CreateCrewDto: {
             name: string;
             roleLabel?: string | null;
+            phone?: string | null;
         };
         UpdateCrewDto: {
             name?: string;
             roleLabel?: string | null;
+            phone?: string | null;
         };
         AssetDto: {
             id: string;
@@ -3424,6 +4473,7 @@ export interface components {
             category: string | null;
             /** @enum {string} */
             condition: "Good" | "Needs Maintenance" | "Damaged";
+            notes: string | null;
         };
         PaginatedAssetDtoResponse: {
             /** @description Item pada halaman ini */
@@ -3440,12 +4490,16 @@ export interface components {
              * @enum {string}
              */
             condition: "Good" | "Needs Maintenance" | "Damaged";
+            /** @description Komposisi set atau catatan teknis aset. */
+            notes?: string | null;
         };
         UpdateAssetDto: {
             name?: string;
             category?: string | null;
             /** @enum {string} */
             condition?: "Good" | "Needs Maintenance" | "Damaged";
+            /** @description Komposisi set atau catatan teknis aset. */
+            notes?: string | null;
         };
         OperatorDto: {
             id: string;
@@ -3456,6 +4510,8 @@ export interface components {
             /** Format: date-time */
             updatedAt: string;
             userId: string;
+            /** @description Kontak koordinasi dari akun pengguna (users.phone). */
+            phone: string | null;
         };
         PaginatedOperatorDtoResponse: {
             /** @description Item pada halaman ini */
@@ -3601,8 +4657,12 @@ export interface components {
             contactName: string | null;
             waNumber: string | null;
             notes: string | null;
+            createdBy: components["schemas"]["UserRefDto"] | null;
+            updatedBy: components["schemas"]["UserRefDto"] | null;
             /** Format: date-time */
             createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
         };
         PaginatedVendorDtoResponse: {
             /** @description Item pada halaman ini */
@@ -3645,8 +4705,12 @@ export interface components {
             cancelReason: string | null;
             /** @description Jadwal acara berubah; perlu dikonfirmasi ke vendor. */
             scheduleChanged: boolean;
+            createdBy: components["schemas"]["UserRefDto"] | null;
+            updatedBy: components["schemas"]["UserRefDto"] | null;
             /** Format: date-time */
             createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
         };
         PaginatedVendorUsageDtoResponse: {
             /** @description Item pada halaman ini */
@@ -3691,6 +4755,7 @@ export interface components {
             endsAt: string;
             timezone: string;
             location: string | null;
+            locationMapUrl: string | null;
             /** @enum {string} */
             status: "Scheduled" | "Preparing" | "Ready" | "In Progress" | "Completed" | "Issue Reported" | "Cancelled";
             openIssues: number;
@@ -3750,6 +4815,7 @@ export interface components {
             endsAt: string;
             timezone: string;
             location: string | null;
+            locationMapUrl: string | null;
             /** @enum {string} */
             status: "Scheduled" | "Preparing" | "Ready" | "In Progress" | "Completed" | "Issue Reported" | "Cancelled";
             openIssues: number;
@@ -3759,6 +4825,12 @@ export interface components {
             /** @description Syarat untuk Ready. */
             requirements: components["schemas"]["RequirementDto"][];
             nextStatus: string | null;
+            createdBy: components["schemas"]["UserRefDto"] | null;
+            updatedBy: components["schemas"]["UserRefDto"] | null;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
         };
         UpdateOperationsDto: {
             /** Format: date-time */
@@ -3768,6 +4840,11 @@ export interface components {
             technicalNeeds?: string | null;
             contactName?: string | null;
             contactPhone?: string | null;
+            /**
+             * @description Tautan HTTPS Google Maps titik lokasi acara (opsional).
+             * @example https://maps.app.goo.gl/example
+             */
+            locationMapUrl?: string | null;
             operatorsNeeded?: number | null;
             talentCrewNeeded?: number | null;
             /**
@@ -3903,6 +4980,7 @@ export interface components {
             vendor: components["schemas"]["NamedRefDto"] | null;
             hasProof: boolean;
             createdBy: components["schemas"]["ActorDto"] | null;
+            updatedBy: components["schemas"]["ActorDto"] | null;
             /** Format: date-time */
             createdAt: string;
             /**
@@ -3939,6 +5017,7 @@ export interface components {
             vendor: components["schemas"]["NamedRefDto"] | null;
             hasProof: boolean;
             createdBy: components["schemas"]["ActorDto"] | null;
+            updatedBy: components["schemas"]["ActorDto"] | null;
             /** Format: date-time */
             createdAt: string;
             /**
@@ -4101,6 +5180,8 @@ export interface components {
             notes: string | null;
             materials: components["schemas"]["MaterialDto"][];
             packages: components["schemas"]["PlanRefDto"][];
+            createdBy: components["schemas"]["UserRefDto"] | null;
+            updatedBy: components["schemas"]["UserRefDto"] | null;
             /** Format: date-time */
             createdAt: string;
             /** Format: date-time */
@@ -4154,6 +5235,8 @@ export interface components {
             status: "Draft" | "Scheduled" | "Active" | "Paused" | "Completed" | "Archived";
             notes: string | null;
             materialUrl: string | null;
+            createdBy: components["schemas"]["UserRefDto"] | null;
+            updatedBy: components["schemas"]["UserRefDto"] | null;
             /** Format: date-time */
             createdAt: string;
             /** Format: date-time */
@@ -4196,6 +5279,8 @@ export interface components {
             campaign: components["schemas"]["PlanRefDto"] | null;
             package: components["schemas"]["PlanRefDto"] | null;
             materialUrl: string | null;
+            createdBy: components["schemas"]["UserRefDto"] | null;
+            updatedBy: components["schemas"]["UserRefDto"] | null;
             /** Format: date-time */
             createdAt: string;
             /** Format: date-time */
@@ -4232,6 +5317,8 @@ export interface components {
             status: "Draft" | "Scheduled" | "Active" | "Paused" | "Completed" | "Archived";
             notes: string | null;
             materialUrl: string | null;
+            createdBy: components["schemas"]["UserRefDto"] | null;
+            updatedBy: components["schemas"]["UserRefDto"] | null;
             /** Format: date-time */
             createdAt: string;
             /** Format: date-time */
@@ -4278,6 +5365,8 @@ export interface components {
             /** @description Angka berurutan, dikirim sebagai teks. */
             id: string;
             actor: components["schemas"]["AuditActorDto"] | null;
+            actorRole: string | null;
+            module: string | null;
             action: string;
             objectType: string;
             objectId: string | null;
@@ -4297,6 +5386,8 @@ export interface components {
             /** @description Angka berurutan, dikirim sebagai teks. */
             id: string;
             actor: components["schemas"]["AuditActorDto"] | null;
+            actorRole: string | null;
+            module: string | null;
             action: string;
             objectType: string;
             objectId: string | null;
@@ -4311,6 +5402,7 @@ export interface components {
             timezone: string | null;
             retentionMonths: number | null;
             scheduleHoldHours: number | null;
+            discountPolicy: components["schemas"]["DiscountPolicyDto"] | null;
         };
         TimezoneDto: {
             /**
@@ -4321,6 +5413,16 @@ export interface components {
         };
         RetentionDto: {
             months: number;
+        };
+        UpdateDiscountPolicyDto: {
+            /** @description Batas persen diskon langsung Admin (0.01-100); null = semua butuh approval Owner. */
+            adminMaxDiscountPercent?: number | null;
+            /** @description Batas nominal rupiah diskon langsung Admin; null = tanpa batas nominal tersendiri. */
+            adminMaxDiscountNominal?: number | null;
+            /** @description Boleh menggabungkan promosi pemasaran dengan diskon negosiasi manual. */
+            allowStackingPromoAndManual: boolean;
+            /** @description Subtotal minimal agar diskon manual dapat diterapkan (rupiah utuh). */
+            minSubtotalForDiscount?: number | null;
         };
         MethodDto: {
             id: string;
@@ -4333,6 +5435,28 @@ export interface components {
         UpdateMethodDto: {
             name?: string;
             isActive?: boolean;
+        };
+        ActivityHistoryItemDto: {
+            /** @description Angka berurutan, dikirim sebagai teks. */
+            id: string;
+            actor: components["schemas"]["UserRefDto"] | null;
+            actorRole: string | null;
+            module: string | null;
+            action: string;
+            objectType: string;
+            objectId: string | null;
+            before: Record<string, never> | null;
+            after: Record<string, never> | null;
+            reason: string | null;
+            /** @description Daftar field yang disembunyikan karena keterbatasan hak akses pembaca. */
+            redactedFields: string[];
+            /** Format: date-time */
+            at: string;
+        };
+        PaginatedActivityHistoryItemDtoResponse: {
+            /** @description Item pada halaman ini */
+            items: components["schemas"]["ActivityHistoryItemDto"][];
+            meta: components["schemas"]["PaginationMetaDto"];
         };
         TemplateDto: {
             id: string;
@@ -4380,6 +5504,7 @@ export interface components {
             startsAt: string;
             timezone: string;
             location: string | null;
+            locationMapUrl: string | null;
             status: string;
             /** @description Nama operator yang ditugaskan; kosong bagi pemakai yang hanya melihat tugasnya. */
             team: string[];
@@ -5131,6 +6256,8 @@ export interface operations {
                 limit?: number;
                 /** @description Cari di nama, kode, atau nomor WA. */
                 search?: string;
+                /** @description Saring menurut tipe klien. */
+                clientType?: "Perorangan" | "Organisasi";
                 /** @description true menampilkan klien yang diarsipkan. */
                 archived?: boolean;
             };
@@ -5291,6 +6418,25 @@ export interface operations {
             };
         };
     };
+    InquiriesController_handlers_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HandlerOptionDto"][];
+                };
+            };
+        };
+    };
     InquiriesController_get_v1: {
         parameters: {
             query?: never;
@@ -5349,6 +6495,31 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["ChangeInquiryStatusDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InquiryDto"];
+                };
+            };
+        };
+    };
+    InquiriesController_reassign_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReassignPicDto"];
             };
         };
         responses: {
@@ -5581,6 +6752,10 @@ export interface operations {
                 limit?: number;
                 /** @description Cari di nama atau kode. */
                 search?: string;
+                /** @description Saring berdasarkan status lifecycle. */
+                status?: "Draft" | "Pending Approval" | "Published" | "Inactive" | "Archived";
+                /** @description true hanya menampilkan paket Published yang layak dipilih di Inquiry/Quotation. */
+                publishedOnly?: boolean;
                 /** @description true menampilkan yang diarsipkan. */
                 archived?: boolean;
             };
@@ -5623,6 +6798,25 @@ export interface operations {
             };
         };
     };
+    PackagesController_policies_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PackagePoliciesDto"];
+                };
+            };
+        };
+    };
     PackagesController_get_v1: {
         parameters: {
             query?: never;
@@ -5656,6 +6850,77 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["UpdatePackageDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PackageDetailDto"];
+                };
+            };
+        };
+    };
+    PackagesController_updateDraft_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PackageVersionInputDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PackageDetailDto"];
+                };
+            };
+        };
+    };
+    PackagesController_publish_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PackageDetailDto"];
+                };
+            };
+        };
+    };
+    PackagesController_deactivate_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeactivatePackageDto"];
             };
         };
         responses: {
@@ -5710,6 +6975,384 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    AddonsController_list_v1: {
+        parameters: {
+            query?: {
+                /** @description Halaman, mulai dari 1 */
+                page?: number;
+                /** @description Jumlah item per halaman */
+                limit?: number;
+                /** @description Cari di nama, kode, atau kategori. */
+                search?: string;
+                category?: string;
+                scope?: "global" | "package_specific";
+                status?: "Draft" | "Pending Approval" | "Published" | "Inactive" | "Archived";
+                /** @description Kembalikan add-on global dan yang tertaut ke paket ini. */
+                packageId?: string;
+                publishedOnly?: boolean;
+                archived?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedPackageAddonDtoResponse"];
+                };
+            };
+        };
+    };
+    AddonsController_create_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateAddonDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PackageAddonDto"];
+                };
+            };
+        };
+    };
+    AddonsController_get_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PackageAddonDto"];
+                };
+            };
+        };
+    };
+    AddonsController_update_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateAddonDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PackageAddonDto"];
+                };
+            };
+        };
+    };
+    AddonsController_publish_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PackageAddonDto"];
+                };
+            };
+        };
+    };
+    AddonsController_deactivate_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeactivatePackageDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PackageAddonDto"];
+                };
+            };
+        };
+    };
+    AddonsController_archive_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    ApprovalsController_summary_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApprovalSummaryDto"];
+                };
+            };
+        };
+    };
+    ApprovalsController_list_v1: {
+        parameters: {
+            query?: {
+                /** @description Halaman, mulai dari 1 */
+                page?: number;
+                /** @description Jumlah item per halaman */
+                limit?: number;
+                status?: "Pending" | "Approved" | "Rejected" | "Revision Required" | "Withdrawn";
+                targetType?: "package_publish" | "package_version" | "package_status" | "addon_publish" | "addon_price" | "promotion";
+                targetId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedPackageApprovalDtoResponse"];
+                };
+            };
+        };
+    };
+    ApprovalsController_submit_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SubmitApprovalDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PackageApprovalDto"];
+                };
+            };
+        };
+    };
+    ApprovalsController_get_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PackageApprovalDto"];
+                };
+            };
+        };
+    };
+    ApprovalsController_resubmit_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResubmitApprovalDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PackageApprovalDto"];
+                };
+            };
+        };
+    };
+    ApprovalsController_withdraw_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PackageApprovalDto"];
+                };
+            };
+        };
+    };
+    ApprovalsController_approve_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApproveRequestDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PackageApprovalDto"];
+                };
+            };
+        };
+    };
+    ApprovalsController_requestRevision_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RejectOrReviseDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PackageApprovalDto"];
+                };
+            };
+        };
+    };
+    ApprovalsController_reject_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RejectOrReviseDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PackageApprovalDto"];
+                };
             };
         };
     };
@@ -5835,6 +7478,375 @@ export interface operations {
             };
         };
     };
+    PromotionsController_list_v1: {
+        parameters: {
+            query?: {
+                /** @description Halaman, mulai dari 1 */
+                page?: number;
+                /** @description Jumlah item per halaman */
+                limit?: number;
+                /** @description Cari di kode atau nama promosi. */
+                search?: string;
+                status?: "Draft" | "Pending Approval" | "Scheduled" | "Active" | "Paused" | "Expired" | "Archived";
+                /** @description Jika true, hanya tampilkan promosi yang aktif berlaku hari ini (untuk Quotation). */
+                activeOnly?: boolean;
+                /** @description Saring promosi yang berlaku untuk paket tertentu (termasuk promosi semua paket). */
+                packageId?: string;
+                archived?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedPromotionDtoResponse"];
+                };
+            };
+        };
+    };
+    PromotionsController_create_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreatePromotionDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PromotionDto"];
+                };
+            };
+        };
+    };
+    PromotionsController_get_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PromotionDto"];
+                };
+            };
+        };
+    };
+    PromotionsController_update_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdatePromotionDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PromotionDto"];
+                };
+            };
+        };
+    };
+    PromotionsController_activate_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PromotionDto"];
+                };
+            };
+        };
+    };
+    PromotionsController_pause_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeactivatePackageDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PromotionDto"];
+                };
+            };
+        };
+    };
+    PromotionsController_archive_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    QuotationsController_getDiscountPolicy_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DiscountPolicyDto"];
+                };
+            };
+        };
+    };
+    QuotationsController_listForInquiry_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                inquiryId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QuotationDto"][];
+                };
+            };
+        };
+    };
+    QuotationsController_create_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                inquiryId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["QuotationInputDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QuotationDto"];
+                };
+            };
+        };
+    };
+    QuotationsController_get_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QuotationDto"];
+                };
+            };
+        };
+    };
+    QuotationsController_createVersion_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["QuotationInputDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QuotationDto"];
+                };
+            };
+        };
+    };
+    QuotationsController_approveDiscount_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApproveQuotationDiscountDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QuotationDto"];
+                };
+            };
+        };
+    };
+    QuotationsController_send_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QuotationDto"];
+                };
+            };
+        };
+    };
+    QuotationsController_accept_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QuotationDto"];
+                };
+            };
+        };
+    };
+    QuotationsController_cancel_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CancelQuotationDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QuotationDto"];
+                };
+            };
+        };
+    };
     BookingsController_list_v1: {
         parameters: {
             query?: {
@@ -5873,6 +7885,31 @@ export interface operations {
             cookie?: never;
         };
         requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BookingDto"];
+                };
+            };
+        };
+    };
+    BookingsController_reassign_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReassignBookingPicDto"];
+            };
+        };
         responses: {
             200: {
                 headers: {
@@ -8807,6 +10844,7 @@ export interface operations {
                 /** @description Jumlah item per halaman */
                 limit?: number;
                 actorId?: string;
+                module?: string;
                 action?: string;
                 objectType?: string;
                 objectId?: string;
@@ -8856,6 +10894,7 @@ export interface operations {
         parameters: {
             query?: {
                 actorId?: string;
+                module?: string;
                 action?: string;
                 objectType?: string;
                 objectId?: string;
@@ -8966,6 +11005,29 @@ export interface operations {
             };
         };
     };
+    SettingsController_setDiscountPolicy_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateDiscountPolicyDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SettingsDto"];
+                };
+            };
+        };
+    };
     SettingsController_methods_v1: {
         parameters: {
             query?: never;
@@ -9029,6 +11091,32 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MethodDto"];
+                };
+            };
+        };
+    };
+    ActivityHistoryController_list_v1: {
+        parameters: {
+            query: {
+                /** @description Halaman, mulai dari 1 */
+                page?: number;
+                /** @description Jumlah item per halaman */
+                limit?: number;
+                objectType: "client" | "vendor" | "inquiry" | "booking" | "package" | "package_addon" | "package_approval" | "promotion" | "quotation" | "event" | "invoice" | "transaction" | "vendor_usage" | "campaign" | "promo_activity" | "content_idea" | "content_schedule";
+                objectId: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedActivityHistoryItemDtoResponse"];
                 };
             };
         };

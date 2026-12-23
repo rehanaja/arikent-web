@@ -3,8 +3,14 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 
+import {
+  activityHistoryKeys,
+  ActivityHistorySection,
+} from '@/components/common/activity-history-section';
+import { AttributionBar } from '@/components/common/attribution-bar';
 import { ChoiceRow } from '@/components/common/choice-row';
 import { ActionButton, FormDialog } from '@/components/common/form/form-dialog';
+import { NavigateMapsButton } from '@/components/common/navigate-maps-button';
 import { PageHeader } from '@/components/common/page-header';
 import { QueryState } from '@/components/common/query-state';
 import { RequirePermission } from '@/components/common/require-permission';
@@ -12,7 +18,7 @@ import { Section } from '@/components/common/section';
 import { StatusBadge } from '@/components/common/status-badge';
 import { TextLink } from '@/components/common/text-link';
 import { Checkbox } from '@/components/ui/checkbox';
-import { useCan, useSession } from '@/lib/auth';
+import { useCan, useCapability, useIsOwnScope } from '@/lib/auth';
 import { formatDateTime } from '@/lib/format';
 
 import {
@@ -28,13 +34,15 @@ import {
 import { EventStatusBadge } from './event-status';
 import { HistorySection, IssueSection, NoteSection } from './log-sections';
 import { OperationsSection } from './operations-section';
+import { OperatorEventDetail } from './operator-event-detail';
 import { TeamSection } from './team-section';
 
-const invalidate = [eventKeys.all, ['bookings']];
+const invalidate = [eventKeys.all, ['bookings'], activityHistoryKeys.all];
 
 function Actions({ data }: { data: Detail }) {
-  const { user } = useSession();
   const canEdit = useCan('event_operations', 'E');
+  const hasCorrectStatus = useCapability('event_operations:correct_status');
+  const canCorrect = canEdit && hasCorrectStatus;
   const next = FLOW_STATUSES.find((status) => status === data.nextStatus);
 
   return (
@@ -53,7 +61,7 @@ function Actions({ data }: { data: Detail }) {
           }}
         />
       ) : null}
-      {user.role === 'owner' && data.status !== 'Cancelled' ? (
+      {canCorrect && data.status !== 'Cancelled' ? (
         <FormDialog
           trigger={<ActionButton>Koreksi status</ActionButton>}
           title="Koreksi status"
@@ -84,8 +92,8 @@ function Actions({ data }: { data: Detail }) {
 
 function Readiness({ data }: { data: Detail }) {
   const queryClient = useQueryClient();
-  const { user } = useSession();
-  const canEdit = useCan('event_operations', 'E') && user.role !== 'operator';
+  const isOwnScope = useIsOwnScope();
+  const canEdit = useCan('event_operations', 'E') && !isOwnScope;
   const toggle = useMutation({
     mutationFn: ({ itemId, done }: { itemId: string; done: boolean }) =>
       setChecklistItem(data.eventId, itemId, done),
@@ -143,8 +151,17 @@ export function EventDetail({
   id: string;
   related?: (event: Detail) => ReactNode;
 }) {
-  const detail = useQuery(eventQuery(id));
+  const isOwnScope = useIsOwnScope();
+  const detail = useQuery({ ...eventQuery(id), enabled: !isOwnScope });
   const canSeeBooking = useCan('booking', 'V');
+
+  if (isOwnScope) {
+    return (
+      <RequirePermission module="event_operations">
+        <OperatorEventDetail id={id} />
+      </RequirePermission>
+    );
+  }
 
   return (
     <RequirePermission module="event_operations">
@@ -164,7 +181,22 @@ export function EventDetail({
                   )}
                 </>
               }
-              actions={<Actions data={data} />}
+              actions={
+                <>
+                  <NavigateMapsButton
+                    locationMapUrl={data.locationMapUrl}
+                    location={data.location}
+                    size="default"
+                  />
+                  <Actions data={data} />
+                </>
+              }
+            />
+            <AttributionBar
+              createdBy={data.createdBy}
+              createdAt={data.createdAt}
+              updatedBy={data.updatedBy}
+              updatedAt={data.updatedAt}
             />
             <Readiness data={data} />
             <OperationsSection event={data} />
@@ -173,6 +205,7 @@ export function EventDetail({
             <IssueSection event={data} />
             <NoteSection eventId={data.eventId} />
             <HistorySection eventId={data.eventId} />
+            <ActivityHistorySection objectType="event" objectId={data.eventId} />
           </>
         )}
       </QueryState>

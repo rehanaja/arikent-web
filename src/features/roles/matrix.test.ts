@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { actionCodes } from '@/lib/auth/labels';
+import { activeCapabilities, effectiveModuleActions } from '@/lib/auth/permissions';
 
 import { roleActions } from './api';
 import { EDITABLE_MODULES, toggle, toPermissions } from './matrix';
@@ -42,5 +43,37 @@ describe('matriks role', () => {
     expect(EDITABLE_MODULES).not.toContain('user_management');
     expect(EDITABLE_MODULES).not.toContain('role_permission');
     expect(EDITABLE_MODULES).toContain('invoice');
+  });
+
+  it('menampilkan tindakan yang benar-benar didukung modul untuk Super Admin (Owner)', () => {
+    expect(effectiveModuleActions('dashboard', ['V', 'C', 'E', 'D', 'A', 'X'], true)).toEqual([
+      'V',
+    ]);
+    expect(effectiveModuleActions('audit_log', ['V', 'C', 'E', 'D', 'A', 'X'], true)).toEqual([
+      'V',
+      'X',
+    ]);
+    expect(effectiveModuleActions('notifications', ['V', 'C', 'E', 'D', 'A', 'X'], true)).toEqual([
+      'V',
+      'E',
+    ]);
+  });
+
+  it('menyaring kapabilitas yang modul induknya tidak memiliki izin Read (seperti Operator tanpa packages:V)', () => {
+    expect(
+      activeCapabilities(
+        ['dashboard:V', 'scheduling:V', 'event_operations:V'],
+        ['packages:view_non_public'],
+        false,
+      ),
+    ).toEqual([]);
+    expect(
+      activeCapabilities(
+        ['packages:V', 'booking:V'],
+        ['packages:view_price', 'booking:convert'],
+        false,
+      ),
+    ).toEqual(['packages:view_price', 'booking:convert']);
+    expect(activeCapabilities([], [], true)).toContain('packages:manage_pricing');
   });
 });

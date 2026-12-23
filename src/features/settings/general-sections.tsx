@@ -10,6 +10,7 @@ import { Section } from '@/components/common/section';
 import { StatusBadge } from '@/components/common/status-badge';
 import { api, unwrap } from '@/lib/api';
 import { useCan } from '@/lib/auth';
+import { formatRupiah } from '@/lib/format';
 
 const settingsQuery = queryOptions({
   queryKey: ['settings', 'general'],
@@ -36,6 +37,10 @@ function General({ canEdit }: { canEdit: boolean }) {
                 ],
               ]}
             />
+            <p className="text-xs text-muted-foreground">
+              Pembersihan berkas unggahan yang belum terkonfirmasi berjalan otomatis tiap jam.
+              Penghapusan otomatis data bisnis mengikuti fase berikutnya.
+            </p>
             {canEdit ? (
               <div className="flex flex-wrap gap-2">
                 <FormDialog
@@ -67,6 +72,7 @@ function General({ canEdit }: { canEdit: boolean }) {
                 <FormDialog
                   trigger={<ActionButton>Ubah retensi</ActionButton>}
                   title="Retensi data"
+                  description="Menyimpan target masa retensi bisnis. Pembersihan berkas unggahan tak terkonfirmasi sudah berjalan otomatis tiap jam."
                   fields={[
                     { name: 'months', label: 'Bulan', kind: 'integer', required: true, min: 1 },
                   ]}
@@ -165,6 +171,109 @@ function PaymentMethods({ canEdit }: { canEdit: boolean }) {
   );
 }
 
+function DiscountPolicySection({ canEdit }: { canEdit: boolean }) {
+  const settings = useQuery(settingsQuery);
+  return (
+    <Section
+      title="Kebijakan diskon Quotation"
+      description="Menentukan batas diskon mandiri Admin pada penawaran klien. Tidak ada angka bawaan: bila belum diatur atau terlampaui, diskon manual wajib disetujui Owner."
+    >
+      <QueryState query={settings}>
+        {({ discountPolicy }) => (
+          <>
+            <Details
+              items={[
+                [
+                  'Batas diskon persen Admin',
+                  discountPolicy?.adminMaxDiscountPercent !== null &&
+                  discountPolicy?.adminMaxDiscountPercent !== undefined
+                    ? `${String(discountPolicy.adminMaxDiscountPercent)}%`
+                    : 'Belum diatur (wajib persetujuan Owner)',
+                ],
+                [
+                  'Batas diskon nominal Admin',
+                  discountPolicy?.adminMaxDiscountNominal !== null &&
+                  discountPolicy?.adminMaxDiscountNominal !== undefined
+                    ? formatRupiah(discountPolicy.adminMaxDiscountNominal)
+                    : 'Belum diatur (wajib persetujuan Owner)',
+                ],
+                [
+                  'Gabung promosi & diskon manual',
+                  discountPolicy?.allowStackingPromoAndManual
+                    ? 'Diizinkan tanpa persetujuan tambahan'
+                    : 'Memerlukan persetujuan Owner',
+                ],
+                [
+                  'Subtotal minimal diskon mandiri',
+                  discountPolicy?.minSubtotalForDiscount !== null &&
+                  discountPolicy?.minSubtotalForDiscount !== undefined
+                    ? formatRupiah(discountPolicy.minSubtotalForDiscount)
+                    : 'Tidak dibatasi',
+                ],
+              ]}
+            />
+            {canEdit ? (
+              <div className="flex flex-wrap gap-2">
+                <FormDialog
+                  trigger={<ActionButton>Atur kebijakan diskon</ActionButton>}
+                  title="Kebijakan diskon Quotation"
+                  description="Kosongkan batas persen atau nominal jika ingin setiap diskon manual Admin selalu melewati persetujuan Owner."
+                  fields={[
+                    {
+                      name: 'adminMaxDiscountPercent',
+                      label: 'Batas diskon persen mandiri Admin (%)',
+                      kind: 'decimal',
+                      max: 100,
+                    },
+                    {
+                      name: 'adminMaxDiscountNominal',
+                      label: 'Batas diskon nominal mandiri Admin (rupiah)',
+                      kind: 'money',
+                    },
+                    {
+                      name: 'minSubtotalForDiscount',
+                      label: 'Subtotal minimal untuk diskon mandiri (rupiah)',
+                      kind: 'money',
+                    },
+                    {
+                      name: 'allowStackingPromoAndManual',
+                      label: 'Izinkan Admin menggabungkan promosi aktif dengan diskon manual',
+                      kind: 'checkbox',
+                    },
+                  ]}
+                  initial={{
+                    adminMaxDiscountPercent: discountPolicy?.adminMaxDiscountPercent ?? '',
+                    adminMaxDiscountNominal: discountPolicy?.adminMaxDiscountNominal ?? '',
+                    minSubtotalForDiscount: discountPolicy?.minSubtotalForDiscount ?? '',
+                    allowStackingPromoAndManual:
+                      discountPolicy?.allowStackingPromoAndManual ?? false,
+                  }}
+                  submitLabel="Simpan kebijakan"
+                  invalidate={[settingsQuery.queryKey, ['quotations', 'discount-policy']]}
+                  onSubmit={(values) =>
+                    unwrap(
+                      api.PUT('/api/v1/settings/discount-policy', {
+                        body: {
+                          adminMaxDiscountPercent: values.text('adminMaxDiscountPercent')
+                            ? values.decimal('adminMaxDiscountPercent')
+                            : null,
+                          adminMaxDiscountNominal: values.optionalNumber('adminMaxDiscountNominal'),
+                          minSubtotalForDiscount: values.optionalNumber('minSubtotalForDiscount'),
+                          allowStackingPromoAndManual: values.flag('allowStackingPromoAndManual'),
+                        },
+                      }),
+                    )
+                  }
+                />
+              </div>
+            ) : null}
+          </>
+        )}
+      </QueryState>
+    </Section>
+  );
+}
+
 export function GeneralSections() {
   const canView = useCan('settings', 'V');
   const canEdit = useCan('settings', 'E');
@@ -172,6 +281,7 @@ export function GeneralSections() {
   return (
     <>
       <General canEdit={canEdit} />
+      <DiscountPolicySection canEdit={canEdit} />
       <PaymentMethods canEdit={canEdit} />
     </>
   );
