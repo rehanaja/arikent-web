@@ -67,7 +67,9 @@ describe('form masuk', () => {
   it('menampilkan peringatan dan tombol Masuk kembali saat sesi berakhir', () => {
     renderWithProviders(<LoginForm expired />);
 
-    expect(screen.getByRole('status')).toHaveTextContent('Sesi berakhir setelah 30 menit');
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Demi keamanan, sesi Anda berakhir otomatis',
+    );
     expect(screen.getByRole('button', { name: 'Masuk kembali' })).toBeInTheDocument();
   });
 });

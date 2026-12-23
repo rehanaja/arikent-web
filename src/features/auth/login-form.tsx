@@ -32,7 +32,7 @@ const NOTICE_MESSAGES: Record<Notice, string> = {
 };
 
 const EXPIRED_MESSAGE =
-  'Sesi berakhir setelah 30 menit tidak aktif (Owner, Iskandar) atau 8 jam (role lain). Perubahan yang belum tersimpan tidak dianggap tersimpan.';
+  'Demi keamanan, sesi Anda berakhir otomatis karena tidak aktif. Masuk kembali untuk melanjutkan pekerjaan; data yang belum disimpan tidak tersimpan.';
 
 export function LoginForm({
   next,
