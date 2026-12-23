@@ -10,6 +10,7 @@ import { useSession } from '@/lib/auth';
 
 import { accountKeys } from './api';
 import { GrantsCard } from './grants-card';
+import { PushNotificationsCard } from './push-notifications-card';
 import { RecoveryEmailCard } from './recovery-email-card';
 import { SessionsCard } from './sessions-card';
 import { ThemeCard } from './theme-card';
@@ -32,6 +33,7 @@ export function AccountPage() {
           />
         </Section>
         <ThemeCard />
+        <PushNotificationsCard />
         <GrantsCard />
         {user.role === 'owner' ? <RecoveryEmailCard /> : null}
       </div>

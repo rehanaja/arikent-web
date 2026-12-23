@@ -1,6 +1,6 @@
 'use client';
 
-import { ChevronLeftIcon, MenuIcon, SearchIcon } from 'lucide-react';
+import { ChevronLeftIcon, MenuIcon } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import type { ReactNode } from 'react';
@@ -8,6 +8,7 @@ import type { ReactNode } from 'react';
 import { BrandLogo } from '@/components/common/brand-logo';
 import { ThemeToggle } from '@/components/common/theme-toggle';
 import { AppBreadcrumbs } from '@/components/layout/app-breadcrumbs';
+import { GlobalSearchButton } from '@/components/layout/global-search';
 import { MobileBottomNav } from '@/components/layout/mobile-bottom-nav';
 import { SidebarNav } from '@/components/layout/sidebar-nav';
 import { useSidebarCollapsed } from '@/components/layout/use-sidebar-collapsed';
@@ -18,9 +19,6 @@ import { findRouteMeta } from '@/config/navigation';
 import { NotificationBell } from '@/features/notifications';
 import { useSession } from '@/lib/auth/session-provider';
 import { cn } from '@/lib/utils';
-
-// Ikon header yang fiturnya belum ada: tampil redup tanpa isian.
-const pendingAction = 'disabled:not-aria-busy:bg-transparent disabled:opacity-45';
 
 /**
  * Kerangka halaman aplikasi (Figma Desktop 05-Navigation & Mobile M01):
@@ -96,15 +94,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             >
               {title}
             </p>
-            <Button
-              variant="ghost"
-              size="icon"
-              className={cn('hidden lg:inline-flex', pendingAction)}
-              aria-label="Pencarian (belum tersedia)"
-              disabled
-            >
-              <SearchIcon aria-hidden="true" />
-            </Button>
+            <GlobalSearchButton />
             <NotificationBell />
             <div className="hidden sm:block">
               <ThemeToggle />

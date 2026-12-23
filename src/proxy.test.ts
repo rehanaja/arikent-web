@@ -37,6 +37,10 @@ describe('matcher proxy', () => {
     '/_next/static/a.js',
     '/arikent-logo.jpg',
     '/favicon.ico',
+    '/manifest.webmanifest',
+    '/sw.js',
+    '/icons/icon-192.png',
+    '/offline',
   ])('melewatkan %s', (path) => {
     expect(matcher.test(path)).toBe(false);
   });

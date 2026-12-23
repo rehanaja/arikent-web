@@ -28,3 +28,17 @@ export const unreadCountQuery = queryOptions({
 export const markRead = (id: string) =>
   unwrap(api.POST('/api/v1/notifications/{id}/read', { params: { path: { id } } }));
 export const markAllRead = () => unwrap(api.POST('/api/v1/notifications/read-all'));
+
+export const pushConfigQuery = queryOptions({
+  queryKey: notificationKeys.detail('push-config'),
+  queryFn: ({ signal }) => unwrap(api.GET('/api/v1/notifications/push/config', { signal })),
+  meta: { errorToast: false },
+});
+
+export const subscribePush = (body: ApiSchema<'UpsertPushSubscriptionDto'>) =>
+  unwrap(api.POST('/api/v1/notifications/push/subscriptions', { body }));
+
+export const unsubscribePush = (body: ApiSchema<'DeletePushSubscriptionDto'>) =>
+  unwrap(api.DELETE('/api/v1/notifications/push/subscriptions', { body }));
+
+export const sendTestPush = () => unwrap(api.POST('/api/v1/notifications/push/test'));

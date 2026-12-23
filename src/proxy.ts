@@ -16,6 +16,6 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    '/((?!api/|_next/|theme/|favicon\\.ico$|arikent-logo\\.jpg$|login(?:/|$)|pemulihan(?:/|$)|ui-demo(?:/|$)).*)',
+    '/((?!api/|_next/|theme/|icons/|favicon\\.ico$|arikent-logo\\.jpg$|manifest\\.webmanifest$|sw\\.js$|offline(?:/|$)|login(?:/|$)|pemulihan(?:/|$)|ui-demo(?:/|$)).*)',
   ],
 };

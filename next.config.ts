@@ -41,6 +41,24 @@ const nextConfig: NextConfig = {
       },
     ]);
   },
+
+  // Header khusus PWA agar pembaruan Service Worker & manifest langsung diterima browser.
+  headers() {
+    return Promise.resolve([
+      {
+        source: '/sw.js',
+        headers: [
+          { key: 'Content-Type', value: 'application/javascript; charset=utf-8' },
+          { key: 'Cache-Control', value: 'no-cache, no-store, must-revalidate' },
+          { key: 'Content-Security-Policy', value: "default-src 'self'; script-src 'self'" },
+        ],
+      },
+      {
+        source: '/manifest.webmanifest',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' }],
+      },
+    ]);
+  },
 };
 
 export default function config(phase: string): NextConfig {
